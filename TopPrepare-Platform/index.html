@@ -172,6 +172,27 @@
       <symbol id="ic-search" viewBox="0 0 24 24">
         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
       </symbol>
+      <symbol id="ic-sparkles" viewBox="0 0 24 24">
+        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+        <path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>
+      </symbol>
+      <symbol id="ic-calculator" viewBox="0 0 24 24">
+        <rect width="16" height="20" x="4" y="2" rx="2"/>
+        <line x1="8" x2="16" y1="6" y2="6"/>
+        <line x1="16" x2="16" y1="14" y2="18"/>
+        <path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/>
+        <path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>
+      </symbol>
+      <symbol id="ic-brain" viewBox="0 0 24 24">
+        <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
+        <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
+        <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>
+      </symbol>
+      <symbol id="ic-alert-triangle" viewBox="0 0 24 24">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/>
+        <path d="M12 9v4"/>
+        <path d="M12 17h.01"/>
+      </symbol>
     </defs>
   </svg>
 
@@ -224,14 +245,17 @@
               <svg class="icon" aria-hidden="true"><use href="#ic-bar-chart"/></svg>
               <span class="hidden lg:inline truncate">My Analytics</span>
             </a>
-			<a href="#champions-club" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
+            <a href="#champions-club" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
               <svg class="icon" aria-hidden="true"><use href="#ic-trophy"/></svg>
               <span class="hidden lg:inline truncate">Champions Club</span>
             </a>
-			<a href="#book-mentor" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
-              <svg class="icon" aria-hidden="true"><use href="#ic-calendar-check"/></svg>
+            <button type="button" data-view-target="book-mentor" aria-current="false" class="nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
+              <span class="relative shrink-0">
+                <svg class="icon" aria-hidden="true"><use href="#ic-calendar-check"/></svg>
+                <span aria-hidden="true" class="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900"></span>
+              </span>
               <span class="hidden lg:inline truncate">Book Mentor</span>
-            </a>
+            </button>
           </div>
         </div>
       </nav>
@@ -325,7 +349,7 @@
                   <a href="#workshop-3" class="flex items-center justify-between gap-2 rounded-xl p-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                     <div class="min-w-0">
                       <p class="truncate text-xs font-extrabold text-slate-900 dark:text-white">3. Combinatorics Speed Drills</p>
-                      <p class="truncate text-[11px] text-slate-500">Eleanor Chambers · Ends 18:00</p>
+                      <p class="truncate text-[11px] text-slate-500">Samuel Hartley · Ends 18:00</p>
                     </div>
                     <span class="shrink-0 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white">Join</span>
                   </a>
@@ -731,7 +755,7 @@
            VIEW 3: MY GROUP
            =================================================================== -->
       <div id="view-my-group" class="view-panel" hidden>
-        <!-- Active Group Hero (Fixed Min-Height & Vertical Compact Stats on Right) -->
+        <!-- Active Group Hero -->
         <section aria-label="Selected group overview" class="animate-stagger-1 mb-6 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-7 text-white shadow-lg ring-1 ring-white/10">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="min-w-0 flex-1 max-w-2xl">
@@ -801,9 +825,8 @@
           </div>
         </div>
 
-        <!-- My Group Two-Column Grid (7 / 5 split gives Group Teaching Team comfortable width) -->
+        <!-- My Group Two-Column Grid -->
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
-          <!-- LEFT COLUMN: Searchable & Paginated Lesson Recordings & Materials -->
           <div class="lg:col-span-7 animate-stagger-2">
             <section aria-labelledby="lessons-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
               <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
@@ -844,7 +867,6 @@
             </section>
           </div>
 
-          <!-- RIGHT COLUMN: Group Teaching Team (Wider 5-Col Span) & Group Rankings Link -->
           <div class="space-y-6 lg:col-span-5 animate-stagger-3">
             <section aria-labelledby="instructors-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
               <h2 id="instructors-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Group Teaching Team</h2>
@@ -866,6 +888,182 @@
             </section>
           </div>
         </div>
+      </div>
+
+      <!-- ===================================================================
+           VIEW 4: BOOK MENTOR (OFFICE HOURS & MOCK REVISION)
+           =================================================================== -->
+      <div id="view-book-mentor" class="view-panel" hidden>
+        <!-- Hero Banner: Assigned Mentors & Booking Overview -->
+        <section aria-label="Assigned mentors and session quotas overview" class="animate-stagger-1 mb-6 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-xl">
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">1-on-1 Mentor Support</p>
+              <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                Reserve Dedicated Mentor Time
+              </h2>
+              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                Book 1-on-1 time with your Math or Critical Thinking mentor. Slots are first-come, first-served and tracked by four weekly quotas.
+              </p>
+
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <a href="#mentor-slots-section" class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-extrabold text-white shadow-md shadow-blue-600/25 hover:bg-blue-500 transition-colors">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-calendar-check"/></svg>
+                  Browse Open Slots
+                </a>
+                <button type="button" data-view-target="dashboard" class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-bold text-slate-200 hover:bg-white/15 transition-colors">
+                  Back to Today's Focus
+                </button>
+              </div>
+            </div>
+
+            <!-- Assigned Mentors Card: math = purple, critical thinking = blue (same colors as Available Mentor Windows) -->
+            <div class="w-full lg:w-80 shrink-0 space-y-2.5 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Your Assigned Mentors</p>
+
+              <div class="flex items-center gap-3 rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-purple-600/30 text-purple-300 ring-1 ring-purple-400/30">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-calculator"/></svg>
+                </span>
+                <div class="min-w-0">
+                  <p class="break-words text-sm font-extrabold text-purple-300">Samuel Hartley</p>
+                  <p class="text-[11px] font-semibold text-slate-400">Math · MG-14</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-600/30 text-blue-300 ring-1 ring-blue-400/30">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-brain"/></svg>
+                </span>
+                <div class="min-w-0">
+                  <p class="break-words text-sm font-extrabold text-blue-300">Diana Yorke</p>
+                  <p class="text-[11px] font-semibold text-slate-400">Critical Thinking · CTG-05</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weekly Quotas Grid (4 Independent Quotas) -->
+        <section aria-label="Weekly mentor booking quotas" class="animate-stagger-2 mb-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+          <article class="flex flex-col rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Math</span>
+              <span id="quota-math-oh-val" class="text-xs font-extrabold tabular-nums text-slate-900 dark:text-white">0 / 60 min</span>
+            </div>
+            <div class="mt-auto pt-2.5">
+              <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                <div id="quota-math-oh-bar" class="h-full rounded-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <p id="quota-math-oh-left" class="mt-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">60 min left this week</p>
+            </div>
+          </article>
+
+          <article class="flex flex-col rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Crit Thinking</span>
+              <span id="quota-crit-oh-val" class="text-xs font-extrabold tabular-nums text-slate-900 dark:text-white">0 / 60 min</span>
+            </div>
+            <div class="mt-auto pt-2.5">
+              <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                <div id="quota-crit-oh-bar" class="h-full rounded-full bg-violet-600 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <p id="quota-crit-oh-left" class="mt-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">60 min left this week</p>
+            </div>
+          </article>
+
+          <article class="flex flex-col rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Math</span>
+              <span id="quota-math-mr-val" class="text-xs font-extrabold tabular-nums text-slate-900 dark:text-white">0 / 60 min</span>
+            </div>
+            <p class="mt-0.5 text-[11px] font-bold text-sky-600 dark:text-sky-400">Mock Revision</p>
+            <div class="mt-auto pt-2.5">
+              <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                <div id="quota-math-mr-bar" class="h-full rounded-full bg-sky-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <p id="quota-math-mr-left" class="mt-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">60 min left this week</p>
+            </div>
+          </article>
+
+          <article class="flex flex-col rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Crit Thinking</span>
+              <span id="quota-crit-mr-val" class="text-xs font-extrabold tabular-nums text-slate-900 dark:text-white">0 / 60 min</span>
+            </div>
+            <p class="mt-0.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Mock Revision</p>
+            <div class="mt-auto pt-2.5">
+              <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                <div id="quota-crit-mr-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <p id="quota-crit-mr-left" class="mt-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">60 min left this week</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Top row: Confirm Mentor Sessions (only while something awaits confirmation) + Your Booked Sessions -->
+        <div class="animate-stagger-3 mb-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+          <!-- Confirm Mentor Sessions: unconfirmed past sessions only; hidden once all are confirmed -->
+          <section id="confirm-sessions-section" hidden aria-labelledby="confirm-sessions-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <div class="flex items-center justify-between gap-2">
+              <h2 id="confirm-sessions-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Confirm Mentor Sessions</h2>
+              <span class="rounded-full bg-amber-50 dark:bg-amber-950 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-700 dark:text-amber-300">Attendance Log</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              After each session, confirm that it took place. It takes one tap.
+            </p>
+
+            <div id="confirm-sessions-list" class="mt-4 space-y-2.5"></div>
+          </section>
+
+          <!-- Your Booked Sessions (Upcoming / Past Tabs) -->
+          <section id="booked-sessions-section" aria-labelledby="booked-sessions-heading" class="lg:col-span-2 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+              <div class="flex items-center gap-2">
+                <svg class="icon text-blue-600 dark:text-blue-400" aria-hidden="true"><use href="#ic-calendar-check"/></svg>
+                <h2 id="booked-sessions-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Your Booked Sessions</h2>
+              </div>
+
+              <div role="tablist" aria-label="Filter booked sessions" class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+                <button type="button" role="tab" aria-selected="true" data-session-tab="upcoming" class="session-tab inline-flex items-center gap-1.5 min-h-[32px] rounded-lg px-2.5 text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all">
+                  Upcoming
+                  <span id="upcoming-sessions-count" class="rounded-md bg-blue-50 dark:bg-blue-950 px-1.5 py-0.5 text-[10px] font-extrabold text-blue-600 dark:text-blue-300 tabular-nums">0</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-session-tab="past" class="session-tab inline-flex items-center gap-1.5 min-h-[32px] rounded-lg px-2.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">
+                  Past
+                  <span id="past-sessions-count" class="rounded-md bg-slate-200/70 dark:bg-slate-700 px-1.5 py-0.5 text-[10px] font-extrabold text-slate-600 dark:text-slate-300 tabular-nums">2</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="booked-sessions-list" class="mt-4 grid grid-cols-1 gap-2.5"></div>
+          </section>
+        </div>
+
+        <!-- Available Mentor Windows: last, because the list of slots can grow long -->
+        <section id="mentor-slots-section" aria-labelledby="open-slots-heading" class="animate-stagger-3 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <h2 id="open-slots-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Available Mentor Windows</h2>
+              <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Select an open block to reserve with your mentor</p>
+            </div>
+
+            <!-- Subject Filter -->
+            <div role="tablist" aria-label="Filter mentor slots by subject" class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1 shrink-0">
+              <button type="button" role="tab" aria-selected="true" data-mentor-subject="all" class="mentor-subj-tab min-h-[34px] rounded-lg px-3 text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all">
+                All
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-mentor-subject="math" class="mentor-subj-tab min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">
+                Math
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-mentor-subject="crit" class="mentor-subj-tab min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">
+                Crit Thinking
+              </button>
+            </div>
+          </div>
+
+          <div id="mentor-schedule-list" class="mt-5 grid grid-cols-1 gap-x-6 gap-y-6 xl:grid-cols-2"></div>
+        </section>
       </div>
 
       <!-- ===================================================================
@@ -970,6 +1168,115 @@
     </div>
   </div>
 
+  <!-- ===================================================================
+       MODAL: BOOK A MENTOR SESSION (body is filled by script when Book is pressed)
+       =================================================================== -->
+  <div id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-2xl ring-1 ring-slate-900/10 dark:ring-slate-700">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div class="min-w-0">
+          <h2 id="book-modal-title" class="text-base font-extrabold text-slate-900 dark:text-white">Book a Mentor Session</h2>
+          <p id="book-modal-sub" class="mt-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400"></p>
+        </div>
+        <button type="button" data-close-modal="book-modal" aria-label="Close booking menu" class="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-x"/></svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <fieldset>
+          <legend class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">Start time</legend>
+          <div id="book-start-grid" class="grid grid-cols-3 gap-2 sm:grid-cols-4"></div>
+        </fieldset>
+
+        <div>
+          <label for="book-duration" class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">Duration</label>
+          <select id="book-duration" class="w-full min-h-[42px] rounded-xl bg-slate-50 dark:bg-slate-800 px-3.5 text-sm font-semibold text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700"></select>
+        </div>
+
+        <div>
+          <label for="book-focus" class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">Core focus</label>
+          <select id="book-focus" class="w-full min-h-[42px] rounded-xl bg-slate-50 dark:bg-slate-800 px-3.5 text-sm font-semibold text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700">
+            <option>HW</option>
+            <option>Practice Lesson</option>
+            <option>Mock Question</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="book-topic" id="book-topic-label" class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">Specific topic (optional)</label>
+          <select id="book-topic" class="w-full min-h-[42px] rounded-xl bg-slate-50 dark:bg-slate-800 px-3.5 text-sm font-semibold text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700"></select>
+        </div>
+
+        <div>
+          <span class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">Problem screenshot (optional)</span>
+          <label class="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 px-3 py-3 text-xs font-bold text-slate-500 dark:text-slate-400 transition-colors hover:border-blue-300 hover:bg-blue-50/40 dark:hover:bg-blue-950/30 focus-within:ring-2 focus-within:ring-blue-500">
+            <input id="book-shot" type="file" accept="image/*" class="sr-only">
+            <span id="book-shot-name" class="truncate">Attach a screenshot of your problem</span>
+          </label>
+        </div>
+
+        <div class="flex gap-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 p-3.5 text-xs font-semibold leading-relaxed text-amber-800 dark:text-amber-200 ring-1 ring-amber-200 dark:ring-amber-900">
+          <svg class="icon icon-sm mt-0.5" aria-hidden="true"><use href="#ic-alert-triangle"/></svg>
+          <p id="book-warning"></p>
+        </div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button type="button" data-close-modal="book-modal" class="min-h-[40px] rounded-xl px-4 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Close</button>
+        <button type="button" id="book-confirm" class="min-h-[40px] rounded-xl bg-blue-600 px-5 text-xs font-extrabold text-white hover:bg-blue-700 transition-colors tabular-nums">Confirm booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL: CANCEL A MENTOR SESSION (reason + 24-hour quota warning + confirmation)
+       =================================================================== -->
+  <div id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-2xl ring-1 ring-slate-900/10 dark:ring-slate-700">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div class="min-w-0">
+          <h2 id="cancel-modal-title" class="text-base font-extrabold text-slate-900 dark:text-white">Cancel this session?</h2>
+          <p id="cancel-modal-sub" class="mt-0.5 text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400"></p>
+        </div>
+        <button type="button" data-close-modal="cancel-modal" aria-label="Close cancellation menu" class="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-x"/></svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <fieldset class="space-y-2">
+          <legend class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">Reason for cancellation</legend>
+          <div id="cancel-reasons" class="space-y-2"></div>
+          <div id="cancel-note-wrap" hidden>
+            <label for="cancel-note" class="sr-only">Describe your reason</label>
+            <textarea id="cancel-note" rows="2" maxlength="200" placeholder="Tell us what happened" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="flex gap-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 p-3.5 text-xs font-semibold leading-relaxed text-amber-800 dark:text-amber-200 ring-1 ring-amber-200 dark:ring-amber-900">
+          <svg class="icon icon-sm mt-0.5" aria-hidden="true"><use href="#ic-alert-triangle"/></svg>
+          <p>You can cancel at any time. If the session starts within 24 hours, its minutes stay used in this week's quota.</p>
+        </div>
+
+        <p id="cancel-status" class="rounded-xl p-3.5 text-xs font-bold leading-relaxed"></p>
+
+        <label id="cancel-ack-wrap" hidden class="flex items-start gap-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3.5 ring-1 ring-slate-200/70 dark:ring-slate-700 cursor-pointer">
+          <input id="cancel-ack" type="checkbox" class="mt-0.5 h-4 w-4 accent-rose-600 rounded">
+          <span id="cancel-ack-text" class="text-xs font-bold text-slate-700 dark:text-slate-200"></span>
+        </label>
+      </div>
+
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button type="button" data-close-modal="cancel-modal" class="min-h-[40px] rounded-xl px-4 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Keep session</button>
+        <button type="button" id="cancel-confirm" disabled class="min-h-[40px] rounded-xl bg-rose-600 px-5 text-xs font-extrabold text-white hover:bg-rose-700 transition-colors disabled:cursor-not-allowed disabled:opacity-40">Cancel session</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action feedback -->
+  <div id="mentor-toast" role="status" aria-live="polite" hidden class="fixed bottom-24 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-slate-900 dark:bg-slate-100 px-4 py-2.5 text-xs font-bold text-white dark:text-slate-900 shadow-lg md:bottom-6"></div>
+
   <!-- Mobile Bottom Navigation -->
   <nav aria-label="Mobile navigation" class="fixed inset-x-0 bottom-0 z-40 flex md:hidden items-center justify-around border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md py-1.5">
     <button type="button" data-view-target="dashboard" aria-current="page" class="mobile-view-btn flex flex-col items-center gap-0.5 px-2.5 py-1 text-blue-600">
@@ -984,9 +1291,9 @@
       <svg class="icon" aria-hidden="true"><use href="#ic-graduation-cap"/></svg>
       <span class="text-[10px] font-bold">My Group</span>
     </button>
-    <button type="button" data-view-target="champions-club" class="mobile-view-btn flex flex-col items-center gap-0.5 px-2.5 py-1 text-slate-500">
-      <svg class="icon" aria-hidden="true"><use href="#ic-trophy"/></svg>
-      <span class="text-[10px] font-bold">Champions</span>
+    <button type="button" data-view-target="book-mentor" class="mobile-view-btn flex flex-col items-center gap-0.5 px-2.5 py-1 text-slate-500">
+      <svg class="icon" aria-hidden="true"><use href="#ic-calendar-check"/></svg>
+      <span class="text-[10px] font-bold">Mentor</span>
     </button>
   </nav>
 
@@ -1034,7 +1341,7 @@
 
     // 2. View Navigation Switcher
     let currentActiveView = 'dashboard';
-    const allViews = ['dashboard', 'workbooks', 'my-group', 'guidelines'];
+    const allViews = ['dashboard', 'workbooks', 'my-group', 'book-mentor', 'guidelines'];
 
     const switchView = (targetView) => {
       currentActiveView = targetView;
@@ -1055,6 +1362,9 @@
       } else if (targetView === 'my-group') {
         if (eyebrow) eyebrow.textContent = 'Enrolled Study Groups';
         if (title) title.textContent = 'My Group';
+      } else if (targetView === 'book-mentor') {
+        if (eyebrow) eyebrow.textContent = 'Office Hours & Mock Revision';
+        if (title) title.textContent = 'Book Mentor';
       } else if (targetView === 'guidelines') {
         if (eyebrow) eyebrow.textContent = 'Student Handbook';
         if (title) title.textContent = 'Platform Guidelines';
@@ -1093,18 +1403,21 @@
       });
     });
 
-    // 3. Profile Settings Modal (Fixes text selection drag outside modal closing it)
+    // 3. Profile Settings Modal
     const openModal = (modalId) => {
       const modal = document.getElementById(modalId);
       if (!modal) return;
       modal.hidden = false;
+      modal._returnFocus = document.activeElement;
       const firstInput = modal.querySelector('input, select, button:not([data-close-modal])');
       firstInput?.focus();
     };
 
     const closeModal = (modalId) => {
       const modal = document.getElementById(modalId);
-      if (modal) modal.hidden = true;
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      modal._returnFocus?.focus();
     };
 
     document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
@@ -1135,8 +1448,17 @@
       backdropMouseDown = false;
     });
 
+    ['book-modal', 'cancel-modal'].forEach((id) => {
+      const modal = document.getElementById(id);
+      modal?.addEventListener('mousedown', (e) => { backdropMouseDown = e.target === modal; });
+      modal?.addEventListener('mouseup', (e) => {
+        if (backdropMouseDown && e.target === modal) closeModal(id);
+        backdropMouseDown = false;
+      });
+    });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal('settings-modal');
+      if (e.key === 'Escape') ['settings-modal', 'book-modal', 'cancel-modal'].forEach(closeModal);
     });
 
     document.getElementById('profile-settings-form')?.addEventListener('submit', (e) => {
@@ -1309,7 +1631,7 @@
 
     renderLeaderboard();
 
-    // 6. Smart Workbooks Data (No group codes shown on workbook cards)
+    // 6. Smart Workbooks Data
     let activeWbStatus = 'in-progress';
     let activeWbSubject = 'all';
 
@@ -1459,7 +1781,7 @@
 
     renderWorkbooks();
 
-    // 7. My Group Data, Search/Module Filter & Show More / Show Less Pagination
+    // 7. My Group Data, Search/Module Filter & Pagination
     const INITIAL_LESSON_LIMIT = 4;
     let activeGroupKey = 'mg14';
     let lessonVisibleLimit = INITIAL_LESSON_LIMIT;
@@ -1490,7 +1812,7 @@
         ],
         team: [
           { initials: 'AP', color: 'bg-blue-600', name: 'Arthur Pendelton', role: 'Math Instructor · MG-14', email: 'arthur.pendelton@topprepare.edu' },
-          { initials: 'EC', color: 'bg-emerald-600', name: 'Eleanor Chambers', role: 'Personal Study Mentor', email: 'eleanor.chambers@topprepare.edu' }
+          { initials: 'SH', color: 'bg-purple-600', name: 'Samuel Hartley', role: 'Math Mentor · MG-14', email: 'samuel.hartley@topprepare.edu' }
         ]
       },
       ctg05: {
@@ -1515,7 +1837,7 @@
         ],
         team: [
           { initials: 'CV', color: 'bg-violet-600', name: 'Claire Vance', role: 'Critical Thinking Instructor · CTG-05', email: 'claire.vance@topprepare.edu' },
-          { initials: 'EC', color: 'bg-emerald-600', name: 'Eleanor Chambers', role: 'Personal Study Mentor', email: 'eleanor.chambers@topprepare.edu' }
+          { initials: 'DY', color: 'bg-blue-600', name: 'Diana Yorke', role: 'Critical Thinking Mentor · CTG-05', email: 'diana.yorke@topprepare.edu' }
         ]
       }
     };
@@ -1685,6 +2007,466 @@
     });
 
     renderGroup('mg14');
+
+    // 8. Book Mentor: slots, booking menu, cancel menu, confirmation
+    let activeMentorSubject = 'all';
+    let activeSessionTab = 'upcoming';
+
+    // shortcut: fixed demo clock matching the dashboard date (Sat, Dec 5), use server time in production
+    const PLATFORM_NOW = new Date(2026, 11, 5, 12, 0);
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+    // Mentor colors are shared by the hero, Available Mentor Windows and Your Booked Sessions: math = purple, crit = blue
+    const MENTORS = {
+      math: { name: 'Samuel Hartley', label: 'Math', tone: 'bg-purple-50 dark:bg-purple-950/80 text-purple-700 dark:text-purple-300' },
+      crit: { name: 'Diana Yorke', label: 'Critical Thinking', tone: 'bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300' }
+    };
+    const TOPICS = {
+      math: ['Algebra & Polynomials', 'Combinatorics & Probability', 'Coordinate Geometry'],
+      crit: ['Relevant Selection', 'Finding Procedures', 'Identifying Similarity', 'Summarising the Main Conclusion', 'Drawing a Conclusion', 'Identifying an Assumption', 'Assessing the Impact of Additional Evidence', 'Detecting Reasoning Errors', 'Matching Arguments', 'Applying Principles']
+    };
+    const CANCEL_REASONS = ['Schedule conflict', 'I feel unwell', 'I no longer need help', 'Booked by mistake', 'Other'];
+    const SLOT_STEP = 30;
+
+    const mentorQuotas = {
+      'math-oh': { used: 0, max: 60, valId: 'quota-math-oh-val', barId: 'quota-math-oh-bar', leftId: 'quota-math-oh-left' },
+      'crit-oh': { used: 0, max: 60, valId: 'quota-crit-oh-val', barId: 'quota-crit-oh-bar', leftId: 'quota-crit-oh-left' },
+      'math-mr': { used: 0, max: 60, valId: 'quota-math-mr-val', barId: 'quota-math-mr-bar', leftId: 'quota-math-mr-left' },
+      'crit-mr': { used: 0, max: 60, valId: 'quota-crit-mr-val', barId: 'quota-crit-mr-bar', leftId: 'quota-crit-mr-left' }
+    };
+
+    const bookedSessionsState = {
+      upcoming: [],
+      past: [
+        { id: 'past-1', type: 'Office Hours', subjectKey: 'crit', mentor: MENTORS.crit.name, date: 'Tue, Nov 17', time: '15:00–15:30', duration: 30, confirmed: false },
+        { id: 'past-2', type: 'Office Hours', subjectKey: 'math', mentor: MENTORS.math.name, date: 'Thu, Oct 22', time: '16:00–16:30', duration: 30, confirmed: true }
+      ]
+    };
+
+    // blocks = open time ranges in minutes since midnight; bookings carve pieces out of them
+    const hm = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+    const win = (id, type, subjectKey, windowTime, blocks) => ({
+      id, type, subjectKey, windowTime,
+      quotaKey: `${subjectKey}-${type === 'Office Hours' ? 'oh' : 'mr'}`,
+      blocks: blocks.map(([s, e]) => [hm(s), hm(e)]),
+      bookings: []
+    });
+
+    const mentorScheduleDays = [
+      { dayLabel: 'Friday, December 04', windows: [
+        win('w-fri-1', 'Office Hours', 'math', '18:30–21:30', []),
+        win('w-fri-2', 'Office Hours', 'math', '21:30–22:30', [])
+      ] },
+      { dayLabel: 'Saturday, December 05', windows: [
+        win('w-sat-1', 'Office Hours', 'math', '10:00–15:00', []),
+        win('w-sat-2', 'Office Hours', 'crit', '16:00–21:30', [])
+      ] },
+      { dayLabel: 'Sunday, December 06', windows: [
+        win('w-sun-1', 'Office Hours', 'crit', '10:00–21:00', [['10:00', '15:00'], ['18:00', '18:30']]),
+        win('w-sun-2', 'Office Hours', 'math', '20:00–22:30', [])
+      ] },
+      { dayLabel: 'Monday, December 07', windows: [
+        win('w-mon-1', 'Office Hours', 'crit', '13:00–16:30', [['13:00', '16:30']]),
+        win('w-mon-2', 'Mock Revision', 'math', '17:30–19:30', [['17:30', '18:00']])
+      ] }
+    ];
+
+    const fmtMin = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    const startAtOf = (dayLabel, startMin) => {
+      const [, month, day] = dayLabel.match(/(\w+) (\d+)$/);
+      return new Date(2026, MONTHS.indexOf(month), Number(day), 0, startMin).getTime();
+    };
+    const quotaLeft = (key) => mentorQuotas[key].max - mentorQuotas[key].used;
+    const findWindow = (id) => {
+      for (const day of mentorScheduleDays) {
+        const w = day.windows.find((item) => item.id === id);
+        if (w) return { day, w };
+      }
+      return {};
+    };
+
+    // Open pieces of a window = its blocks minus its bookings (>= one step long)
+    const freeSegments = (w) => {
+      const segs = [];
+      w.blocks.forEach(([s, e]) => {
+        let cur = s;
+        w.bookings.filter((b) => b.start < e && b.end > s).sort((a, b) => a.start - b.start).forEach((b) => {
+          if (b.start - cur >= SLOT_STEP) segs.push([cur, b.start]);
+          cur = Math.max(cur, b.end);
+        });
+        if (e - cur >= SLOT_STEP) segs.push([cur, e]);
+      });
+      return segs;
+    };
+
+    const toastEl = document.getElementById('mentor-toast');
+    let toastTimer;
+    const showToast = (msg) => {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toastEl.hidden = true; }, 3500);
+    };
+
+    const renderMentorQuotas = () => {
+      Object.values(mentorQuotas).forEach((q) => {
+        const pct = Math.min(100, Math.round((q.used / q.max) * 100));
+        setTextContent(q.valId, `${q.used} / ${q.max} min`);
+        setTextContent(q.leftId, `${Math.max(0, q.max - q.used)} min left this week`);
+        const bar = document.getElementById(q.barId);
+        if (bar) bar.style.width = `${pct}%`;
+      });
+    };
+
+    // Confirm Mentor Sessions: only unconfirmed past sessions; the whole card disappears when none are left
+    const renderConfirmSessions = () => {
+      const section = document.getElementById('confirm-sessions-section');
+      const listEl = document.getElementById('confirm-sessions-list');
+      const bookedSection = document.getElementById('booked-sessions-section');
+      const pending = bookedSessionsState.past.filter((s) => !s.confirmed);
+
+      if (section) section.hidden = pending.length === 0;
+      bookedSection?.classList.toggle('lg:col-span-2', pending.length === 0);
+      document.getElementById('booked-sessions-list')?.classList.toggle('lg:grid-cols-2', pending.length === 0);
+      if (!listEl) return;
+
+      listEl.innerHTML = pending.map((s) => `
+        <div class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-3.5 ring-1 ring-slate-200/60 dark:ring-slate-800">
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-slate-800 dark:text-slate-100">${MENTORS[s.subjectKey].label} with ${s.mentor}</p>
+            <p class="mt-0.5 text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">${s.date} · ${s.time}</p>
+          </div>
+          <button type="button" data-confirm-session="${s.id}" class="min-h-[36px] shrink-0 rounded-xl bg-blue-600 px-3.5 text-xs font-extrabold text-white hover:bg-blue-700 transition-colors">Confirm</button>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-confirm-session]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const s = bookedSessionsState.past.find((item) => item.id === btn.dataset.confirmSession);
+          if (!s) return;
+          s.confirmed = true;
+          renderConfirmSessions();
+          renderBookedSessions();
+          showToast('Session confirmed');
+        });
+      });
+    };
+
+    const renderBookedSessions = () => {
+      const listEl = document.getElementById('booked-sessions-list');
+      setTextContent('upcoming-sessions-count', String(bookedSessionsState.upcoming.length));
+      setTextContent('past-sessions-count', String(bookedSessionsState.past.length));
+      if (!listEl) return;
+
+      const rows = bookedSessionsState[activeSessionTab];
+      if (rows.length === 0) {
+        listEl.innerHTML = `
+          <p class="lg:col-span-2 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700 py-5 px-4 text-center text-xs font-semibold text-slate-400">
+            ${activeSessionTab === 'upcoming' ? 'No upcoming sessions — select an open slot to book.' : 'No past sessions yet.'}
+          </p>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = rows.map((s) => `
+        <div class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-3.5 ring-1 ring-slate-200/60 dark:ring-slate-800">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="rounded-md ${MENTORS[s.subjectKey].tone} px-2 py-0.5 text-[11px] font-extrabold">${s.type}</span>
+              <span class="rounded-md bg-slate-200/70 dark:bg-slate-700 px-2 py-0.5 text-[11px] font-bold text-slate-700 dark:text-slate-200">${MENTORS[s.subjectKey].label}</span>
+            </div>
+            <p class="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">${s.mentor}</p>
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${s.date} · ${s.time}</p>
+          </div>
+          ${activeSessionTab === 'upcoming'
+            ? `<button type="button" data-cancel-session="${s.id}" class="min-h-[34px] shrink-0 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-rose-600 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors">Cancel</button>`
+            : s.confirmed
+              ? `<span class="shrink-0 rounded-full bg-emerald-50 dark:bg-emerald-950 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">Conducted</span>`
+              : `<span class="shrink-0 rounded-full bg-amber-50 dark:bg-amber-950 px-2.5 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300">Awaiting your response</span>`
+          }
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-cancel-session]').forEach((btn) => {
+        btn.addEventListener('click', () => openCancelMenu(btn.dataset.cancelSession));
+      });
+    };
+
+    const renderMentorSchedules = () => {
+      const container = document.getElementById('mentor-schedule-list');
+      if (!container) return;
+
+      container.innerHTML = mentorScheduleDays.map((day) => {
+        const windows = day.windows.filter((w) => activeMentorSubject === 'all' || w.subjectKey === activeMentorSubject);
+        if (windows.length === 0) return '';
+
+        const windowsHtml = windows.map((w) => {
+          const segs = freeSegments(w);
+          const full = quotaLeft(w.quotaKey) < SLOT_STEP;
+          const slotsHtml = segs.length === 0
+            ? `<p class="mt-3 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 py-2.5 text-center text-xs font-semibold text-slate-400">Fully booked</p>`
+            : `<div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
+                ${segs.map(([s, e]) => `
+                  <div class="flex items-center justify-between gap-2.5 rounded-xl bg-white dark:bg-slate-900 p-3 ring-1 ring-slate-200/80 dark:ring-slate-700">
+                    <div class="flex min-w-0 items-center gap-2.5">
+                      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-clock"/></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <p class="text-sm font-extrabold tabular-nums text-slate-900 dark:text-white">${fmtMin(s)}–${fmtMin(e)}</p>
+                        <p class="truncate text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">${e - s} min open</p>
+                      </div>
+                    </div>
+                    <button type="button" data-book-window="${w.id}" data-book-day="${day.dayLabel}" data-seg-start="${s}" data-seg-end="${e}" ${full ? 'disabled' : ''}
+                      class="inline-flex min-h-[38px] shrink-0 items-center justify-center rounded-xl px-3.5 text-xs font-extrabold transition-colors ${full ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed' : 'bg-blue-600 text-white shadow-xs hover:bg-blue-700'}">
+                      ${full ? 'Quota used' : 'Book'}
+                    </button>
+                  </div>
+                `).join('')}
+              </div>`;
+
+          return `
+            <article class="rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-4 ring-1 ring-slate-200/60 dark:ring-slate-800">
+              <div class="flex flex-wrap items-center gap-2">
+                ${w.type === 'Mock Revision' ? `<span class="rounded-md bg-sky-100 dark:bg-sky-950 px-2 py-0.5 text-[11px] font-extrabold text-sky-700 dark:text-sky-300">${w.type}</span>` : ''}
+                <span class="rounded-md bg-slate-200/70 dark:bg-slate-700 px-2 py-0.5 text-[11px] font-bold text-slate-700 dark:text-slate-200">${MENTORS[w.subjectKey].label}</span>
+                <span class="inline-flex items-center gap-1 rounded-md ${MENTORS[w.subjectKey].tone} px-2 py-0.5 text-[11px] font-bold">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-user"/></svg>
+                  ${MENTORS[w.subjectKey].name}
+                </span>
+                <span class="ml-auto text-xs font-bold tabular-nums text-slate-500 dark:text-slate-400">${w.windowTime}</span>
+              </div>
+              ${slotsHtml}
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <section class="min-w-0">
+            <h3 class="mb-2.5 text-sm font-extrabold tracking-tight text-slate-800 dark:text-slate-200">${day.dayLabel}</h3>
+            <div class="space-y-3">${windowsHtml}</div>
+          </section>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-book-window]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const { bookDay, bookWindow, segStart, segEnd } = btn.dataset;
+          openBookMenu(bookDay, bookWindow, Number(segStart), Number(segEnd));
+        });
+      });
+    };
+
+    const refreshMentorView = () => {
+      renderMentorQuotas();
+      renderConfirmSessions();
+      renderBookedSessions();
+      renderMentorSchedules();
+    };
+
+    // ---- Book menu ----
+    let bookDraft = null;
+    const chipOn = 'bg-blue-600 text-white shadow-xs';
+    const chipOff = 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700';
+
+    const syncBookMenu = () => {
+      const { w, dayLabel, seg, start } = bookDraft;
+      const left = quotaLeft(w.quotaKey);
+
+      // Duration choices that fit the open piece and the weekly quota
+      const options = [30, 60].filter((d) => start + d <= seg[1] && d <= left);
+      if (!options.includes(bookDraft.duration)) bookDraft.duration = options[0];
+      const durationEl = document.getElementById('book-duration');
+      durationEl.innerHTML = options.map((d) => `<option value="${d}" ${d === bookDraft.duration ? 'selected' : ''}>${d} min · ends ${fmtMin(start + d)}</option>`).join('');
+
+      document.querySelectorAll('#book-start-grid [data-start]').forEach((chip) => {
+        const on = Number(chip.dataset.start) === start;
+        chip.setAttribute('aria-pressed', String(on));
+        chip.className = `min-h-[42px] rounded-xl px-2 text-sm font-bold tabular-nums transition-colors ${on ? chipOn : chipOff}`;
+      });
+
+      setTextContent('book-warning', `You can cancel any time. If you cancel less than 24 hours before the start, your ${bookDraft.duration} min stay used in this week's quota.`);
+      setTextContent('book-confirm', `Confirm · ${bookDraft.duration} min`);
+    };
+
+    const openBookMenu = (dayLabel, windowId, segStart, segEnd) => {
+      const { w } = findWindow(windowId);
+      if (!w || quotaLeft(w.quotaKey) < SLOT_STEP) return;
+      bookDraft = { dayLabel, w, seg: [segStart, segEnd], start: segStart, duration: SLOT_STEP };
+
+      const m = MENTORS[w.subjectKey];
+      setTextContent('book-modal-sub', `${dayLabel} · ${m.name}${w.type === 'Mock Revision' ? ' · Mock Revision' : ''}`);
+
+      const starts = [];
+      for (let t = segStart; t + SLOT_STEP <= segEnd; t += SLOT_STEP) starts.push(t);
+      document.getElementById('book-start-grid').innerHTML = starts
+        .map((t) => `<button type="button" data-start="${t}" aria-pressed="false">${fmtMin(t)}</button>`)
+        .join('');
+      document.querySelectorAll('#book-start-grid [data-start]').forEach((chip) => {
+        chip.addEventListener('click', () => { bookDraft.start = Number(chip.dataset.start); syncBookMenu(); });
+      });
+
+      document.getElementById('book-focus').selectedIndex = w.type === 'Mock Revision' ? 2 : 0;
+      setTextContent('book-topic-label', `Specific topic · ${m.label} (optional)`);
+      document.getElementById('book-topic').innerHTML = `<option value="">Select a topic…</option>` + TOPICS[w.subjectKey].map((t) => `<option>${t}</option>`).join('');
+      document.getElementById('book-shot').value = '';
+      setTextContent('book-shot-name', 'Attach a screenshot of your problem');
+
+      syncBookMenu();
+      openModal('book-modal');
+    };
+
+    document.getElementById('book-duration')?.addEventListener('change', (e) => {
+      bookDraft.duration = Number(e.target.value);
+      syncBookMenu();
+    });
+
+    document.getElementById('book-shot')?.addEventListener('change', (e) => {
+      setTextContent('book-shot-name', e.target.files[0]?.name || 'Attach a screenshot of your problem');
+    });
+
+    document.getElementById('book-confirm')?.addEventListener('click', () => {
+      if (!bookDraft) return;
+      const { w, dayLabel, start, duration } = bookDraft;
+      const end = start + duration;
+      const quota = mentorQuotas[w.quotaKey];
+      // Re-check at the trust boundary: the piece must still be open and the quota must still fit
+      const stillOpen = freeSegments(w).some(([s, e]) => start >= s && end <= e);
+      if (!stillOpen || quota.used + duration > quota.max) { closeModal('book-modal'); refreshMentorView(); return; }
+
+      const id = `booked-${Date.now()}`;
+      w.bookings.push({ id, start, end });
+      quota.used += duration;
+      bookedSessionsState.upcoming.unshift({
+        id, windowId: w.id, quotaKey: w.quotaKey, type: w.type, subjectKey: w.subjectKey,
+        mentor: MENTORS[w.subjectKey].name,
+        date: dayLabel.replace(/^[A-Za-z]+,\s*/, ''),
+        time: `${fmtMin(start)}–${fmtMin(end)}`,
+        duration,
+        startAt: startAtOf(dayLabel, start)
+      });
+
+      activeSessionTab = 'upcoming';
+      document.querySelectorAll('.session-tab').forEach((t) => {
+        const isSel = t.dataset.sessionTab === 'upcoming';
+        t.setAttribute('aria-selected', String(isSel));
+        t.className = isSel
+          ? 'session-tab inline-flex items-center gap-1.5 min-h-[32px] rounded-lg px-2.5 text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all'
+          : 'session-tab inline-flex items-center gap-1.5 min-h-[32px] rounded-lg px-2.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all';
+      });
+
+      closeModal('book-modal');
+      refreshMentorView();
+      showToast(`Booked · ${dayLabel.split(', ')[1]} ${fmtMin(start)}–${fmtMin(end)}`);
+    });
+
+    // ---- Cancel menu ----
+    let cancelDraft = null;
+    const humanizeHours = (h) => (h < 1 ? 'less than an hour' : h < 24 ? `${Math.floor(h)} h` : `${Math.floor(h / 24)} days`);
+
+    const syncCancelMenu = () => {
+      const { hoursLeft, session } = cancelDraft;
+      const within24 = hoursLeft < 24;
+      const reason = document.querySelector('input[name="cancel-reason"]:checked')?.value;
+      const note = document.getElementById('cancel-note').value.trim();
+      const reasonOk = Boolean(reason) && (reason !== 'Other' || note.length > 0);
+      const acked = !within24 || document.getElementById('cancel-ack').checked;
+
+      document.getElementById('cancel-note-wrap').hidden = reason !== 'Other';
+      document.getElementById('cancel-ack-wrap').hidden = !within24;
+      document.getElementById('cancel-confirm').disabled = !(reasonOk && acked);
+    };
+
+    function openCancelMenu(sessionId) {
+      const session = bookedSessionsState.upcoming.find((s) => s.id === sessionId);
+      if (!session) return;
+      const hoursLeft = (session.startAt - PLATFORM_NOW.getTime()) / 36e5;
+      cancelDraft = { session, hoursLeft };
+
+      setTextContent('cancel-modal-sub', `${session.type} · ${session.mentor} · ${session.date}, ${session.time}`);
+      document.getElementById('cancel-reasons').innerHTML = CANCEL_REASONS.map((r, i) => `
+        <label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3.5 text-sm font-semibold text-slate-800 dark:text-slate-200 ring-1 ring-slate-200/70 dark:ring-slate-700">
+          <input type="radio" name="cancel-reason" value="${r}" class="h-4 w-4 accent-blue-600">
+          ${r}
+        </label>
+      `).join('');
+      document.getElementById('cancel-note').value = '';
+      document.getElementById('cancel-ack').checked = false;
+
+      const within24 = hoursLeft < 24;
+      const status = document.getElementById('cancel-status');
+      status.className = `rounded-xl p-3.5 text-xs font-bold leading-relaxed ${within24
+        ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 ring-1 ring-rose-200 dark:ring-rose-900'
+        : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-200 dark:ring-emerald-900'}`;
+      status.textContent = within24
+        ? `Starts in ${humanizeHours(hoursLeft)}. Your ${session.duration} min will stay used this week.`
+        : `Starts in ${humanizeHours(hoursLeft)}. Your ${session.duration} min will return to this week's quota.`;
+      setTextContent('cancel-ack-text', `I understand my ${session.duration} min stay used this week.`);
+
+      document.querySelectorAll('input[name="cancel-reason"]').forEach((r) => r.addEventListener('change', syncCancelMenu));
+      syncCancelMenu();
+      openModal('cancel-modal');
+    }
+
+    document.getElementById('cancel-note')?.addEventListener('input', () => cancelDraft && syncCancelMenu());
+    document.getElementById('cancel-ack')?.addEventListener('change', () => cancelDraft && syncCancelMenu());
+
+    document.getElementById('cancel-confirm')?.addEventListener('click', () => {
+      if (!cancelDraft) return;
+      const { session, hoursLeft } = cancelDraft;
+      const idx = bookedSessionsState.upcoming.findIndex((s) => s.id === session.id);
+      if (idx === -1) return;
+      bookedSessionsState.upcoming.splice(idx, 1);
+
+      // The time block reopens for others; the quota is only refunded outside the 24-hour window
+      const { w } = findWindow(session.windowId);
+      if (w) w.bookings = w.bookings.filter((b) => b.id !== session.id);
+      if (hoursLeft >= 24) {
+        const quota = mentorQuotas[session.quotaKey];
+        quota.used = Math.max(0, quota.used - session.duration);
+      }
+      // shortcut: the cancellation reason is not stored, send it to the backend when one exists
+
+      cancelDraft = null;
+      closeModal('cancel-modal');
+      refreshMentorView();
+      showToast('Session cancelled');
+    });
+
+    document.querySelectorAll('.mentor-subj-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const subj = tab.dataset.mentorSubject;
+        if (!subj) return;
+        activeMentorSubject = subj;
+        document.querySelectorAll('.mentor-subj-tab').forEach((t) => {
+          const isSelected = t.dataset.mentorSubject === activeMentorSubject;
+          t.setAttribute('aria-selected', String(isSelected));
+          t.className = isSelected
+            ? 'mentor-subj-tab min-h-[34px] rounded-lg px-3 text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all'
+            : 'mentor-subj-tab min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all';
+        });
+        renderMentorSchedules();
+      });
+    });
+
+    document.querySelectorAll('.session-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const mode = tab.dataset.sessionTab;
+        if (!mode) return;
+        activeSessionTab = mode;
+        document.querySelectorAll('.session-tab').forEach((t) => {
+          const isSelected = t.dataset.sessionTab === activeSessionTab;
+          t.setAttribute('aria-selected', String(isSelected));
+          t.className = isSelected
+            ? 'session-tab inline-flex items-center gap-1.5 min-h-[32px] rounded-lg px-2.5 text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all'
+            : 'session-tab inline-flex items-center gap-1.5 min-h-[32px] rounded-lg px-2.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all';
+        });
+        renderBookedSessions();
+      });
+    });
+
+    refreshMentorView();
   </script>
 </body>
 </html>
