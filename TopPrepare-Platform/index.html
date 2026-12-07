@@ -224,14 +224,14 @@
               <svg class="icon" aria-hidden="true"><use href="#ic-bar-chart"/></svg>
               <span class="hidden lg:inline truncate">My Analytics</span>
             </a>
-            <button type="button" data-view-target="champions-club" aria-current="false" class="nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
+			<a href="#champions-club" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
               <svg class="icon" aria-hidden="true"><use href="#ic-trophy"/></svg>
               <span class="hidden lg:inline truncate">Champions Club</span>
-            </button>
-            <button type="button" data-view-target="book-mentor" aria-current="false" class="nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
+            </a>
+			<a href="#book-mentor" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
               <svg class="icon" aria-hidden="true"><use href="#ic-calendar-check"/></svg>
               <span class="hidden lg:inline truncate">Book Mentor</span>
-            </button>
+            </a>
           </div>
         </div>
       </nav>
@@ -869,200 +869,6 @@
       </div>
 
       <!-- ===================================================================
-           VIEW 4: CHAMPIONS CLUB
-           =================================================================== -->
-      <div id="view-champions-club" class="view-panel" hidden>
-        <section aria-label="Champions Club overview" class="animate-stagger-1 mb-8 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="max-w-xl">
-              <p class="text-xs font-bold uppercase tracking-wider text-amber-400">TopPrepare Honor Roll · 230+ Average Tier</p>
-              <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-                Champions Club
-              </h2>
-              <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
-                Exclusive recognition for TopPrepare students maintaining a 230+ average score across timed mock exams and consistent weekly mastery.
-              </p>
-              <div class="mt-5 flex flex-wrap items-center gap-3">
-                <span class="inline-flex items-center gap-1.5 rounded-xl bg-amber-400/15 px-3.5 py-2 text-xs font-extrabold text-amber-300 ring-1 ring-amber-400/30">
-                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-trophy"/></svg>
-                  Your Status: Gold Tier Member (237.0 Avg)
-                </span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-4 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 shrink-0">
-              <div class="text-center px-3">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Global Rank</p>
-                <p class="mt-1 text-2xl font-black text-amber-400 tabular-nums">#3</p>
-                <p class="text-[11px] font-medium text-slate-400">across all cohorts</p>
-              </div>
-              <div class="text-center px-3 border-l border-white/10">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Mocks Taken</p>
-                <p class="mt-1 text-2xl font-black text-white tabular-nums">5</p>
-                <p class="text-[11px] font-bold text-emerald-400">verified exams</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="animate-stagger-2 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
-          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
-            <div>
-              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Champions Hall of Fame</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Ranked by verified mock average (minimum 4 mocks)</p>
-            </div>
-            <span class="rounded-full bg-amber-50 dark:bg-amber-950 px-3 py-1 text-xs font-extrabold text-amber-700 dark:text-amber-300">
-              Top 5 Scholars
-            </span>
-          </div>
-
-          <ol class="mt-4 space-y-2.5">
-            <li class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-3.5 ring-1 ring-slate-200/60 dark:ring-slate-800">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">1</span>
-                <div class="min-w-0">
-                  <p class="truncate text-sm font-extrabold text-slate-900 dark:text-white">Hannah Abbott</p>
-                  <p class="text-xs text-slate-500">99.5% accuracy · 6 mocks</p>
-                </div>
-              </div>
-              <span class="text-sm font-black text-slate-900 dark:text-white tabular-nums">239.0 Avg</span>
-            </li>
-            <li class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-3.5 ring-1 ring-slate-200/60 dark:ring-slate-800">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-extrabold">2</span>
-                <div class="min-w-0">
-                  <p class="truncate text-sm font-extrabold text-slate-900 dark:text-white">Oliver Bennett</p>
-                  <p class="text-xs text-slate-500">99% accuracy · 6 mocks</p>
-                </div>
-              </div>
-              <span class="text-sm font-black text-slate-900 dark:text-white tabular-nums">238.0 Avg</span>
-            </li>
-            <li class="flex items-center justify-between gap-3 rounded-2xl bg-blue-50/90 dark:bg-blue-950/50 p-3.5 ring-1 ring-blue-200 dark:ring-blue-800">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-xs font-extrabold">3</span>
-                <div class="min-w-0">
-                  <p class="truncate text-sm font-extrabold text-blue-950 dark:text-blue-100">David Brooks <span class="ml-1 text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">(You)</span></p>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">98.5% accuracy · 5 mocks</p>
-                </div>
-              </div>
-              <span class="text-sm font-black text-blue-950 dark:text-white tabular-nums">237.0 Avg</span>
-            </li>
-            <li class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-3.5 ring-1 ring-slate-200/60 dark:ring-slate-800">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-xs font-extrabold">4</span>
-                <div class="min-w-0">
-                  <p class="truncate text-sm font-bold text-slate-800 dark:text-slate-100">Charlotte Reid</p>
-                  <p class="text-xs text-slate-500">98% accuracy · 5 mocks</p>
-                </div>
-              </div>
-              <span class="text-sm font-black text-slate-800 dark:text-slate-200 tabular-nums">235.5 Avg</span>
-            </li>
-            <li class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-3.5 ring-1 ring-slate-200/60 dark:ring-slate-800">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-xs font-extrabold">5</span>
-                <div class="min-w-0">
-                  <p class="truncate text-sm font-bold text-slate-800 dark:text-slate-100">Sophia Turner</p>
-                  <p class="text-xs text-slate-500">97.5% accuracy · 5 mocks</p>
-                </div>
-              </div>
-              <span class="text-sm font-black text-slate-800 dark:text-slate-200 tabular-nums">234.5 Avg</span>
-            </li>
-          </ol>
-        </section>
-      </div>
-
-      <!-- ===================================================================
-           VIEW 5: BOOK MENTOR
-           =================================================================== -->
-      <div id="view-book-mentor" class="view-panel" hidden>
-        <section aria-label="Mentor support overview" class="animate-stagger-1 mb-8 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="max-w-xl">
-              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">Academic Guidance · Weekly Office Hours</p>
-              <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-                Book Mentor
-              </h2>
-              <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
-                Connect with your personal study mentor or subject instructors for diagnostic reviews, mock exam analysis, and personalized study planning.
-              </p>
-              <div class="mt-5 flex flex-wrap items-center gap-3">
-                <button type="button" data-view-target="dashboard" class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-bold text-slate-200 hover:bg-white/15 transition-colors">
-                  Back to Today's Focus
-                </button>
-              </div>
-            </div>
-
-            <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 shrink-0 max-w-xs">
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Assigned Mentor</p>
-              <div class="mt-3 flex items-center gap-3">
-                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-emerald-600 text-xs font-extrabold text-white">EC</span>
-                <div>
-                  <p class="text-sm font-extrabold text-white">Eleanor Chambers</p>
-                  <p class="text-xs text-slate-400">Personal Study Mentor</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="animate-stagger-2 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
-          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
-            <div>
-              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Available Teaching & Mentor Team</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Direct contact details for your enrolled groups</p>
-            </div>
-            <span class="rounded-full bg-blue-50 dark:bg-blue-950 px-3 py-1 text-xs font-extrabold text-blue-700 dark:text-blue-300">
-              3 Mentors
-            </span>
-          </div>
-
-          <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <article class="rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-4 ring-1 ring-slate-200/60 dark:ring-slate-800">
-              <div class="flex items-center gap-3">
-                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-emerald-600 text-xs font-extrabold text-white">EC</span>
-                <div class="min-w-0">
-                  <h4 class="truncate text-sm font-extrabold text-slate-900 dark:text-white">Eleanor Chambers</h4>
-                  <p class="truncate text-xs text-slate-500 dark:text-slate-400">Personal Study Mentor</p>
-                </div>
-              </div>
-              <p class="mt-3 text-xs text-slate-600 dark:text-slate-300">Study schedule optimization, exam readiness check-ins, and habit tracking.</p>
-              <a href="mailto:eleanor.chambers@topprepare.edu" class="mt-4 inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
-                <svg class="icon icon-sm text-blue-600" aria-hidden="true"><use href="#ic-mail"/></svg> Contact Mentor
-              </a>
-            </article>
-
-            <article class="rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-4 ring-1 ring-slate-200/60 dark:ring-slate-800">
-              <div class="flex items-center gap-3">
-                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-blue-600 text-xs font-extrabold text-white">AP</span>
-                <div class="min-w-0">
-                  <h4 class="truncate text-sm font-extrabold text-slate-900 dark:text-white">Arthur Pendelton</h4>
-                  <p class="truncate text-xs text-slate-500 dark:text-slate-400">Lead Math Instructor · MG-14</p>
-                </div>
-              </div>
-              <p class="mt-3 text-xs text-slate-600 dark:text-slate-300">Algebra, polynomials, combinatorics, and advanced NUET math problem sets.</p>
-              <a href="mailto:arthur.pendelton@topprepare.edu" class="mt-4 inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
-                <svg class="icon icon-sm text-blue-600" aria-hidden="true"><use href="#ic-mail"/></svg> Contact Instructor
-              </a>
-            </article>
-
-            <article class="rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-4 ring-1 ring-slate-200/60 dark:ring-slate-800">
-              <div class="flex items-center gap-3">
-                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-violet-600 text-xs font-extrabold text-white">CV</span>
-                <div class="min-w-0">
-                  <h4 class="truncate text-sm font-extrabold text-slate-900 dark:text-white">Claire Vance</h4>
-                  <p class="truncate text-xs text-slate-500 dark:text-slate-400">Critical Thinking · CTG-05</p>
-                </div>
-              </div>
-              <p class="mt-3 text-xs text-slate-600 dark:text-slate-300">Logical fallacies, assumption mapping, and timed Critical Thinking strategies.</p>
-              <a href="mailto:claire.vance@topprepare.edu" class="mt-4 inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
-                <svg class="icon icon-sm text-blue-600" aria-hidden="true"><use href="#ic-mail"/></svg> Contact Instructor
-              </a>
-            </article>
-          </div>
-        </section>
-      </div>
-
-      <!-- ===================================================================
            VIEW 6: PLATFORM GUIDELINES
            =================================================================== -->
       <div id="view-guidelines" class="view-panel" hidden>
@@ -1228,7 +1034,7 @@
 
     // 2. View Navigation Switcher
     let currentActiveView = 'dashboard';
-    const allViews = ['dashboard', 'workbooks', 'my-group', 'champions-club', 'book-mentor', 'guidelines'];
+    const allViews = ['dashboard', 'workbooks', 'my-group', 'guidelines'];
 
     const switchView = (targetView) => {
       currentActiveView = targetView;
@@ -1249,12 +1055,6 @@
       } else if (targetView === 'my-group') {
         if (eyebrow) eyebrow.textContent = 'Enrolled Study Groups';
         if (title) title.textContent = 'My Group';
-      } else if (targetView === 'champions-club') {
-        if (eyebrow) eyebrow.textContent = 'Honor Roll & Rankings';
-        if (title) title.textContent = 'Champions Club';
-      } else if (targetView === 'book-mentor') {
-        if (eyebrow) eyebrow.textContent = 'Academic Support';
-        if (title) title.textContent = 'Book Mentor';
       } else if (targetView === 'guidelines') {
         if (eyebrow) eyebrow.textContent = 'Student Handbook';
         if (title) title.textContent = 'Platform Guidelines';
@@ -1689,7 +1489,7 @@
           { code: 'L15', module: 'Combinatorics & Probability', date: 'Sat, Nov 21', title: 'Conditional Probability & Tree Diagrams', hwStatus: 'HW 15 · 76% (Late -20%)', hwType: 'late' }
         ],
         team: [
-          { initials: 'AP', color: 'bg-blue-600', name: 'Arthur Pendelton', role: 'Lead Math Instructor · MG-14', email: 'arthur.pendelton@topprepare.edu' },
+          { initials: 'AP', color: 'bg-blue-600', name: 'Arthur Pendelton', role: 'Math Instructor · MG-14', email: 'arthur.pendelton@topprepare.edu' },
           { initials: 'EC', color: 'bg-emerald-600', name: 'Eleanor Chambers', role: 'Personal Study Mentor', email: 'eleanor.chambers@topprepare.edu' }
         ]
       },
