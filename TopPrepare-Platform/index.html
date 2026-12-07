@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-title" content="TopPrepare">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>TopPrepare — Study Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-100 selection:text-blue-950 pb-24 md:pb-10">
+  <!-- Standardized 24x24 Lucide-Style Icon Sprite Sheet -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="ic-dashboard" viewBox="0 0 24 24">
+        <rect width="7" height="9" x="3" y="3" rx="1"/>
+        <rect width="7" height="5" x="14" y="3" rx="1"/>
+        <rect width="7" height="9" x="14" y="12" rx="1"/>
+        <rect width="7" height="5" x="3" y="16" rx="1"/>
+      </symbol>
+      <symbol id="ic-graduation-cap" viewBox="0 0 24 24">
+        <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/>
+        <path d="M22 10v6"/>
+        <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
+      </symbol>
+      <symbol id="ic-book-open" viewBox="0 0 24 24">
+        <path d="M12 7v14"/>
+        <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+      </symbol>
+      <symbol id="ic-crosshair" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/>
+        <line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/>
+      </symbol>
+      <symbol id="ic-file-check" viewBox="0 0 24 24">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+        <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+        <path d="m9 15 2 2 4-4"/>
+      </symbol>
+      <symbol id="ic-trophy" viewBox="0 0 24 24">
+        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+        <path d="M4 22h16"/>
+        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+        <path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/>
+        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+      </symbol>
+      <symbol id="ic-bar-chart" viewBox="0 0 24 24">
+        <line x1="12" x2="12" y1="20" y2="10"/>
+        <line x1="18" x2="18" y1="20" y2="4"/>
+        <line x1="6" x2="6" y1="20" y2="16"/>
+      </symbol>
+      <symbol id="ic-bell" viewBox="0 0 24 24">
+        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+      </symbol>
+      <symbol id="ic-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+        <path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+      </symbol>
+      <symbol id="ic-moon" viewBox="0 0 24 24">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </symbol>
+      <symbol id="ic-monitor" viewBox="0 0 24 24">
+        <rect width="20" height="14" x="2" y="3" rx="2"/>
+        <line x1="8" x2="16" y1="21" y2="21"/>
+        <line x1="12" x2="12" y1="17" y2="21"/>
+      </symbol>
+      <symbol id="ic-log-out" viewBox="0 0 24 24">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>
+      </symbol>
+      <symbol id="ic-play-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>
+      </symbol>
+      <symbol id="ic-video" viewBox="0 0 24 24">
+        <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/>
+        <rect x="2" y="6" width="14" height="12" rx="2"/>
+      </symbol>
+      <symbol id="ic-file-text" viewBox="0 0 24 24">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+        <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+        <path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
+      </symbol>
+      <symbol id="ic-pen-tool" viewBox="0 0 24 24">
+        <path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/>
+        <path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/>
+        <path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/>
+      </symbol>
+      <symbol id="ic-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </symbol>
+      <symbol id="ic-user" viewBox="0 0 24 24">
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </symbol>
+      <symbol id="ic-users" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </symbol>
+      <symbol id="ic-check" viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12"/>
+      </symbol>
+      <symbol id="ic-check-circle" viewBox="0 0 24 24">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+        <path d="m9 11 3 3L22 4"/>
+      </symbol>
+      <symbol id="ic-zap" viewBox="0 0 24 24">
+        <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+      </symbol>
+      <symbol id="ic-layers" viewBox="0 0 24 24">
+        <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+        <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+        <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+      </symbol>
+      <symbol id="ic-flask" viewBox="0 0 24 24">
+        <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/>
+        <path d="M8.5 2h7"/><path d="M7 16h10"/>
+      </symbol>
+      <symbol id="ic-flame" viewBox="0 0 24 24">
+        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+      </symbol>
+      <symbol id="ic-mail" viewBox="0 0 24 24">
+        <rect width="20" height="16" x="2" y="4" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </symbol>
+      <symbol id="ic-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6"/>
+      </symbol>
+      <symbol id="ic-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+        <path d="M2 12h20"/>
+      </symbol>
+      <symbol id="ic-calendar-check" viewBox="0 0 24 24">
+        <path d="M8 2v4"/><path d="M16 2v4"/>
+        <rect width="18" height="18" x="3" y="4" rx="2"/>
+        <path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>
+      </symbol>
+      <symbol id="ic-settings" viewBox="0 0 24 24">
+        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </symbol>
+      <symbol id="ic-help-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+        <path d="M12 17h.01"/>
+      </symbol>
+      <symbol id="ic-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+      </symbol>
+      <symbol id="ic-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="flex min-h-screen">
+    <!-- Persistent Left Navigation Rail -->
+    <aside aria-label="Primary sidebar" class="fixed inset-y-0 left-0 z-40 hidden md:flex flex-col border-r border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 w-[76px] lg:w-64">
+      <!-- Brand Header -->
+      <div class="flex h-16 shrink-0 items-center gap-3 px-4 border-b border-slate-100 dark:border-slate-800">
+        <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-600 text-white shadow-sm">
+          <svg class="icon" aria-hidden="true"><use href="#ic-graduation-cap"/></svg>
+        </div>
+        <div class="min-w-0 flex-1 hidden lg:block">
+          <span class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">TopPrepare</span>
+          <p class="truncate text-xs font-medium text-slate-500 dark:text-slate-400">Groups: MG-14 · CTG-05</p>
+        </div>
+      </div>
+
+      <!-- Main Navigation -->
+      <nav aria-label="Main navigation" class="flex-1 space-y-6 overflow-y-auto px-3.5 py-5">
+        <div>
+          <p class="hidden lg:block px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Study Hub</p>
+          <div class="space-y-1">
+            <button type="button" data-view-target="dashboard" aria-current="page" class="nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl bg-blue-50 dark:bg-blue-950/70 px-3 text-left text-sm font-bold text-blue-700 dark:text-blue-300 ring-1 ring-blue-200/70 dark:ring-blue-800/60 transition-colors">
+              <svg class="icon" aria-hidden="true"><use href="#ic-dashboard"/></svg>
+              <span class="hidden lg:inline truncate">Today's Focus</span>
+            </button>
+            <button type="button" data-view-target="workbooks" aria-current="false" class="nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
+              <svg class="icon" aria-hidden="true"><use href="#ic-book-open"/></svg>
+              <span class="hidden lg:inline truncate">Smart Workbooks</span>
+            </button>
+            <a href="#arena" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
+              <svg class="icon" aria-hidden="true"><use href="#ic-crosshair"/></svg>
+              <span class="hidden lg:inline truncate">Practice Arena</span>
+            </a>
+            <a href="#mocks" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
+              <svg class="icon" aria-hidden="true"><use href="#ic-file-check"/></svg>
+              <span class="hidden lg:inline truncate">Mock Simulator</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p class="hidden lg:block px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Group & Progress</p>
+          <div class="space-y-1">
+            <button type="button" data-view-target="my-group" aria-current="false" class="nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
+              <svg class="icon" aria-hidden="true"><use href="#ic-graduation-cap"/></svg>
+              <span class="hidden lg:inline truncate">My Group</span>
+            </button>
+            <a href="#analytics" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
+              <svg class="icon" aria-hidden="true"><use href="#ic-bar-chart"/></svg>
+              <span class="hidden lg:inline truncate">My Analytics</span>
+            </a>
+            <button type="button" data-view-target="champions-club" aria-current="false" class="nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
+              <svg class="icon" aria-hidden="true"><use href="#ic-trophy"/></svg>
+              <span class="hidden lg:inline truncate">Champions Club</span>
+            </button>
+            <button type="button" data-view-target="book-mentor" aria-current="false" class="nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
+              <svg class="icon" aria-hidden="true"><use href="#ic-calendar-check"/></svg>
+              <span class="hidden lg:inline truncate">Book Mentor</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Bottom Utility Footer -->
+      <div class="shrink-0 space-y-2 border-t border-slate-100 dark:border-slate-800 p-3.5">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-1">
+          <button type="button" data-view-target="guidelines" aria-current="false" title="Platform Guidelines" class="nav-view-btn flex min-h-[44px] flex-1 w-full items-center justify-center gap-2 rounded-xl px-2.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
+            <svg class="icon" aria-hidden="true"><use href="#ic-help-circle"/></svg>
+            <span class="hidden lg:inline truncate">Guidelines</span>
+          </button>
+
+          <button type="button" data-open-modal="settings-modal" title="Profile & Account Settings" class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors" aria-label="Settings">
+            <svg class="icon" aria-hidden="true"><use href="#ic-settings"/></svg>
+          </button>
+
+          <button type="button" id="theme-toggle" title="Cycle theme: Auto, Light, or Dark" class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors" aria-label="Theme: Light">
+            <svg class="icon" id="theme-icon" aria-hidden="true"><use href="#ic-sun"/></svg>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 rounded-xl px-2.5 py-2 border-t border-slate-100 dark:border-slate-800/80">
+          <span id="sidebar-avatar" class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-slate-900 dark:bg-blue-600 text-xs font-extrabold text-white">DB</span>
+          <div class="min-w-0 flex-1 hidden lg:block">
+            <p id="sidebar-user-name" class="truncate text-sm font-bold text-slate-900 dark:text-white">David Brooks</p>
+            <p id="sidebar-user-target" class="truncate text-xs font-medium text-slate-500">Avg: 237 / 240</p>
+          </div>
+          <button type="button" aria-label="Sign out" title="Sign out" class="hidden lg:grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-colors">
+            <svg class="icon" aria-hidden="true"><use href="#ic-log-out"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main id="main-content" class="flex-1 min-w-0 md:ml-[76px] lg:ml-64 px-4 sm:px-6 lg:px-10 py-6 max-w-6xl mx-auto w-full">
+
+      <!-- Shared Top Utility Bar -->
+      <header class="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p id="header-eyebrow" class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Saturday, Dec 5 · Exam Readiness</p>
+          <h1 id="header-title" class="mt-0.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Welcome back, David Brooks
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <!-- Mobile Quick Access for Guidelines & Settings -->
+          <button type="button" data-view-target="guidelines" aria-label="Platform Guidelines" class="grid md:hidden h-[38px] w-[38px] place-items-center rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-800 hover:bg-slate-50 transition-colors">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-help-circle"/></svg>
+          </button>
+          <button type="button" data-open-modal="settings-modal" aria-label="Profile Settings" class="grid md:hidden h-[38px] w-[38px] place-items-center rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-800 hover:bg-slate-50 transition-colors">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-settings"/></svg>
+          </button>
+
+          <!-- Live Workshops Dropdown -->
+          <div class="relative" id="workshops-wrapper">
+            <button type="button" id="workshops-btn" aria-expanded="false" aria-haspopup="true" class="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-950/80 px-3.5 py-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300 ring-1 ring-emerald-200 dark:ring-emerald-800 hover:bg-emerald-100 transition-colors">
+              <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+              <span class="hidden sm:inline">Live Workshops</span>
+              <span class="sm:hidden">Live</span>
+              <span class="rounded-full bg-emerald-600 px-1.5 py-0.5 text-[10px] font-extrabold text-white tabular-nums">4 live</span>
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-chevron-down"/></svg>
+            </button>
+
+            <div id="workshops-menu" hidden class="absolute right-0 mt-2 w-80 sm:w-96 origin-top-right rounded-2xl bg-white dark:bg-slate-900 p-3 shadow-xl ring-1 ring-slate-900/10 dark:ring-slate-700 z-50">
+              <div class="flex items-center justify-between px-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                <span class="text-xs font-extrabold text-slate-900 dark:text-white">Active Live Workshops</span>
+                <span class="text-[11px] font-semibold text-emerald-600">Live Now</span>
+              </div>
+              <ul class="mt-2 space-y-1.5">
+                <li>
+                  <a href="#workshop-1" class="flex items-center justify-between gap-2 rounded-xl p-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-extrabold text-slate-900 dark:text-white">1. Critical Thinking Evening Board</p>
+                      <p class="truncate text-[11px] text-slate-500">Claire Vance · Ends 17:30</p>
+                    </div>
+                    <span class="shrink-0 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white">Join</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#workshop-2" class="flex items-center justify-between gap-2 rounded-xl p-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-extrabold text-slate-900 dark:text-white">2. Quadratic Inequalities Clinic</p>
+                      <p class="truncate text-[11px] text-slate-500">Arthur Pendelton · Ends 17:00</p>
+                    </div>
+                    <span class="shrink-0 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white">Join</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#workshop-3" class="flex items-center justify-between gap-2 rounded-xl p-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-extrabold text-slate-900 dark:text-white">3. Combinatorics Speed Drills</p>
+                      <p class="truncate text-[11px] text-slate-500">Eleanor Chambers · Ends 18:00</p>
+                    </div>
+                    <span class="shrink-0 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white">Join</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#workshop-4" class="flex items-center justify-between gap-2 rounded-xl p-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-extrabold text-slate-900 dark:text-white">4. Mock #15 Mistake Walkthrough</p>
+                      <p class="truncate text-[11px] text-slate-500">Liam Carter · Ends 18:15</p>
+                    </div>
+                    <span class="shrink-0 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white">Join</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <button type="button" aria-label="Notifications, 3 unread" class="relative grid h-[42px] w-[42px] place-items-center rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-800 hover:bg-slate-50 transition-colors">
+            <svg class="icon" aria-hidden="true"><use href="#ic-bell"/></svg>
+            <span class="absolute -top-1 -right-1 grid h-5 min-w-[20px] place-items-center rounded-full bg-rose-600 px-1 text-[10px] font-extrabold text-white tabular-nums">3</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ===================================================================
+           VIEW 1: DASHBOARD (TODAY'S FOCUS)
+           =================================================================== -->
+      <div id="view-dashboard" class="view-panel">
+        <!-- Today's Live Lesson Hero + Score Standing -->
+        <section aria-label="Next live lesson and score overview" class="animate-stagger-1 mb-8 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-xl">
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">Today's Live Lesson · Math</p>
+              <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                Advanced Polynomials & Roots
+              </h2>
+
+              <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
+                <span class="inline-flex items-center gap-1.5 font-semibold">
+                  <svg class="icon icon-sm text-blue-400" aria-hidden="true"><use href="#ic-user"/></svg>
+                  Instructor: <strong class="font-bold text-white">Arthur Pendelton</strong>
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-semibold">
+                  <svg class="icon icon-sm text-emerald-400" aria-hidden="true"><use href="#ic-clock"/></svg>
+                  15:00 – <strong class="font-bold text-white">Ends at 16:00</strong>
+                </span>
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <a href="https://meet.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-extrabold text-white shadow-md shadow-blue-600/25 hover:bg-blue-500 transition-colors">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-video"/></svg>
+                  Join Live Classroom
+                </a>
+                <button type="button" data-view-target="my-group" class="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-bold text-slate-200 hover:bg-white/15 transition-colors">
+                  <svg class="icon icon-sm text-sky-400" aria-hidden="true"><use href="#ic-graduation-cap"/></svg>
+                  Open My Group
+                </button>
+              </div>
+            </div>
+
+            <!-- Unified Score Benchmark Card -->
+            <div class="flex items-center gap-5 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 shrink-0">
+              <div class="relative h-20 w-20 shrink-0" role="img" aria-label="Average score 237 out of 240">
+                <svg class="h-full w-full -rotate-90" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="6"></circle>
+                  <circle cx="40" cy="40" r="34" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"
+                    stroke-dasharray="213.63" stroke-dashoffset="2.67"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="text-2xl font-black tabular-nums leading-none">237</span>
+                  <span class="mt-0.5 text-[10px] font-bold text-slate-400">/ 240</span>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Group Standing</p>
+                <p class="text-lg font-extrabold text-white tabular-nums">
+                  Rank #1 <span class="text-xs font-semibold text-emerald-400">(+10 vs 227 avg)</span>
+                </p>
+                <div class="flex items-center gap-4 pt-1 text-xs font-semibold text-slate-300">
+                  <span class="inline-flex items-center gap-1">
+                    <svg class="icon icon-sm text-orange-400" aria-hidden="true"><use href="#ic-flame"/></svg>
+                    28-day streak
+                  </span>
+                  <span>94% accuracy</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dashboard Two-Column Grid -->
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+
+          <!-- LEFT COLUMN: Today's Study Plan (System-Tracked Cards) -->
+          <div class="lg:col-span-7 animate-stagger-2">
+            <section aria-labelledby="checklist-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+              <div class="flex items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+                <div>
+                  <h2 id="checklist-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Today's Study Plan</h2>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400">3 remaining tasks (~80 min total) · Auto-tracked on completion</p>
+                </div>
+                <span class="rounded-full bg-emerald-50 dark:bg-emerald-950 px-3 py-1 text-xs font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums">
+                  2 / 5 Done
+                </span>
+              </div>
+
+              <ul id="study-tasks" class="mt-4 space-y-3">
+                <!-- Task 1 -->
+                <li class="flex items-center gap-3.5 rounded-2xl bg-blue-50/50 dark:bg-blue-950/20 p-3.5 ring-1 ring-blue-200/70 dark:ring-blue-900/50">
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
+                    <svg class="icon" aria-hidden="true"><use href="#ic-book-open"/></svg>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2">
+                      <span class="text-[11px] font-bold text-blue-700 dark:text-blue-400">Workbook</span>
+                      <span class="text-[11px] font-semibold text-rose-600">· Due 23:59</span>
+                    </div>
+                    <p class="truncate text-sm font-extrabold text-slate-900 dark:text-white">HW 20. Quadratic Functions & Intercepts</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Stage 2 of 3 · ~17 min</p>
+                  </div>
+                  <button type="button" data-view-target="workbooks" class="min-h-[38px] shrink-0 rounded-xl bg-blue-600 px-3.5 text-xs font-extrabold text-white hover:bg-blue-700 transition-colors">
+                    Continue
+                  </button>
+                </li>
+
+                <!-- Task 2 -->
+                <li class="flex items-center gap-3.5 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 p-3.5 ring-1 ring-slate-200/60 dark:ring-slate-800">
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-100/80 dark:bg-violet-950 text-violet-700 dark:text-violet-300">
+                    <svg class="icon" aria-hidden="true"><use href="#ic-layers"/></svg>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <span class="text-[11px] font-bold text-violet-700 dark:text-violet-400">Spaced Repetition</span>
+                    <p class="truncate text-sm font-bold text-slate-900 dark:text-white">10 Flashcards Review</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Quick memory check · ~3 min</p>
+                  </div>
+                  <button type="button" class="min-h-[38px] shrink-0 rounded-xl bg-white dark:bg-slate-800 px-3.5 text-xs font-bold text-slate-800 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-50 transition-colors">
+                    Review
+                  </button>
+                </li>
+
+                <!-- Task 3 -->
+                <li class="flex items-center gap-3.5 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 p-3.5 ring-1 ring-slate-200/60 dark:ring-slate-800">
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-indigo-100/80 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                    <svg class="icon" aria-hidden="true"><use href="#ic-file-check"/></svg>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <span class="text-[11px] font-bold text-indigo-700 dark:text-indigo-400">Timed Simulation</span>
+                    <p class="truncate text-sm font-bold text-slate-900 dark:text-white">Critical Thinking Mock Exam #16</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Full section timing · ~60 min</p>
+                  </div>
+                  <button type="button" class="min-h-[38px] shrink-0 rounded-xl bg-white dark:bg-slate-800 px-3.5 text-xs font-bold text-slate-800 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-50 transition-colors">
+                    Start
+                  </button>
+                </li>
+
+                <!-- Completed Task 4 -->
+                <li class="flex items-center gap-3.5 rounded-2xl px-3.5 py-2.5 opacity-65">
+                  <span aria-hidden="true" class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-500 text-white">
+                    <svg class="icon icon-sm"><use href="#ic-check"/></svg>
+                  </span>
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-zap"/></svg>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-semibold text-slate-600 dark:text-slate-400 line-through">Daily TopPrepare Sprint (8/8 correct)</p>
+                  </div>
+                  <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Completed</span>
+                </li>
+
+                <!-- Completed Task 5 -->
+                <li class="flex items-center gap-3.5 rounded-2xl px-3.5 py-2.5 opacity-65">
+                  <span aria-hidden="true" class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-500 text-white">
+                    <svg class="icon icon-sm"><use href="#ic-check"/></svg>
+                  </span>
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-video"/></svg>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-semibold text-slate-600 dark:text-slate-400 line-through">Live Seminar with Claire Vance (Critical Thinking)</p>
+                  </div>
+                  <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Attended</span>
+                </li>
+              </ul>
+
+              <!-- Mistake Lab Callout -->
+              <div class="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 px-4 py-3 ring-1 ring-rose-200/70 dark:ring-rose-900/50">
+                <div class="flex items-center gap-3 min-w-0">
+                  <svg class="icon text-rose-600 shrink-0" aria-hidden="true"><use href="#ic-flask"/></svg>
+                  <p class="text-xs font-bold text-rose-950 dark:text-rose-200 truncate">
+                    2 missed questions in Mistake Lab ready for blind retry
+                  </p>
+                </div>
+                <button type="button" class="shrink-0 text-xs font-extrabold text-rose-700 dark:text-rose-300 hover:underline">
+                  Fix now →
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN: Weekly Consistency + Group/Global Leaderboard -->
+          <div class="space-y-6 lg:col-span-5 animate-stagger-3">
+            <!-- Weekly Consistency Card -->
+            <section aria-labelledby="weekly-habit-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <svg class="icon text-orange-500" aria-hidden="true"><use href="#ic-flame"/></svg>
+                  <h2 id="weekly-habit-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Weekly Consistency</h2>
+                </div>
+                <span class="text-xs font-extrabold text-orange-600 dark:text-orange-400 tabular-nums">767 min this week</span>
+              </div>
+
+              <div class="mt-4 grid grid-cols-7 gap-1.5 rounded-2xl bg-orange-50/70 dark:bg-orange-950/30 p-3 text-center">
+                <div>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm"><use href="#ic-flame"/></svg></span>
+                  <span class="mt-1 block text-[10px] font-bold text-slate-500">Sun</span>
+                </div>
+                <div>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm"><use href="#ic-flame"/></svg></span>
+                  <span class="mt-1 block text-[10px] font-bold text-slate-500">Mon</span>
+                </div>
+                <div>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm"><use href="#ic-flame"/></svg></span>
+                  <span class="mt-1 block text-[10px] font-bold text-slate-500">Tue</span>
+                </div>
+                <div>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm"><use href="#ic-flame"/></svg></span>
+                  <span class="mt-1 block text-[10px] font-bold text-slate-500">Wed</span>
+                </div>
+                <div>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm"><use href="#ic-flame"/></svg></span>
+                  <span class="mt-1 block text-[10px] font-bold text-slate-500">Thu</span>
+                </div>
+                <div>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm"><use href="#ic-flame"/></svg></span>
+                  <span class="mt-1 block text-[10px] font-bold text-slate-500">Fri</span>
+                </div>
+                <div>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-600 text-white ring-2 ring-orange-300"><svg class="icon icon-sm"><use href="#ic-flame"/></svg></span>
+                  <span class="mt-1 block text-[10px] font-extrabold text-orange-600">Sat</span>
+                </div>
+              </div>
+
+              <div class="mt-4 space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs font-bold">
+                    <span class="text-slate-600 dark:text-slate-300">Daily Sprints</span>
+                    <span class="text-emerald-600 tabular-nums">5 / 5 Done</span>
+                  </div>
+                  <div class="mt-1 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div class="h-full rounded-full bg-emerald-500" style="width: 100%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-bold">
+                    <span class="text-slate-600 dark:text-slate-300">Weekly Workbooks</span>
+                    <span class="text-slate-700 dark:text-slate-200 tabular-nums">6 / 7</span>
+                  </div>
+                  <div class="mt-1 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div class="h-full rounded-full bg-blue-600" style="width: 85.7%"></div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="text-xs font-bold text-slate-600 dark:text-slate-300">1-on-1 Office Hours (0/1)</span>
+                  <button type="button" data-view-target="book-mentor" class="text-xs font-extrabold text-blue-600 dark:text-blue-400 hover:underline">Book session →</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Leaderboard with Group / Global Switcher -->
+            <section aria-labelledby="leaderboard-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <svg class="icon text-amber-500" aria-hidden="true"><use href="#ic-trophy"/></svg>
+                  <h2 id="leaderboard-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Leaderboard</h2>
+                </div>
+
+                <div role="group" aria-label="Leaderboard scope" class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
+                  <button type="button" data-scope="group" aria-pressed="true" class="scope-btn inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-extrabold text-white shadow-xs transition-all">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-users"/></svg>
+                    Group
+                  </button>
+                  <button type="button" data-scope="global" aria-pressed="false" class="scope-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-globe"/></svg>
+                    Global
+                  </button>
+                </div>
+              </div>
+
+              <div role="tablist" aria-label="Filter scores by subject" class="mt-3.5 grid grid-cols-3 gap-1 rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+                <button type="button" role="tab" aria-selected="true" data-tab="total" class="lb-tab min-h-[34px] rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all">Total (/240)</button>
+                <button type="button" role="tab" aria-selected="false" data-tab="math" class="lb-tab min-h-[34px] rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">Math (/120)</button>
+                <button type="button" role="tab" aria-selected="false" data-tab="crit" class="lb-tab min-h-[34px] rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">Crit (/120)</button>
+              </div>
+
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+                <span id="lb-scope-label">Average Scores · Top 5</span>
+                <span id="lb-avg-label" class="tabular-nums">Group Avg: 227.0</span>
+              </div>
+
+              <ol id="leaderboard-list" class="mt-2.5 space-y-2"></ol>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           VIEW 2: SMART WORKBOOKS
+           =================================================================== -->
+      <div id="view-workbooks" class="view-panel" hidden>
+        <!-- Workbooks Summary Hero -->
+        <section aria-label="Workbooks progress summary" class="animate-stagger-1 mb-8 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-xl">
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">3-Stage Mastery · Math & Critical Thinking</p>
+              <h2 id="wb-hero-title" class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                5 Workbooks In Progress
+              </h2>
+
+              <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
+                <span class="inline-flex items-center gap-1.5 font-semibold">
+                  <svg class="icon icon-sm text-blue-400" aria-hidden="true"><use href="#ic-book-open"/></svg>
+                  Priority: <strong class="font-bold text-white">HW 20 · Due Today 23:59</strong>
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-semibold">
+                  <svg class="icon icon-sm text-emerald-400" aria-hidden="true"><use href="#ic-check-circle"/></svg>
+                  Completed: <strong id="wb-hero-done-count" class="font-bold text-white tabular-nums">6 Workbooks</strong>
+                </span>
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <button type="button" class="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-extrabold text-white shadow-md shadow-blue-600/25 hover:bg-blue-500 transition-colors">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-play-circle"/></svg>
+                  Resume HW 20 (Stage 2/3)
+                </button>
+                <button type="button" data-view-target="dashboard" class="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-bold text-slate-200 hover:bg-white/15 transition-colors">
+                  Back to Today's Focus
+                </button>
+              </div>
+            </div>
+
+            <!-- Workbooks Benchmark Card -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 rounded-2xl bg-white/5 p-4 sm:p-5 ring-1 ring-white/10 shrink-0">
+              <div class="text-center px-2">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active</p>
+                <p id="wb-stat-active" class="mt-1 text-2xl font-black text-sky-400 tabular-nums">5</p>
+                <p class="text-[11px] font-medium text-slate-400">workbooks</p>
+              </div>
+              <div class="text-center px-2 border-x border-white/10">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Completed</p>
+                <p id="wb-stat-done" class="mt-1 text-2xl font-black text-white tabular-nums">6</p>
+                <p class="text-[11px] font-bold text-emerald-400">mastered</p>
+              </div>
+              <div class="text-center px-2">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Avg Score</p>
+                <p id="wb-stat-avg" class="mt-1 text-2xl font-black text-emerald-400 tabular-nums">91%</p>
+                <p class="text-[11px] font-medium text-slate-400">after penalties</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Workbooks List Card -->
+        <section aria-labelledby="workbooks-list-heading" class="animate-stagger-2 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div class="min-w-0">
+              <h2 id="workbooks-list-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Smart Workbooks</h2>
+              <p id="workbooks-subtitle" class="text-xs font-medium text-slate-500 dark:text-slate-400">In Progress · 3-stage mastery progression (Late submissions incur -20%)</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <!-- Status Switcher -->
+              <div role="tablist" aria-label="Filter workbooks by status" class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+                <button type="button" role="tab" aria-selected="true" data-wb-tab="in-progress" class="wb-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-extrabold bg-blue-600 text-white shadow-xs transition-all tabular-nums">
+                  In Progress (5)
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-wb-tab="completed" class="wb-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all tabular-nums">
+                  Completed (6)
+                </button>
+              </div>
+
+              <!-- Subject Filter -->
+              <div role="tablist" aria-label="Filter workbooks by subject" class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+                <button type="button" role="tab" aria-selected="true" data-wb-subject="all" class="wb-subj-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all">
+                  All
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-wb-subject="math" class="wb-subj-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">
+                  Math
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-wb-subject="crit" class="wb-subj-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">
+                  Critical Thinking
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="workbooks-list" class="mt-4 space-y-3"></div>
+        </section>
+      </div>
+
+      <!-- ===================================================================
+           VIEW 3: MY GROUP
+           =================================================================== -->
+      <div id="view-my-group" class="view-panel" hidden>
+        <!-- Active Group Hero (Fixed Min-Height & Vertical Compact Stats on Right) -->
+        <section aria-label="Selected group overview" class="animate-stagger-1 mb-6 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-7 text-white shadow-lg ring-1 ring-white/10">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="min-w-0 flex-1 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="group-badge" class="rounded-lg bg-blue-500/20 px-2.5 py-1 text-xs font-extrabold text-sky-300 ring-1 ring-blue-400/30">
+                  MG-14 · Math
+                </span>
+                <span id="group-schedule" class="text-xs font-semibold text-slate-400">
+                  Tue, Thu, Sat · 15:00 – 16:00
+                </span>
+              </div>
+
+              <h2 id="next-topic" class="mt-3 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                Next Live Lesson: Advanced Polynomials & Roots
+              </h2>
+
+              <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
+                <span class="inline-flex items-center gap-1.5 font-semibold">
+                  <svg class="icon icon-sm text-blue-400" aria-hidden="true"><use href="#ic-user"/></svg>
+                  Instructor: <strong id="group-instructor" class="font-bold text-white">Arthur Pendelton</strong>
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-semibold">
+                  <svg class="icon icon-sm text-emerald-400" aria-hidden="true"><use href="#ic-clock"/></svg>
+                  <span id="group-endtime">Today, 15:00 – Ends at 16:00</span>
+                </span>
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <a href="https://meet.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-extrabold text-white shadow-md shadow-blue-600/25 hover:bg-blue-500 transition-colors">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-video"/></svg>
+                  Join Live Classroom
+                </a>
+              </div>
+            </div>
+
+            <!-- Compact Vertical Group Performance Summary -->
+            <div class="w-full lg:w-64 shrink-0 divide-y divide-white/10 rounded-2xl bg-white/5 px-4 py-2 ring-1 ring-white/10">
+              <div class="flex items-center justify-between py-2">
+                <span class="text-xs font-bold text-slate-400">Your Avg</span>
+                <span class="text-sm font-black text-sky-400 tabular-nums"><span id="stat-your-avg">119.0</span> <span class="text-[11px] font-semibold text-slate-400">/ 120</span></span>
+              </div>
+              <div class="flex items-center justify-between py-2">
+                <span class="text-xs font-bold text-slate-400">Group Avg</span>
+                <span class="text-sm font-black text-white tabular-nums"><span id="stat-group-avg">113.5</span> <span id="stat-delta" class="text-[11px] font-bold text-emerald-400">(+5.5)</span></span>
+              </div>
+              <div class="flex items-center justify-between py-2">
+                <span class="text-xs font-bold text-slate-400">Attendance</span>
+                <span class="text-sm font-black text-white tabular-nums"><span id="stat-attendance">20/20</span> <span class="text-[11px] font-semibold text-emerald-400">(100%)</span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Group Switcher Bar -->
+        <div class="animate-stagger-2 mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white dark:bg-slate-900 px-4 py-3 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+          <div class="flex items-center gap-2">
+            <svg class="icon icon-sm text-blue-600 dark:text-blue-400" aria-hidden="true"><use href="#ic-graduation-cap"/></svg>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Enrolled Group</span>
+          </div>
+          <div role="tablist" aria-label="Select enrolled group" class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+            <button type="button" role="tab" aria-selected="true" data-group="mg14" class="group-tab min-h-[36px] rounded-lg px-3.5 text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow-xs transition-all">
+              MG-14
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-group="ctg05" class="group-tab min-h-[36px] rounded-lg px-3.5 text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+              CTG-05
+            </button>
+          </div>
+        </div>
+
+        <!-- My Group Two-Column Grid (7 / 5 split gives Group Teaching Team comfortable width) -->
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+          <!-- LEFT COLUMN: Searchable & Paginated Lesson Recordings & Materials -->
+          <div class="lg:col-span-7 animate-stagger-2">
+            <section aria-labelledby="lessons-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+                <div>
+                  <h2 id="lessons-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Lesson Recordings & Materials</h2>
+                  <p id="lessons-subtitle" class="text-xs font-medium text-slate-500 dark:text-slate-400">Math · Completed sessions & board PDFs</p>
+                </div>
+                <span id="lesson-count-badge" class="rounded-full bg-blue-50 dark:bg-blue-950 px-3 py-1 text-xs font-extrabold text-blue-700 dark:text-blue-300 tabular-nums">
+                  6 Lessons
+                </span>
+              </div>
+
+              <!-- Search & Topic Module Filter -->
+              <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+                <div class="relative flex-1">
+                  <svg class="icon icon-sm text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"><use href="#ic-search"/></svg>
+                  <input id="lesson-search-input" type="search" placeholder="Search by lesson code (L20) or topic..." class="w-full min-h-[38px] rounded-xl bg-slate-50 dark:bg-slate-800 pl-9 pr-3 text-xs font-semibold text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700 placeholder:text-slate-400">
+                </div>
+                <select id="lesson-module-filter" aria-label="Filter lessons by module" class="min-h-[38px] rounded-xl bg-slate-50 dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">
+                  <option value="all">All Modules</option>
+                </select>
+              </div>
+
+              <div id="group-lessons-list" class="mt-4 space-y-3"></div>
+
+              <!-- Show More / Show Less Pagination Footer -->
+              <div id="lessons-pagination-wrap" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <span id="lessons-showing-label" class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">Showing 4 of 6 lessons</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="show-less-lessons-btn" hidden class="min-h-[36px] rounded-xl bg-slate-100 dark:bg-slate-800 px-3.5 text-xs font-extrabold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    Show less
+                  </button>
+                  <button type="button" id="load-more-lessons-btn" class="min-h-[36px] rounded-xl bg-slate-100 dark:bg-slate-800 px-3.5 text-xs font-extrabold text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    Show more lessons
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN: Group Teaching Team (Wider 5-Col Span) & Group Rankings Link -->
+          <div class="space-y-6 lg:col-span-5 animate-stagger-3">
+            <section aria-labelledby="instructors-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+              <h2 id="instructors-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Group Teaching Team</h2>
+              <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Direct support for <span id="team-group-name" class="font-bold text-slate-700 dark:text-slate-200">MG-14</span></p>
+              <ul id="group-team-list" class="mt-4 space-y-3"></ul>
+            </section>
+
+            <section class="rounded-3xl bg-blue-50/70 dark:bg-blue-950/30 p-5 ring-1 ring-blue-200/70 dark:ring-blue-900/50">
+              <div class="flex items-center gap-2 text-blue-900 dark:text-blue-200">
+                <svg class="icon icon-sm text-amber-500" aria-hidden="true"><use href="#ic-trophy"/></svg>
+                <h3 class="text-sm font-extrabold">Group Rankings</h3>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Compare your average Math, Critical Thinking, and Total mock scores with your groupmates on Today's Focus.
+              </p>
+              <button type="button" data-view-target="dashboard" class="mt-3 inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 text-xs font-extrabold text-white hover:bg-blue-700 transition-colors">
+                View Leaderboard →
+              </button>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           VIEW 4: CHAMPIONS CLUB
+           =================================================================== -->
+      <div id="view-champions-club" class="view-panel" hidden>
+        <section aria-label="Champions Club overview" class="animate-stagger-1 mb-8 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-xl">
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-400">TopPrepare Honor Roll · 230+ Average Tier</p>
+              <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                Champions Club
+              </h2>
+              <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                Exclusive recognition for TopPrepare students maintaining a 230+ average score across timed mock exams and consistent weekly mastery.
+              </p>
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 rounded-xl bg-amber-400/15 px-3.5 py-2 text-xs font-extrabold text-amber-300 ring-1 ring-amber-400/30">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-trophy"/></svg>
+                  Your Status: Gold Tier Member (237.0 Avg)
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 shrink-0">
+              <div class="text-center px-3">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Global Rank</p>
+                <p class="mt-1 text-2xl font-black text-amber-400 tabular-nums">#3</p>
+                <p class="text-[11px] font-medium text-slate-400">across all cohorts</p>
+              </div>
+              <div class="text-center px-3 border-l border-white/10">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Mocks Taken</p>
+                <p class="mt-1 text-2xl font-black text-white tabular-nums">5</p>
+                <p class="text-[11px] font-bold text-emerald-400">verified exams</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="animate-stagger-2 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Champions Hall of Fame</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Ranked by verified mock average (minimum 4 mocks)</p>
+            </div>
+            <span class="rounded-full bg-amber-50 dark:bg-amber-950 px-3 py-1 text-xs font-extrabold text-amber-700 dark:text-amber-300">
+              Top 5 Scholars
+            </span>
+          </div>
+
+          <ol class="mt-4 space-y-2.5">
+            <li class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-3.5 ring-1 ring-slate-200/60 dark:ring-slate-800">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">1</span>
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-extrabold text-slate-900 dark:text-white">Hannah Abbott</p>
+                  <p class="text-xs text-slate-500">99.5% accuracy · 6 mocks</p>
+                </div>
+              </div>
+              <span class="text-sm font-black text-slate-900 dark:text-white tabular-nums">239.0 Avg</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-3.5 ring-1 ring-slate-200/60 dark:ring-slate-800">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-extrabold">2</span>
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-extrabold text-slate-900 dark:text-white">Oliver Bennett</p>
+                  <p class="text-xs text-slate-500">99% accuracy · 6 mocks</p>
+                </div>
+              </div>
+              <span class="text-sm font-black text-slate-900 dark:text-white tabular-nums">238.0 Avg</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 rounded-2xl bg-blue-50/90 dark:bg-blue-950/50 p-3.5 ring-1 ring-blue-200 dark:ring-blue-800">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-xs font-extrabold">3</span>
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-extrabold text-blue-950 dark:text-blue-100">David Brooks <span class="ml-1 text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">(You)</span></p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">98.5% accuracy · 5 mocks</p>
+                </div>
+              </div>
+              <span class="text-sm font-black text-blue-950 dark:text-white tabular-nums">237.0 Avg</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-3.5 ring-1 ring-slate-200/60 dark:ring-slate-800">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-xs font-extrabold">4</span>
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-bold text-slate-800 dark:text-slate-100">Charlotte Reid</p>
+                  <p class="text-xs text-slate-500">98% accuracy · 5 mocks</p>
+                </div>
+              </div>
+              <span class="text-sm font-black text-slate-800 dark:text-slate-200 tabular-nums">235.5 Avg</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-3.5 ring-1 ring-slate-200/60 dark:ring-slate-800">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-xs font-extrabold">5</span>
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-bold text-slate-800 dark:text-slate-100">Sophia Turner</p>
+                  <p class="text-xs text-slate-500">97.5% accuracy · 5 mocks</p>
+                </div>
+              </div>
+              <span class="text-sm font-black text-slate-800 dark:text-slate-200 tabular-nums">234.5 Avg</span>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- ===================================================================
+           VIEW 5: BOOK MENTOR
+           =================================================================== -->
+      <div id="view-book-mentor" class="view-panel" hidden>
+        <section aria-label="Mentor support overview" class="animate-stagger-1 mb-8 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-xl">
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">Academic Guidance · Weekly Office Hours</p>
+              <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                Book Mentor
+              </h2>
+              <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                Connect with your personal study mentor or subject instructors for diagnostic reviews, mock exam analysis, and personalized study planning.
+              </p>
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <button type="button" data-view-target="dashboard" class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-bold text-slate-200 hover:bg-white/15 transition-colors">
+                  Back to Today's Focus
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 shrink-0 max-w-xs">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Assigned Mentor</p>
+              <div class="mt-3 flex items-center gap-3">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-emerald-600 text-xs font-extrabold text-white">EC</span>
+                <div>
+                  <p class="text-sm font-extrabold text-white">Eleanor Chambers</p>
+                  <p class="text-xs text-slate-400">Personal Study Mentor</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="animate-stagger-2 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Available Teaching & Mentor Team</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Direct contact details for your enrolled groups</p>
+            </div>
+            <span class="rounded-full bg-blue-50 dark:bg-blue-950 px-3 py-1 text-xs font-extrabold text-blue-700 dark:text-blue-300">
+              3 Mentors
+            </span>
+          </div>
+
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <article class="rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-4 ring-1 ring-slate-200/60 dark:ring-slate-800">
+              <div class="flex items-center gap-3">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-emerald-600 text-xs font-extrabold text-white">EC</span>
+                <div class="min-w-0">
+                  <h4 class="truncate text-sm font-extrabold text-slate-900 dark:text-white">Eleanor Chambers</h4>
+                  <p class="truncate text-xs text-slate-500 dark:text-slate-400">Personal Study Mentor</p>
+                </div>
+              </div>
+              <p class="mt-3 text-xs text-slate-600 dark:text-slate-300">Study schedule optimization, exam readiness check-ins, and habit tracking.</p>
+              <a href="mailto:eleanor.chambers@topprepare.edu" class="mt-4 inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
+                <svg class="icon icon-sm text-blue-600" aria-hidden="true"><use href="#ic-mail"/></svg> Contact Mentor
+              </a>
+            </article>
+
+            <article class="rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-4 ring-1 ring-slate-200/60 dark:ring-slate-800">
+              <div class="flex items-center gap-3">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-blue-600 text-xs font-extrabold text-white">AP</span>
+                <div class="min-w-0">
+                  <h4 class="truncate text-sm font-extrabold text-slate-900 dark:text-white">Arthur Pendelton</h4>
+                  <p class="truncate text-xs text-slate-500 dark:text-slate-400">Lead Math Instructor · MG-14</p>
+                </div>
+              </div>
+              <p class="mt-3 text-xs text-slate-600 dark:text-slate-300">Algebra, polynomials, combinatorics, and advanced NUET math problem sets.</p>
+              <a href="mailto:arthur.pendelton@topprepare.edu" class="mt-4 inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
+                <svg class="icon icon-sm text-blue-600" aria-hidden="true"><use href="#ic-mail"/></svg> Contact Instructor
+              </a>
+            </article>
+
+            <article class="rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-4 ring-1 ring-slate-200/60 dark:ring-slate-800">
+              <div class="flex items-center gap-3">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-violet-600 text-xs font-extrabold text-white">CV</span>
+                <div class="min-w-0">
+                  <h4 class="truncate text-sm font-extrabold text-slate-900 dark:text-white">Claire Vance</h4>
+                  <p class="truncate text-xs text-slate-500 dark:text-slate-400">Critical Thinking · CTG-05</p>
+                </div>
+              </div>
+              <p class="mt-3 text-xs text-slate-600 dark:text-slate-300">Logical fallacies, assumption mapping, and timed Critical Thinking strategies.</p>
+              <a href="mailto:claire.vance@topprepare.edu" class="mt-4 inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
+                <svg class="icon icon-sm text-blue-600" aria-hidden="true"><use href="#ic-mail"/></svg> Contact Instructor
+              </a>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================================================================
+           VIEW 6: PLATFORM GUIDELINES
+           =================================================================== -->
+      <div id="view-guidelines" class="view-panel" hidden>
+        <section aria-label="Platform guidelines overview" class="animate-stagger-1 mb-8 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-xl">
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">Student Handbook · How It Works</p>
+              <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                TopPrepare Platform Guidelines
+              </h2>
+              <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                Understand how your daily study plan, 3-stage workbooks, live group lessons, and Mistake Lab work together to maximize your NUET score.
+              </p>
+              <div class="mt-5">
+                <button type="button" data-view-target="dashboard" class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-extrabold text-white shadow-md shadow-blue-600/25 hover:bg-blue-500 transition-colors">
+                  Back to Today's Focus
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="animate-stagger-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <span class="inline-block rounded-lg bg-blue-100 dark:bg-blue-950 px-2.5 py-1 text-xs font-extrabold text-blue-700 dark:text-blue-300">1. Smart Workbooks</span>
+            <h3 class="mt-3 text-base font-extrabold text-slate-900 dark:text-white">3-Stage Mastery Progression</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Every homework assignment is divided into <strong>Stage 1 (Concept Check)</strong>, <strong>Stage 2 (Guided Drills)</strong>, and <strong>Stage 3 (Timed Mastery)</strong>. Assignments submitted after the deadline automatically incur a <strong>-20% late penalty</strong>.
+            </p>
+          </article>
+
+          <article class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <span class="inline-block rounded-lg bg-emerald-100 dark:bg-emerald-950 px-2.5 py-1 text-xs font-extrabold text-emerald-700 dark:text-emerald-300">2. My Group & Live Workshops</span>
+            <h3 class="mt-3 text-base font-extrabold text-slate-900 dark:text-white">Cohort Classes & Drop-In Clinics</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Use <strong>My Group</strong> to switch between <strong>MG-14</strong> (Math) and <strong>CTG-05</strong> (Critical Thinking), replay recorded classes, download board PDFs, and join live drop-in workshops from the top bar.
+            </p>
+          </article>
+
+          <article class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <span class="inline-block rounded-lg bg-rose-100 dark:bg-rose-950 px-2.5 py-1 text-xs font-extrabold text-rose-700 dark:text-rose-300">3. Mistake Lab</span>
+            <h3 class="mt-3 text-base font-extrabold text-slate-900 dark:text-white">Blind Retry Queue</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Any question missed during mock exams or drills is automatically logged into your Mistake Lab for a blind retry after 24 hours so you eliminate recurring errors.
+            </p>
+          </article>
+
+          <article class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <span class="inline-block rounded-lg bg-amber-100 dark:bg-amber-950 px-2.5 py-1 text-xs font-extrabold text-amber-700 dark:text-amber-300">4. Scoring & Leaderboard</span>
+            <h3 class="mt-3 text-base font-extrabold text-slate-900 dark:text-white">240-Point Average Benchmark</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Your leaderboard ranking reflects your <strong>average score</strong> across mocks combining <strong>Math (/120)</strong> and <strong>Critical Thinking (/120)</strong>.
+            </p>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================
+       MODAL: PROFILE SETTINGS (Closes only on genuine backdrop mousedown/mouseup)
+       =================================================================== -->
+  <div id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div id="settings-modal-card" class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-2xl ring-1 ring-slate-900/10 dark:ring-slate-700">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div class="flex items-center gap-2.5">
+          <svg class="icon text-blue-600 dark:text-blue-400" aria-hidden="true"><use href="#ic-settings"/></svg>
+          <h2 id="settings-modal-title" class="text-base font-extrabold text-slate-900 dark:text-white">Profile Settings</h2>
+        </div>
+        <button type="button" data-close-modal="settings-modal" aria-label="Close modal" class="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-x"/></svg>
+        </button>
+      </div>
+
+      <form id="profile-settings-form" class="mt-4 space-y-4">
+        <div>
+          <label for="settings-name" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Full Name</label>
+          <input id="settings-name" type="text" value="David Brooks" required class="w-full min-h-[42px] rounded-xl bg-slate-50 dark:bg-slate-800 px-3.5 text-sm font-semibold text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700">
+        </div>
+
+        <div>
+          <label for="settings-target" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Target NUET Score (/240)</label>
+          <input id="settings-target" type="number" min="120" max="240" value="240" required class="w-full min-h-[42px] rounded-xl bg-slate-50 dark:bg-slate-800 px-3.5 text-sm font-semibold text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700 tabular-nums">
+        </div>
+
+        <label class="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3.5 ring-1 ring-slate-200/70 dark:ring-slate-700 cursor-pointer">
+          <div>
+            <p class="text-sm font-bold text-slate-800 dark:text-slate-200">Daily Study Reminders</p>
+            <p class="text-xs text-slate-500">Notify 15 minutes before live group classes</p>
+          </div>
+          <input type="checkbox" checked class="h-4 w-4 accent-blue-600 rounded">
+        </label>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="settings-modal" class="min-h-[40px] rounded-xl px-4 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="min-h-[40px] rounded-xl bg-blue-600 px-5 text-xs font-extrabold text-white hover:bg-blue-700 transition-colors">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile navigation" class="fixed inset-x-0 bottom-0 z-40 flex md:hidden items-center justify-around border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md py-1.5">
+    <button type="button" data-view-target="dashboard" aria-current="page" class="mobile-view-btn flex flex-col items-center gap-0.5 px-2.5 py-1 text-blue-600">
+      <svg class="icon" aria-hidden="true"><use href="#ic-dashboard"/></svg>
+      <span class="text-[10px] font-extrabold">Focus</span>
+    </button>
+    <button type="button" data-view-target="workbooks" class="mobile-view-btn flex flex-col items-center gap-0.5 px-2.5 py-1 text-slate-500">
+      <svg class="icon" aria-hidden="true"><use href="#ic-book-open"/></svg>
+      <span class="text-[10px] font-bold">Workbooks</span>
+    </button>
+    <button type="button" data-view-target="my-group" class="mobile-view-btn flex flex-col items-center gap-0.5 px-2.5 py-1 text-slate-500">
+      <svg class="icon" aria-hidden="true"><use href="#ic-graduation-cap"/></svg>
+      <span class="text-[10px] font-bold">My Group</span>
+    </button>
+    <button type="button" data-view-target="champions-club" class="mobile-view-btn flex flex-col items-center gap-0.5 px-2.5 py-1 text-slate-500">
+      <svg class="icon" aria-hidden="true"><use href="#ic-trophy"/></svg>
+      <span class="text-[10px] font-bold">Champions</span>
+    </button>
+  </nav>
+
+  <!-- Unified Application Script -->
+  <script>
+    let studentFullName = 'David Brooks';
+
+    // 1. Auto / Light / Dark Theme Switcher
+    const themeModes = ['auto', 'light', 'dark'];
+    let currentModeIndex = 1;
+    const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.querySelector('#theme-icon use');
+
+    const applyTheme = () => {
+      const mode = themeModes[currentModeIndex];
+      const resolved = mode === 'auto' ? (systemDarkQuery.matches ? 'dark' : 'light') : mode;
+      document.documentElement.setAttribute('data-theme', resolved);
+
+      if (!themeToggle || !themeIcon) return;
+      if (mode === 'auto') {
+        themeToggle.setAttribute('aria-label', 'Theme: Auto');
+        themeToggle.setAttribute('title', 'Theme: Auto (click to cycle)');
+        themeIcon.setAttribute('href', '#ic-monitor');
+      } else if (mode === 'light') {
+        themeToggle.setAttribute('aria-label', 'Theme: Light');
+        themeToggle.setAttribute('title', 'Theme: Light (click to cycle)');
+        themeIcon.setAttribute('href', '#ic-sun');
+      } else {
+        themeToggle.setAttribute('aria-label', 'Theme: Dark');
+        themeToggle.setAttribute('title', 'Theme: Dark (click to cycle)');
+        themeIcon.setAttribute('href', '#ic-moon');
+      }
+    };
+
+    systemDarkQuery.addEventListener('change', () => {
+      if (themeModes[currentModeIndex] === 'auto') applyTheme();
+    });
+
+    themeToggle?.addEventListener('click', () => {
+      currentModeIndex = (currentModeIndex + 1) % themeModes.length;
+      applyTheme();
+    });
+    applyTheme();
+
+    // 2. View Navigation Switcher
+    let currentActiveView = 'dashboard';
+    const allViews = ['dashboard', 'workbooks', 'my-group', 'champions-club', 'book-mentor', 'guidelines'];
+
+    const switchView = (targetView) => {
+      currentActiveView = targetView;
+      allViews.forEach((v) => {
+        const panel = document.getElementById(`view-${v}`);
+        if (panel) panel.hidden = v !== targetView;
+      });
+
+      const eyebrow = document.getElementById('header-eyebrow');
+      const title = document.getElementById('header-title');
+
+      if (targetView === 'dashboard') {
+        if (eyebrow) eyebrow.textContent = 'Saturday, Dec 5 · Exam Readiness';
+        if (title) title.textContent = `Welcome back, ${studentFullName}`;
+      } else if (targetView === 'workbooks') {
+        if (eyebrow) eyebrow.textContent = 'Guided Practice & Mastery';
+        if (title) title.textContent = 'Smart Workbooks';
+      } else if (targetView === 'my-group') {
+        if (eyebrow) eyebrow.textContent = 'Enrolled Study Groups';
+        if (title) title.textContent = 'My Group';
+      } else if (targetView === 'champions-club') {
+        if (eyebrow) eyebrow.textContent = 'Honor Roll & Rankings';
+        if (title) title.textContent = 'Champions Club';
+      } else if (targetView === 'book-mentor') {
+        if (eyebrow) eyebrow.textContent = 'Academic Support';
+        if (title) title.textContent = 'Book Mentor';
+      } else if (targetView === 'guidelines') {
+        if (eyebrow) eyebrow.textContent = 'Student Handbook';
+        if (title) title.textContent = 'Platform Guidelines';
+      }
+
+      document.querySelectorAll('.nav-view-btn').forEach((btn) => {
+        const active = btn.dataset.viewTarget === targetView;
+        const isGuidelines = btn.dataset.viewTarget === 'guidelines';
+        btn.setAttribute('aria-current', active ? 'page' : 'false');
+        if (isGuidelines) {
+          btn.className = active
+            ? 'nav-view-btn flex min-h-[44px] flex-1 w-full items-center justify-center gap-2 rounded-xl bg-blue-50 dark:bg-blue-950/70 px-2.5 text-sm font-bold text-blue-700 dark:text-blue-300 ring-1 ring-blue-200/70 dark:ring-blue-800/60 transition-colors'
+            : 'nav-view-btn flex min-h-[44px] flex-1 w-full items-center justify-center gap-2 rounded-xl px-2.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors';
+        } else {
+          btn.className = active
+            ? 'nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl bg-blue-50 dark:bg-blue-950/70 px-3 text-left text-sm font-bold text-blue-700 dark:text-blue-300 ring-1 ring-blue-200/70 dark:ring-blue-800/60 transition-colors'
+            : 'nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors';
+        }
+      });
+
+      document.querySelectorAll('.mobile-view-btn').forEach((btn) => {
+        const active = btn.dataset.viewTarget === targetView;
+        btn.setAttribute('aria-current', active ? 'page' : 'false');
+        btn.className = active
+          ? 'mobile-view-btn flex flex-col items-center gap-0.5 px-2.5 py-1 text-blue-600'
+          : 'mobile-view-btn flex flex-col items-center gap-0.5 px-2.5 py-1 text-slate-500';
+      });
+
+      window.scrollTo({ top: 0 });
+    };
+
+    document.querySelectorAll('[data-view-target]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const target = el.dataset.viewTarget;
+        if (target) switchView(target);
+      });
+    });
+
+    // 3. Profile Settings Modal (Fixes text selection drag outside modal closing it)
+    const openModal = (modalId) => {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.hidden = false;
+      const firstInput = modal.querySelector('input, select, button:not([data-close-modal])');
+      firstInput?.focus();
+    };
+
+    const closeModal = (modalId) => {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.hidden = true;
+    };
+
+    document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const targetId = trigger.dataset.openModal;
+        if (targetId) openModal(targetId);
+      });
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach((closer) => {
+      closer.addEventListener('click', () => {
+        const targetId = closer.dataset.closeModal;
+        if (targetId) closeModal(targetId);
+      });
+    });
+
+    const settingsModal = document.getElementById('settings-modal');
+    let backdropMouseDown = false;
+
+    settingsModal?.addEventListener('mousedown', (e) => {
+      backdropMouseDown = e.target === settingsModal;
+    });
+
+    settingsModal?.addEventListener('mouseup', (e) => {
+      if (backdropMouseDown && e.target === settingsModal) {
+        closeModal('settings-modal');
+      }
+      backdropMouseDown = false;
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal('settings-modal');
+    });
+
+    document.getElementById('profile-settings-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nextName = document.getElementById('settings-name')?.value.trim() || 'David Brooks';
+      const nextTarget = document.getElementById('settings-target')?.value.trim() || '240';
+
+      studentFullName = nextName;
+      const initials = nextName
+        .split(/\s+/)
+        .map((part) => (part[0] ? part[0].toUpperCase() : ''))
+        .slice(0, 2)
+        .join('') || 'DB';
+
+      const sidebarName = document.getElementById('sidebar-user-name');
+      const sidebarAvatar = document.getElementById('sidebar-avatar');
+      const sidebarTarget = document.getElementById('sidebar-user-target');
+      const headerTitle = document.getElementById('header-title');
+
+      if (sidebarName) sidebarName.textContent = studentFullName;
+      if (sidebarAvatar) sidebarAvatar.textContent = initials;
+      if (sidebarTarget) sidebarTarget.textContent = `Avg: 237 / ${nextTarget}`;
+      if (headerTitle && currentActiveView === 'dashboard') {
+        headerTitle.textContent = `Welcome back, ${studentFullName}`;
+      }
+
+      closeModal('settings-modal');
+    });
+
+    // 4. Live Workshops Dropdown
+    const workshopsBtn = document.getElementById('workshops-btn');
+    const workshopsMenu = document.getElementById('workshops-menu');
+    const workshopsWrapper = document.getElementById('workshops-wrapper');
+
+    workshopsBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!workshopsMenu) return;
+      const isOpen = !workshopsMenu.hidden;
+      workshopsMenu.hidden = isOpen;
+      workshopsBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (workshopsMenu && !workshopsWrapper?.contains(e.target)) {
+        workshopsMenu.hidden = true;
+        workshopsBtn?.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // 5. Dashboard Leaderboard
+    let activeScope = 'group';
+    let activeSubject = 'total';
+
+    const leaderboardData = {
+      group: {
+        label: 'Average Scores · Top 5',
+        avgBySubject: {
+          total: 'Group Avg: 227.0',
+          math: 'Group Avg: 114.2',
+          crit: 'Group Avg: 112.8'
+        },
+        total: [
+          { rank: 1, name: 'David Brooks', you: true, meta: '98.5% accuracy · 5 mocks', val: '237.0' },
+          { rank: 2, name: 'Emily Dawson', you: false, meta: '96% accuracy · 6 mocks', val: '231.0' },
+          { rank: 3, name: 'Lucas Mitchell', you: false, meta: '94% accuracy · 5 mocks', val: '226.0' },
+          { rank: 4, name: 'Grace Whitaker', you: false, meta: '92.5% accuracy · 5 mocks', val: '223.0' },
+          { rank: 5, name: 'Noah Gallagher', you: false, meta: '90.5% accuracy · 5 mocks', val: '218.0' }
+        ],
+        math: [
+          { rank: 1, name: 'David Brooks', you: true, meta: '99% accuracy · 5 mocks', val: '119.0' },
+          { rank: 2, name: 'Emily Dawson', you: false, meta: '97% accuracy · 6 mocks', val: '116.5' },
+          { rank: 3, name: 'Lucas Mitchell', you: false, meta: '95% accuracy · 5 mocks', val: '114.0' },
+          { rank: 4, name: 'Grace Whitaker', you: false, meta: '93% accuracy · 5 mocks', val: '111.5' },
+          { rank: 5, name: 'Noah Gallagher', you: false, meta: '91% accuracy · 5 mocks', val: '110.0' }
+        ],
+        crit: [
+          { rank: 1, name: 'David Brooks', you: true, meta: '98% accuracy · 4 mocks', val: '118.0' },
+          { rank: 2, name: 'Emily Dawson', you: false, meta: '95% accuracy · 4 mocks', val: '114.5' },
+          { rank: 3, name: 'Lucas Mitchell', you: false, meta: '93% accuracy · 4 mocks', val: '112.0' },
+          { rank: 4, name: 'Grace Whitaker', you: false, meta: '92% accuracy · 5 mocks', val: '111.5' },
+          { rank: 5, name: 'Noah Gallagher', you: false, meta: '90% accuracy · 5 mocks', val: '108.0' }
+        ]
+      },
+      global: {
+        label: 'Global Averages · Top 5',
+        avgBySubject: {
+          total: 'Global Avg: 236.8',
+          math: 'Global Avg: 118.8',
+          crit: 'Global Avg: 118.0'
+        },
+        total: [
+          { rank: 1, name: 'Hannah Abbott', you: false, meta: '99.5% accuracy · 6 mocks', val: '239.0' },
+          { rank: 2, name: 'Oliver Bennett', you: false, meta: '99% accuracy · 6 mocks', val: '238.0' },
+          { rank: 3, name: 'David Brooks', you: true, meta: '98.5% accuracy · 5 mocks', val: '237.0' },
+          { rank: 4, name: 'Charlotte Reid', you: false, meta: '98% accuracy · 5 mocks', val: '235.5' },
+          { rank: 5, name: 'Sophia Turner', you: false, meta: '97.5% accuracy · 5 mocks', val: '234.5' }
+        ],
+        math: [
+          { rank: 1, name: 'Hannah Abbott', you: false, meta: '100% accuracy · 6 mocks', val: '120.0' },
+          { rank: 2, name: 'Oliver Bennett', you: false, meta: '99.5% accuracy · 6 mocks', val: '119.5' },
+          { rank: 3, name: 'David Brooks', you: true, meta: '99% accuracy · 5 mocks', val: '119.0' },
+          { rank: 4, name: 'Charlotte Reid', you: false, meta: '98% accuracy · 5 mocks', val: '118.0' },
+          { rank: 5, name: 'Sophia Turner', you: false, meta: '97.5% accuracy · 5 mocks', val: '117.5' }
+        ],
+        crit: [
+          { rank: 1, name: 'Hannah Abbott', you: false, meta: '99% accuracy · 6 mocks', val: '119.0' },
+          { rank: 2, name: 'Oliver Bennett', you: false, meta: '98.5% accuracy · 6 mocks', val: '118.5' },
+          { rank: 3, name: 'David Brooks', you: true, meta: '98% accuracy · 4 mocks', val: '118.0' },
+          { rank: 4, name: 'Charlotte Reid', you: false, meta: '97.5% accuracy · 5 mocks', val: '117.5' },
+          { rank: 5, name: 'Sophia Turner', you: false, meta: '97% accuracy · 5 mocks', val: '117.0' }
+        ]
+      }
+    };
+
+    const renderLeaderboard = () => {
+      const scopeObj = leaderboardData[activeScope];
+      const rows = scopeObj[activeSubject];
+      const scopeLabel = document.getElementById('lb-scope-label');
+      const avgLabel = document.getElementById('lb-avg-label');
+      const listEl = document.getElementById('leaderboard-list');
+      if (scopeLabel) scopeLabel.textContent = scopeObj.label;
+      if (avgLabel) avgLabel.textContent = scopeObj.avgBySubject[activeSubject];
+      if (!listEl) return;
+
+      listEl.innerHTML = rows.map((item) => `
+        <li class="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 ${item.you ? 'bg-blue-50/90 dark:bg-blue-950/50 ring-1 ring-blue-200 dark:ring-blue-800' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'}">
+          <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full ${item.rank === 1 ? 'bg-amber-400 text-slate-950' : item.rank === 2 ? 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200' : item.rank === 3 ? 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300' : 'text-slate-400'} text-xs font-extrabold tabular-nums">${item.rank}</span>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm ${item.you ? 'font-extrabold text-blue-950 dark:text-blue-100' : 'font-bold text-slate-800 dark:text-slate-100'}">
+              ${item.name} ${item.you ? '<span class="ml-1 text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">(You)</span>' : ''}
+            </p>
+            <p class="truncate text-[11px] font-medium text-slate-400 tabular-nums">${item.meta}</p>
+          </div>
+          <span class="shrink-0 text-sm font-black ${item.you ? 'text-blue-950 dark:text-white' : 'text-slate-800 dark:text-slate-200'} tabular-nums">${item.val}</span>
+        </li>
+      `).join('');
+    };
+
+    document.querySelectorAll('.scope-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const scope = btn.dataset.scope;
+        if (!scope) return;
+        activeScope = scope;
+        document.querySelectorAll('.scope-btn').forEach((b) => {
+          const isSelected = b.dataset.scope === activeScope;
+          b.setAttribute('aria-pressed', String(isSelected));
+          b.className = isSelected
+            ? 'scope-btn inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-extrabold text-white shadow-xs transition-all'
+            : 'scope-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all';
+        });
+        renderLeaderboard();
+      });
+    });
+
+    document.querySelectorAll('.lb-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const subject = tab.dataset.tab;
+        if (!subject) return;
+        activeSubject = subject;
+        document.querySelectorAll('.lb-tab').forEach((t) => {
+          const isSelected = t.dataset.tab === activeSubject;
+          t.setAttribute('aria-selected', String(isSelected));
+          t.className = isSelected
+            ? 'lb-tab min-h-[34px] rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all'
+            : 'lb-tab min-h-[34px] rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all';
+        });
+        renderLeaderboard();
+      });
+    });
+
+    renderLeaderboard();
+
+    // 6. Smart Workbooks Data (No group codes shown on workbook cards)
+    let activeWbStatus = 'in-progress';
+    let activeWbSubject = 'all';
+
+    const workbooksData = {
+      'in-progress': [
+        { code: 'HW 20', subject: 'math', subjectLabel: 'Math', title: 'Quadratic Functions & Intercepts', due: 'Due Today, 23:59', urgent: true, late: false, stage: 2, stageLabel: 'Stage 2 of 3 · Guided Drills', meta: '~17 min left', action: 'Continue' },
+        { code: 'HW 18', subject: 'crit', subjectLabel: 'Critical Thinking', title: 'Identifying Necessary Assumptions', due: 'Overdue · -20% max score', urgent: true, late: true, stage: 3, stageLabel: 'Stage 3 of 3 · Timed Mastery', meta: '~12 min left', action: 'Continue' },
+        { code: 'HW 19', subject: 'crit', subjectLabel: 'Critical Thinking', title: 'Parallel Reasoning & Sufficient Assumptions', due: 'Due Mon, Dec 7', urgent: false, late: false, stage: 1, stageLabel: 'Stage 1 of 3 · Concept Check', meta: '~24 min left', action: 'Start' },
+        { code: 'HW 21', subject: 'math', subjectLabel: 'Math', title: 'Advanced Polynomials & Vieta’s Formulas', due: 'Due Tue, Dec 8', urgent: false, late: false, stage: 1, stageLabel: 'Stage 1 of 3 · Concept Check', meta: '~30 min left', action: 'Start' },
+        { code: 'HW 16', subject: 'math', subjectLabel: 'Math', title: 'Sequences, Series & Sigma Notation', due: 'Revision', urgent: false, late: false, stage: 2, stageLabel: 'Stage 2 of 3 · Guided Drills', meta: '~15 min left', action: 'Continue' }
+      ],
+      completed: [
+        { code: 'HW 19', subject: 'math', subjectLabel: 'Math', title: 'Linear Inequalities & Absolute Value', score: '100%', late: false, stage: 3, stageLabel: 'Stage 3 of 3 · Mastered', meta: '100 / 100 pts', action: 'Review' },
+        { code: 'HW 17', subject: 'crit', subjectLabel: 'Critical Thinking', title: 'Deductive Argument Flaws & Fallacies', score: '96%', late: false, stage: 3, stageLabel: 'Stage 3 of 3 · Mastered', meta: '96 / 100 pts', action: 'Review' },
+        { code: 'HW 18', subject: 'math', subjectLabel: 'Math', title: 'Combinatorics: Permutations & Counting', score: '94%', late: false, stage: 3, stageLabel: 'Stage 3 of 3 · Mastered', meta: '94 / 100 pts', action: 'Review' },
+        { code: 'HW 16', subject: 'crit', subjectLabel: 'Critical Thinking', title: 'Strengthening & Weakening Claims', score: '74%', late: true, lateNote: 'Handed in late (-20% penalty)', stage: 3, stageLabel: 'Stage 3 of 3 · Mastered', meta: '74 / 100 pts (93 raw)', action: 'Review' },
+        { code: 'HW 17', subject: 'math', subjectLabel: 'Math', title: 'Coordinate Geometry & Circle Equations', score: '86%', late: false, stage: 3, stageLabel: 'Stage 3 of 3 · Mastered', meta: '86 / 100 pts', action: 'Review' },
+        { code: 'HW 15', subject: 'crit', subjectLabel: 'Critical Thinking', title: 'Main Conclusion & Principle Matching', score: '100%', late: false, stage: 3, stageLabel: 'Stage 3 of 3 · Mastered', meta: '100 / 100 pts', action: 'Review' }
+      ]
+    };
+
+    const filterBySubject = (items) =>
+      items.filter((item) => (activeWbSubject === 'all' ? true : item.subject === activeWbSubject));
+
+    const renderWorkbooks = () => {
+      const isDone = activeWbStatus === 'completed';
+      const inProgressFiltered = filterBySubject(workbooksData['in-progress']);
+      const completedFiltered = filterBySubject(workbooksData['completed']);
+      const list = isDone ? completedFiltered : inProgressFiltered;
+
+      const inProgressTab = document.querySelector('.wb-tab[data-wb-tab="in-progress"]');
+      const completedTab = document.querySelector('.wb-tab[data-wb-tab="completed"]');
+      if (inProgressTab) inProgressTab.textContent = `In Progress (${inProgressFiltered.length})`;
+      if (completedTab) completedTab.textContent = `Completed (${completedFiltered.length})`;
+
+      const heroTitle = document.getElementById('wb-hero-title');
+      const heroDoneCount = document.getElementById('wb-hero-done-count');
+      const statActive = document.getElementById('wb-stat-active');
+      const statDone = document.getElementById('wb-stat-done');
+      const subtitle = document.getElementById('workbooks-subtitle');
+      const listEl = document.getElementById('workbooks-list');
+
+      if (heroTitle) {
+        heroTitle.textContent = isDone
+          ? `${completedFiltered.length} Workbooks Completed`
+          : `${inProgressFiltered.length} Workbooks In Progress`;
+      }
+      if (heroDoneCount) heroDoneCount.textContent = `${completedFiltered.length} Workbooks`;
+      if (statActive) statActive.textContent = String(inProgressFiltered.length);
+      if (statDone) statDone.textContent = String(completedFiltered.length);
+
+      if (subtitle) {
+        subtitle.textContent = isDone
+          ? 'Completed · All 3 mastery stages finished (-20% applied to late submissions)'
+          : 'In Progress · 3-stage mastery progression (Late submissions incur -20%)';
+      }
+      if (!listEl) return;
+
+      listEl.innerHTML = list.map((wb) => {
+        const stagesHtml = [1, 2, 3].map((n) => {
+          const filled = isDone || n < wb.stage;
+          const current = !isDone && n === wb.stage;
+          const cls = filled
+            ? 'bg-emerald-500'
+            : current
+              ? 'bg-blue-600'
+              : 'bg-slate-200 dark:bg-slate-700';
+          return `<span class="h-1.5 flex-1 rounded-full ${cls}"></span>`;
+        }).join('');
+
+        let badgeRight = '';
+        if (isDone) {
+          badgeRight = wb.late
+            ? `<div class="flex items-center gap-1.5">
+                 <span class="rounded-full bg-amber-50 dark:bg-amber-950 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-700 dark:text-amber-300 ring-1 ring-amber-200/80 dark:ring-amber-800">${wb.lateNote}</span>
+                 <span class="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 text-xs font-extrabold text-slate-800 dark:text-slate-200 tabular-nums">${wb.score}</span>
+               </div>`
+            : `<span class="rounded-full bg-emerald-50 dark:bg-emerald-950 px-2.5 py-0.5 text-xs font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums">${wb.score || ''}</span>`;
+        } else {
+          badgeRight = wb.late
+            ? `<span class="inline-flex items-center gap-1 rounded-full bg-rose-50 dark:bg-rose-950 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-700 dark:text-rose-300 ring-1 ring-rose-200/80 dark:ring-rose-800">${wb.due}</span>`
+            : `<span class="text-[11px] font-bold ${wb.urgent ? 'text-rose-600' : 'text-slate-500 dark:text-slate-400'}">${wb.due || ''}</span>`;
+        }
+
+        return `
+          <article class="rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-4 ring-1 ring-slate-200/60 dark:ring-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="rounded-md ${wb.subject === 'math' ? 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300' : 'bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300'} px-2 py-0.5 text-xs font-extrabold">${wb.code}</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${wb.subjectLabel}</span>
+              </div>
+              ${badgeRight}
+            </div>
+
+            <div class="mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <h3 class="truncate text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${wb.title}</h3>
+                <div class="mt-2 flex items-center gap-3">
+                  <div class="flex w-36 items-center gap-1">${stagesHtml}</div>
+                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${wb.stageLabel}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${wb.meta}</span>
+                <button type="button" class="min-h-[38px] rounded-xl ${!isDone && wb.urgent ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-50'} px-3.5 text-xs font-extrabold transition-colors">
+                  ${wb.action}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    };
+
+    document.querySelectorAll('.wb-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const status = tab.dataset.wbTab;
+        if (!status) return;
+        activeWbStatus = status;
+        document.querySelectorAll('.wb-tab').forEach((t) => {
+          const isSelected = t.dataset.wbTab === activeWbStatus;
+          t.setAttribute('aria-selected', String(isSelected));
+          t.className = isSelected
+            ? 'wb-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-extrabold bg-blue-600 text-white shadow-xs transition-all tabular-nums'
+            : 'wb-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all tabular-nums';
+        });
+        renderWorkbooks();
+      });
+    });
+
+    document.querySelectorAll('.wb-subj-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const subj = tab.dataset.wbSubject;
+        if (!subj) return;
+        activeWbSubject = subj;
+        document.querySelectorAll('.wb-subj-tab').forEach((t) => {
+          const isSelected = t.dataset.wbSubject === activeWbSubject;
+          t.setAttribute('aria-selected', String(isSelected));
+          t.className = isSelected
+            ? 'wb-subj-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all'
+            : 'wb-subj-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all';
+        });
+        renderWorkbooks();
+      });
+    });
+
+    renderWorkbooks();
+
+    // 7. My Group Data, Search/Module Filter & Show More / Show Less Pagination
+    const INITIAL_LESSON_LIMIT = 4;
+    let activeGroupKey = 'mg14';
+    let lessonVisibleLimit = INITIAL_LESSON_LIMIT;
+    let lessonSearchQuery = '';
+    let lessonModuleSelection = 'all';
+
+    const groupsData = {
+      mg14: {
+        code: 'MG-14',
+        badge: 'MG-14 · Math',
+        schedule: 'Tue, Thu, Sat · 15:00 – 16:00',
+        nextTopic: 'Next Live Lesson: Advanced Polynomials & Roots',
+        instructor: 'Arthur Pendelton',
+        endTime: 'Today, 15:00 – Ends at 16:00',
+        yourAvg: '119.0',
+        groupAvg: '113.5',
+        delta: '(+5.5)',
+        attendance: '20/20',
+        lessonsSubtitle: 'Math · Completed sessions & board PDFs',
+        modules: ['Algebra & Polynomials', 'Combinatorics & Probability', 'Coordinate Geometry'],
+        lessons: [
+          { code: 'L20', module: 'Algebra & Polynomials', date: 'Thu, Dec 3', title: 'Quadratic Functions & Vertex Form', hwStatus: 'HW 20 · Stage 2/3', hwType: 'pending' },
+          { code: 'L19', module: 'Algebra & Polynomials', date: 'Tue, Dec 1', title: 'Linear Inequalities & Absolute Value', hwStatus: 'HW 19 · 100%', hwType: 'done' },
+          { code: 'L18', module: 'Combinatorics & Probability', date: 'Sat, Nov 28', title: 'Combinatorics: Permutations & Counting', hwStatus: 'HW 18 · 100%', hwType: 'done' },
+          { code: 'L17', module: 'Coordinate Geometry', date: 'Thu, Nov 26', title: 'Coordinate Geometry & Circle Equations', hwStatus: 'HW 17 · 100%', hwType: 'done' },
+          { code: 'L16', module: 'Algebra & Polynomials', date: 'Tue, Nov 24', title: 'Sequences, Series & Sigma Notation', hwStatus: 'HW 16 · Stage 2/3', hwType: 'pending' },
+          { code: 'L15', module: 'Combinatorics & Probability', date: 'Sat, Nov 21', title: 'Conditional Probability & Tree Diagrams', hwStatus: 'HW 15 · 76% (Late -20%)', hwType: 'late' }
+        ],
+        team: [
+          { initials: 'AP', color: 'bg-blue-600', name: 'Arthur Pendelton', role: 'Lead Math Instructor · MG-14', email: 'arthur.pendelton@topprepare.edu' },
+          { initials: 'EC', color: 'bg-emerald-600', name: 'Eleanor Chambers', role: 'Personal Study Mentor', email: 'eleanor.chambers@topprepare.edu' }
+        ]
+      },
+      ctg05: {
+        code: 'CTG-05',
+        badge: 'CTG-05 · Critical Thinking',
+        schedule: 'Mon, Wed, Fri · 16:30 – 18:00',
+        nextTopic: 'Next Live Lesson: Parallel Reasoning & Sufficient Assumptions',
+        instructor: 'Claire Vance',
+        endTime: 'Mon, Dec 7 · 16:30 – Ends at 18:00',
+        yourAvg: '118.0',
+        groupAvg: '105.0',
+        delta: '(+13.0)',
+        attendance: '19/19',
+        lessonsSubtitle: 'Critical Thinking · Completed seminars & logic guides',
+        modules: ['Argument Analysis', 'Assumptions & Flaws', 'Inference & Principle'],
+        lessons: [
+          { code: 'L19', module: 'Assumptions & Flaws', date: 'Fri, Dec 4', title: 'Deductive Argument Flaws & Fallacies', hwStatus: 'HW 19 · 100%', hwType: 'done' },
+          { code: 'L18', module: 'Assumptions & Flaws', date: 'Wed, Dec 2', title: 'Identifying Underlying Assumptions', hwStatus: 'HW 18 · Overdue (-20%)', hwType: 'late' },
+          { code: 'L17', module: 'Argument Analysis', date: 'Mon, Nov 30', title: 'Strengthening & Weakening Claims', hwStatus: 'HW 17 · 96%', hwType: 'done' },
+          { code: 'L16', module: 'Inference & Principle', date: 'Fri, Nov 27', title: 'Main Conclusion & Principle Matching', hwStatus: 'HW 16 · 74% (Late -20%)', hwType: 'late' },
+          { code: 'L15', module: 'Inference & Principle', date: 'Wed, Nov 25', title: 'Drawing Necessary Inferences', hwStatus: 'HW 15 · 100%', hwType: 'done' }
+        ],
+        team: [
+          { initials: 'CV', color: 'bg-violet-600', name: 'Claire Vance', role: 'Critical Thinking Instructor · CTG-05', email: 'claire.vance@topprepare.edu' },
+          { initials: 'EC', color: 'bg-emerald-600', name: 'Eleanor Chambers', role: 'Personal Study Mentor', email: 'eleanor.chambers@topprepare.edu' }
+        ]
+      }
+    };
+
+    const setTextContent = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+
+    const populateModuleSelect = (groupKey) => {
+      const select = document.getElementById('lesson-module-filter');
+      if (!select) return;
+      const modules = groupsData[groupKey].modules;
+      select.innerHTML = `<option value="all">All Modules (${groupsData[groupKey].lessons.length})</option>` +
+        modules.map((m) => `<option value="${m}">${m}</option>`).join('');
+      select.value = lessonModuleSelection;
+    };
+
+    const renderGroupLessons = () => {
+      const g = groupsData[activeGroupKey];
+      const q = lessonSearchQuery.toLowerCase();
+
+      const filtered = g.lessons.filter((l) => {
+        const matchesModule = lessonModuleSelection === 'all' || l.module === lessonModuleSelection;
+        const matchesQuery = !q || l.title.toLowerCase().includes(q) || l.code.toLowerCase().includes(q);
+        return matchesModule && matchesQuery;
+      });
+
+      const visible = filtered.slice(0, lessonVisibleLimit);
+      const lessonsList = document.getElementById('group-lessons-list');
+      const showingLabel = document.getElementById('lessons-showing-label');
+      const loadMoreBtn = document.getElementById('load-more-lessons-btn');
+      const showLessBtn = document.getElementById('show-less-lessons-btn');
+
+      if (showingLabel) {
+        showingLabel.textContent = `Showing ${visible.length} of ${filtered.length} lessons`;
+      }
+      if (loadMoreBtn) {
+        loadMoreBtn.hidden = visible.length >= filtered.length;
+      }
+      if (showLessBtn) {
+        showLessBtn.hidden = lessonVisibleLimit <= INITIAL_LESSON_LIMIT || filtered.length <= INITIAL_LESSON_LIMIT;
+      }
+
+      if (!lessonsList) return;
+      if (visible.length === 0) {
+        lessonsList.innerHTML = `<p class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 p-6 text-center text-xs font-semibold text-slate-500">No lessons match your search filter.</p>`;
+        return;
+      }
+
+      lessonsList.innerHTML = visible.map((l) => {
+        const statusCls = l.hwType === 'done'
+          ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+          : l.hwType === 'late'
+            ? 'bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300'
+            : 'bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300';
+
+        return `
+          <article class="min-w-0 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-4 ring-1 ring-slate-200/60 dark:ring-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="rounded-md bg-blue-100 dark:bg-blue-950 px-2 py-0.5 text-xs font-extrabold text-blue-700 dark:text-blue-300">${l.code}</span>
+                <span class="text-xs font-semibold text-slate-500">${l.date} · ${l.module}</span>
+              </div>
+              <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${statusCls}">
+                ${l.hwType === 'done' ? '<svg class="icon icon-sm" aria-hidden="true"><use href="#ic-check-circle"/></svg>' : ''}
+                ${l.hwStatus}
+              </span>
+            </div>
+            <h3 class="mt-2 truncate text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${l.title}</h3>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button type="button" class="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
+                <svg class="icon icon-sm text-blue-600" aria-hidden="true"><use href="#ic-play-circle"/></svg> Recording
+              </button>
+              <button type="button" class="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
+                <svg class="icon icon-sm text-indigo-600" aria-hidden="true"><use href="#ic-file-text"/></svg> Notes PDF
+              </button>
+              <button type="button" class="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
+                <svg class="icon icon-sm text-violet-600" aria-hidden="true"><use href="#ic-pen-tool"/></svg> Board
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    };
+
+    const renderGroup = (groupKey) => {
+      activeGroupKey = groupKey;
+      lessonVisibleLimit = INITIAL_LESSON_LIMIT;
+      lessonSearchQuery = '';
+      lessonModuleSelection = 'all';
+
+      const searchInput = document.getElementById('lesson-search-input');
+      if (searchInput) searchInput.value = '';
+
+      const g = groupsData[groupKey];
+      setTextContent('group-badge', g.badge);
+      setTextContent('group-schedule', g.schedule);
+      setTextContent('next-topic', g.nextTopic);
+      setTextContent('group-instructor', g.instructor);
+      setTextContent('group-endtime', g.endTime);
+      setTextContent('stat-your-avg', g.yourAvg);
+      setTextContent('stat-group-avg', g.groupAvg);
+      setTextContent('stat-delta', g.delta);
+      setTextContent('stat-attendance', g.attendance);
+      setTextContent('lessons-subtitle', g.lessonsSubtitle);
+      setTextContent('lesson-count-badge', `${g.lessons.length} Lessons`);
+      setTextContent('team-group-name', g.code);
+
+      populateModuleSelect(groupKey);
+      renderGroupLessons();
+
+      const teamList = document.getElementById('group-team-list');
+      if (teamList) {
+        teamList.innerHTML = g.team.map((m) => `
+          <li class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-3.5 ring-1 ring-slate-200/60 dark:ring-slate-800">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full ${m.color} text-xs font-extrabold text-white">${m.initials}</span>
+              <div class="min-w-0">
+                <p class="truncate text-sm font-extrabold text-slate-900 dark:text-white">${m.name}</p>
+                <p class="truncate text-xs text-slate-500 dark:text-slate-400">${m.role}</p>
+              </div>
+            </div>
+            <a href="mailto:${m.email}" aria-label="Email ${m.name}" class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700 hover:text-blue-600 transition-colors">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-mail"/></svg>
+            </a>
+          </li>
+        `).join('');
+      }
+    };
+
+    document.getElementById('lesson-search-input')?.addEventListener('input', (e) => {
+      lessonSearchQuery = e.target.value.trim();
+      lessonVisibleLimit = INITIAL_LESSON_LIMIT;
+      renderGroupLessons();
+    });
+
+    document.getElementById('lesson-module-filter')?.addEventListener('change', (e) => {
+      lessonModuleSelection = e.target.value;
+      lessonVisibleLimit = INITIAL_LESSON_LIMIT;
+      renderGroupLessons();
+    });
+
+    document.getElementById('load-more-lessons-btn')?.addEventListener('click', () => {
+      lessonVisibleLimit += 5;
+      renderGroupLessons();
+    });
+
+    document.getElementById('show-less-lessons-btn')?.addEventListener('click', () => {
+      lessonVisibleLimit = INITIAL_LESSON_LIMIT;
+      renderGroupLessons();
+    });
+
+    document.querySelectorAll('.group-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selectedGroup = tab.dataset.group;
+        if (!selectedGroup) return;
+        document.querySelectorAll('.group-tab').forEach((t) => {
+          const isSelected = t.dataset.group === selectedGroup;
+          t.setAttribute('aria-selected', String(isSelected));
+          t.className = isSelected
+            ? 'group-tab min-h-[36px] rounded-lg px-3.5 text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow-xs transition-all'
+            : 'group-tab min-h-[36px] rounded-lg px-3.5 text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+        });
+        renderGroup(selectedGroup);
+      });
+    });
+
+    renderGroup('mg14');
+  </script>
+</body>
+</html>
