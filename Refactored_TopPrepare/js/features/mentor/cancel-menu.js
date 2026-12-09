@@ -1,3 +1,4 @@
+import { esc } from '../../core/escape.js';
 import { setTextContent } from '../../core/dom.js';
 import { openModal, closeModal } from '../../core/modal.js';
 import { cancelSession } from './actions.js';
@@ -17,7 +18,11 @@ const syncCancelMenu = () => {
 
   document.getElementById('cancel-note-wrap').hidden = reason !== 'Other';
   document.getElementById('cancel-ack-wrap').hidden = !within24;
-  document.getElementById('cancel-confirm').disabled = !(reasonOk && acked);
+  const ready = reasonOk && acked;
+  document.getElementById('cancel-confirm').disabled = !ready;
+  setTextContent('cancel-hint', ready ? '' : !reasonOk
+    ? (reason === 'Other' ? 'Describe your reason to continue.' : 'Choose a reason to continue.')
+    : 'Tick the box above to continue.');
 };
 
 export function openCancelMenu(sessionId) {
@@ -29,8 +34,8 @@ export function openCancelMenu(sessionId) {
   setTextContent('cancel-modal-sub', `${session.type} · ${session.mentor} · ${session.date}, ${session.time}`);
   document.getElementById('cancel-reasons').innerHTML = cancelReasons.map((r) => `
     <label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3.5 text-sm font-semibold text-slate-800 dark:text-slate-200 ring-1 ring-slate-200/70 dark:ring-slate-700">
-      <input type="radio" name="cancel-reason" value="${r}" class="h-4 w-4 accent-blue-600">
-      ${r}
+      <input type="radio" name="cancel-reason" value="${esc(r)}" class="h-4 w-4 accent-blue-600">
+      ${esc(r)}
     </label>
   `).join('');
   document.getElementById('cancel-note').value = '';
@@ -44,7 +49,7 @@ export function openCancelMenu(sessionId) {
   status.textContent = within24
     ? `Starts in ${humanizeHours(hoursLeft)}. Your ${session.duration} min will stay used this week.`
     : `Starts in ${humanizeHours(hoursLeft)}. Your ${session.duration} min will return to this week's quota.`;
-  setTextContent('cancel-ack-text', `I understand my ${session.duration} min stay used this week.`);
+  setTextContent('cancel-ack-text', `I understand my ${session.duration} min will stay used this week.`);
 
   document.querySelectorAll('input[name="cancel-reason"]').forEach((r) => r.addEventListener('change', syncCancelMenu));
   syncCancelMenu();

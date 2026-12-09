@@ -1,3 +1,4 @@
+import { esc } from '../core/escape.js';
 import { api } from '../api/client.js';
 import { setTextContent } from '../core/dom.js';
 
@@ -15,12 +16,13 @@ const populateModuleSelect = (groupKey) => {
   if (!select) return;
   const modules = groupsData[groupKey].modules;
   select.innerHTML = `<option value="all">All Modules (${groupsData[groupKey].lessons.length})</option>` +
-    modules.map((m) => `<option value="${m}">${m}</option>`).join('');
+    modules.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
   select.value = lessonModuleSelection;
 };
 
 const renderGroupLessons = () => {
   const g = groupsData[activeGroupKey];
+  if (!g) return;
   const q = lessonSearchQuery.toLowerCase();
 
   const filtered = g.lessons.filter((l) => {
@@ -62,23 +64,23 @@ const renderGroupLessons = () => {
       <article class="min-w-0 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-4 ring-1 ring-slate-200/60 dark:ring-slate-800">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="rounded-md bg-blue-100 dark:bg-blue-950 px-2 py-0.5 text-xs font-extrabold text-blue-700 dark:text-blue-300">${l.code}</span>
-            <span class="text-xs font-semibold text-slate-500">${l.date} · ${l.module}</span>
+            <span class="rounded-md bg-blue-100 dark:bg-blue-950 px-2 py-0.5 text-xs font-extrabold text-blue-700 dark:text-blue-300">${esc(l.code)}</span>
+            <span class="text-xs font-semibold text-slate-500">${esc(l.date)} · ${esc(l.module)}</span>
           </div>
           <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${statusCls}">
             ${l.hwType === 'done' ? '<svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-check-circle"/></svg>' : ''}
-            ${l.hwStatus}
+            ${esc(l.hwStatus)}
           </span>
         </div>
-        <h3 class="mt-2 truncate text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${l.title}</h3>
+        <h3 class="mt-2 truncate text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${esc(l.title)}</h3>
         <div class="mt-3 flex flex-wrap gap-2">
-          <button type="button" class="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
+          <button type="button" aria-label="Recording for ${esc(l.code)}: ${esc(l.title)}" class="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
             <svg class="icon icon-sm text-blue-600" aria-hidden="true"><use href="icons.svg#ic-play-circle"/></svg> Recording
           </button>
-          <button type="button" class="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
+          <button type="button" aria-label="Notes PDF for ${esc(l.code)}: ${esc(l.title)}" class="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
             <svg class="icon icon-sm text-indigo-600" aria-hidden="true"><use href="icons.svg#ic-file-text"/></svg> Notes PDF
           </button>
-          <button type="button" class="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
+          <button type="button" aria-label="Board for ${esc(l.code)}: ${esc(l.title)}" class="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 transition-colors">
             <svg class="icon icon-sm text-violet-600" aria-hidden="true"><use href="icons.svg#ic-pen-tool"/></svg> Board
           </button>
         </div>
@@ -88,6 +90,7 @@ const renderGroupLessons = () => {
 };
 
 const renderGroup = (groupKey) => {
+  if (!groupsData[groupKey]) return;
   activeGroupKey = groupKey;
   lessonVisibleLimit = INITIAL_LESSON_LIMIT;
   lessonSearchQuery = '';
@@ -118,13 +121,13 @@ const renderGroup = (groupKey) => {
     teamList.innerHTML = g.team.map((m) => `
       <li class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-3.5 ring-1 ring-slate-200/60 dark:ring-slate-800">
         <div class="flex items-center gap-3 min-w-0">
-          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full ${m.color} text-xs font-extrabold text-white">${m.initials}</span>
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full ${esc(m.color)} text-xs font-extrabold text-white">${esc(m.initials)}</span>
           <div class="min-w-0">
-            <p class="truncate text-sm font-extrabold text-slate-900 dark:text-white">${m.name}</p>
-            <p class="truncate text-xs text-slate-500 dark:text-slate-400">${m.role}</p>
+            <p class="truncate text-sm font-extrabold text-slate-900 dark:text-white">${esc(m.name)}</p>
+            <p class="truncate text-xs text-slate-500 dark:text-slate-400">${esc(m.role)}</p>
           </div>
         </div>
-        <a href="mailto:${m.email}" aria-label="Email ${m.name}" class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700 hover:text-blue-600 transition-colors">
+        <a href="mailto:${esc(m.email)}" aria-label="Email ${esc(m.name)}" class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700 hover:text-blue-600 transition-colors">
           <svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-mail"/></svg>
         </a>
       </li>
@@ -133,7 +136,6 @@ const renderGroup = (groupKey) => {
 };
 
 export async function initGroup() {
-  groupsData = await api.getGroups();
 
   document.getElementById('lesson-search-input')?.addEventListener('input', (e) => {
     lessonSearchQuery = e.target.value.trim();
@@ -172,5 +174,6 @@ export async function initGroup() {
     });
   });
 
+  groupsData = await api.getGroups();
   renderGroup('mg14');
 }

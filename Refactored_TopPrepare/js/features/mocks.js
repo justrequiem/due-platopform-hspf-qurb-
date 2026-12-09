@@ -1,3 +1,4 @@
+import { esc } from '../core/escape.js';
 import { api } from '../api/client.js';
 import { showToast } from '../core/toast.js';
 import { setTextContent } from '../core/dom.js';
@@ -50,7 +51,7 @@ const card = (m, isNext) => {
   const isList = layout === 'list';
   const grow = isList ? '' : ' flex-1';
   const action = (name, label, ico, cls) =>
-    `<button type="button" data-mock-action="${name}" data-mock-id="${m.id}" aria-label="${label} ${m.title}" class="${cls}${grow}">${icon(ico)}${label}</button>`;
+    `<button type="button" data-mock-action="${name}" data-mock-id="${esc(m.id)}" aria-label="${label} ${esc(m.title)}" class="${cls}${grow}">${icon(ico)}${label}</button>`;
 
   const actions = r
     ? action('review', 'Review', 'ic-bar-chart', BTN_SECONDARY) + action('retake', 'Retake', 'ic-rotate-ccw', BTN_SECONDARY)
@@ -58,18 +59,18 @@ const card = (m, isNext) => {
 
   const score = r ? `
     <div class="mt-3 ${isList ? 'sm:mt-0 sm:text-right' : ''}">
-      <p class="tabular-nums"><span class="sr-only">Score: </span><span class="text-3xl font-black text-slate-900 dark:text-white">${r.score}</span><span class="ml-1 text-xs font-bold text-slate-400">/ ${data[subject].scoreMax}</span></p>
-      <p class="mt-0.5 text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">Raw ${r.raw} / ${m.questions} · ${r.date}</p>
+      <p class="tabular-nums"><span class="sr-only">Score: </span><span class="text-3xl font-black text-slate-900 dark:text-white">${esc(r.score)}</span><span class="ml-1 text-xs font-bold text-slate-400">/ ${data[subject].scoreMax}</span></p>
+      <p class="mt-0.5 text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">Raw ${esc(r.raw)} / ${m.questions} · ${esc(r.date)}</p>
     </div>` : '';
 
   return `
     <article class="rounded-2xl p-4 ring-1 ${!r && isNext ? BOX_NEXT : BOX} ${isList ? 'flex flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-6' : 'flex flex-col'}">
       <div class="min-w-0 flex-1">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="rounded-md ${SUBJECT_TONE[subject]} px-2 py-0.5 text-xs font-extrabold">${data[subject].label}</span>
+          <span class="rounded-md ${SUBJECT_TONE[subject]} px-2 py-0.5 text-xs font-extrabold">${esc(data[subject].label)}</span>
           ${statusChip(m, isNext)}
         </div>
-        <h3 class="mt-2.5 text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${m.title}</h3>
+        <h3 class="mt-2.5 text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${esc(m.title)}</h3>
         <p class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">${icon('ic-clock')}${m.minutes} min · ${m.questions} questions</p>
       </div>
       ${score}
@@ -106,7 +107,7 @@ const render = () => {
   setTextContent('mocks-stat-avg-sub', `out of ${s.scoreMax}`);
   setTextContent('mocks-stat-best-sub', `out of ${s.scoreMax}`);
 
-  setTextContent('mocks-list-subtitle', `${KIND_LABEL[kind]} · ${list[0].questions} questions · ${list[0].minutes} min each`);
+  setTextContent('mocks-list-subtitle', list[0] ? `${KIND_LABEL[kind]} · ${list[0].questions} questions · ${list[0].minutes} min each` : KIND_LABEL[kind]);
   const listEl = document.getElementById('mocks-list');
   if (!listEl) return;
   listEl.className = layout === 'grid' ? 'mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3' : 'mt-4 space-y-3';
@@ -133,7 +134,7 @@ export async function initMocks() {
     else if (mockAction) {
       // shortcut: the exam player, answer review and retakes have no backend yet, so this only confirms the tap
       const m = findMock(mockId);
-      if (m) showToast(`${m.title}: the exam player isn't connected yet.`);
+      if (m) showToast(`${esc(m.title)}: the exam player isn't connected yet.`);
       return;
     }
     render();

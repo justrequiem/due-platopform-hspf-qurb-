@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --bg-page: #f8fafc;
   --bg-card: #ffffff;
   --bg-subtle: #f1f5f9;
@@ -9,6 +10,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg-page: #090d16;
   --bg-card: #111827;
   --bg-subtle: #1e293b;
@@ -54,7 +56,7 @@ body {
 }
 
 /* Keyboard Focus Accessibility */
-:where(a, button, input, select, summary, [tabindex]):focus-visible {
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
@@ -103,4 +105,31 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Touch: no double-tap zoom delay, intentional tap highlight */
+a, button, input, select, textarea, summary, label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(37, 99, 235, 0.12);
+}
+
+/* Keep focused elements clear of the fixed bottom nav */
+html {
+  scroll-padding-bottom: 6rem;
+}
+
+/* Balanced headings avoid one-word last lines */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* Programmatic focus targets (page heading, main) are not interactive, so no ring */
+#header-title:focus,
+#main-content:focus {
+  outline: none;
+}
+
+/* Scroll lock while a dialog is open */
+body.modal-open {
+  overflow: hidden;
 }

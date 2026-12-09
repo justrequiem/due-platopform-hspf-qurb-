@@ -1,6 +1,12 @@
+const STORAGE_KEY = 'tp-theme';
+const THEME_COLORS = { light: '#f8fafc', dark: '#090d16' };
+
 export function initTheme() {
   const themeModes = ['auto', 'light', 'dark'];
-  let currentModeIndex = 1;
+  let saved = null;
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch { /* storage blocked */ }
+  // Default is Auto (follow the system); a saved choice wins
+  let currentModeIndex = Math.max(0, themeModes.indexOf(saved));
   const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
   const themeToggle = document.getElementById('theme-toggle');
   const themeIcon = document.querySelector('#theme-icon use');
@@ -9,6 +15,7 @@ export function initTheme() {
     const mode = themeModes[currentModeIndex];
     const resolved = mode === 'auto' ? (systemDarkQuery.matches ? 'dark' : 'light') : mode;
     document.documentElement.setAttribute('data-theme', resolved);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[resolved]);
 
     if (!themeToggle || !themeIcon) return;
     if (mode === 'auto') {
@@ -32,6 +39,7 @@ export function initTheme() {
 
   themeToggle?.addEventListener('click', () => {
     currentModeIndex = (currentModeIndex + 1) % themeModes.length;
+    try { localStorage.setItem(STORAGE_KEY, themeModes[currentModeIndex]); } catch { /* storage blocked */ }
     applyTheme();
   });
   applyTheme();

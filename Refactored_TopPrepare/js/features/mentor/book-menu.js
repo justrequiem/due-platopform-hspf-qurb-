@@ -1,3 +1,4 @@
+import { esc } from '../../core/escape.js';
 import { setTextContent } from '../../core/dom.js';
 import { openModal, closeModal } from '../../core/modal.js';
 import { bookSession } from './actions.js';
@@ -26,7 +27,7 @@ const syncBookMenu = () => {
     chip.className = `min-h-[42px] rounded-xl px-2 text-sm font-bold tabular-nums transition-colors ${on ? chipOn : chipOff}`;
   });
 
-  setTextContent('book-warning', `You can cancel any time. If you cancel less than 24 hours before the start, your ${bookDraft.duration} min stay used in this week's quota.`);
+  setTextContent('book-warning', `You can cancel any time. If you cancel less than 24 hours before the start, your ${bookDraft.duration} min will stay used in this week's quota.`);
   setTextContent('book-confirm', `Confirm · ${bookDraft.duration} min`);
 };
 
@@ -48,7 +49,7 @@ export const openBookMenu = (dayLabel, windowId, segStart, segEnd) => {
   });
 
   setTextContent('book-topic-label', `Specific topic · ${m.label} (optional)`);
-  document.getElementById('book-topic').innerHTML = `<option value="">Select a topic…</option>` + mentorTopics[w.subjectKey].map((t) => `<option>${t}</option>`).join('');
+  document.getElementById('book-topic').innerHTML = `<option value="">Select a topic…</option>` + mentorTopics[w.subjectKey].map((t) => `<option>${esc(t)}</option>`).join('');
   document.getElementById('book-shot').value = '';
   setTextContent('book-shot-name', 'Attach a screenshot of your problem');
 

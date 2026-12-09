@@ -26,5 +26,10 @@ export function createDropdown(wrapperId, buttonId, menuId) {
     if (e.key === 'Escape' && menu && !menu.hidden) { close(); button?.focus(); }
   });
 
+  // Tabbing out of the menu closes it
+  wrapper?.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !wrapper.contains(e.relatedTarget)) close();
+  });
+
   return { close };
 }

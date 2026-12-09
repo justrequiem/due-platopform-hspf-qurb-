@@ -2,8 +2,9 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f8fafc">
+  <script>try{var m=localStorage.getItem("tp-theme");var d=m==="dark"||((!m||m==="auto")&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");document.querySelector('meta[name="theme-color"]').setAttribute("content",d?"#090d16":"#f8fafc")}catch(e){}</script>
   <meta name="apple-mobile-web-app-title" content="TopPrepare">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>TopPrepare Platform</title>
@@ -11,10 +12,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="tailwind.config.js"></script>
 </head>
 <body class="min-h-screen antialiased selection:bg-blue-100 selection:text-blue-950 pb-24 md:pb-10">
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-xl focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white">Skip to main content</a>
 
   <div class="flex min-h-screen">
     <!-- Persistent Left Navigation Rail -->
@@ -25,7 +28,7 @@
           <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-graduation-cap"/></svg>
         </div>
         <div class="min-w-0 flex-1 hidden lg:block">
-          <span class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">TopPrepare</span>
+          <span translate="no" class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">TopPrepare</span>
           <p class="truncate text-xs font-medium text-slate-500 dark:text-slate-400">Groups: MG-14 · CTG-05</p>
         </div>
       </div>
@@ -33,48 +36,48 @@
       <!-- Main Navigation -->
       <nav aria-label="Main navigation" class="flex-1 space-y-6 overflow-y-auto px-3.5 py-5">
         <div>
-          <p class="hidden lg:block px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Study Hub</p>
+          <p class="hidden lg:block px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Study Hub</p>
           <div class="space-y-1">
             <button type="button" data-view-target="dashboard" aria-current="page" class="nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl bg-blue-50 dark:bg-blue-950/70 px-3 text-left text-sm font-bold text-blue-700 dark:text-blue-300 ring-1 ring-blue-200/70 dark:ring-blue-800/60 transition-colors">
               <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-dashboard"/></svg>
-              <span class="hidden lg:inline truncate">Today's Focus</span>
+              <span class="sr-only lg:not-sr-only truncate">Today's Focus</span>
             </button>
             <button type="button" data-view-target="workbooks" aria-current="false" class="nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
               <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-book-open"/></svg>
-              <span class="hidden lg:inline truncate">Smart Workbooks</span>
+              <span class="sr-only lg:not-sr-only truncate">Smart Workbooks</span>
             </button>
             <a href="#arena" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
               <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-crosshair"/></svg>
-              <span class="hidden lg:inline truncate">Practice Arena</span>
+              <span class="sr-only lg:not-sr-only truncate">Practice Arena</span>
             </a>
             <button type="button" data-view-target="mocks" aria-current="false" class="nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
               <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-file-check"/></svg>
-              <span class="hidden lg:inline truncate">Mock Simulator</span>
+              <span class="sr-only lg:not-sr-only truncate">Mock Simulator</span>
             </button>
           </div>
         </div>
 
         <div>
-          <p class="hidden lg:block px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Group & Progress</p>
+          <p class="hidden lg:block px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Group & Progress</p>
           <div class="space-y-1">
             <button type="button" data-view-target="my-group" aria-current="false" class="nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
               <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-graduation-cap"/></svg>
-              <span class="hidden lg:inline truncate">My Group</span>
+              <span class="sr-only lg:not-sr-only truncate">My Group</span>
             </button>
             <a href="#analytics" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
               <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-bar-chart"/></svg>
-              <span class="hidden lg:inline truncate">My Analytics</span>
+              <span class="sr-only lg:not-sr-only truncate">My Analytics</span>
             </a>
             <a href="#champions-club" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
               <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-trophy"/></svg>
-              <span class="hidden lg:inline truncate">Champions Club</span>
+              <span class="sr-only lg:not-sr-only truncate">Champions Club</span>
             </a>
             <button type="button" data-view-target="book-mentor" aria-current="false" class="nav-view-btn flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
               <span class="relative shrink-0">
                 <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-calendar-check"/></svg>
                 <span aria-hidden="true" class="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900"></span>
               </span>
-              <span class="hidden lg:inline truncate">Book Mentor</span>
+              <span class="sr-only lg:not-sr-only truncate">Book Mentor</span>
             </button>
           </div>
         </div>
@@ -85,7 +88,7 @@
         <div class="flex flex-col lg:flex-row items-center justify-between gap-1">
           <button type="button" data-view-target="guidelines" aria-current="false" title="Platform Guidelines" class="nav-view-btn flex min-h-[44px] flex-1 w-full items-center justify-center gap-2 rounded-xl px-2.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
             <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-help-circle"/></svg>
-            <span class="hidden lg:inline truncate">Guidelines</span>
+            <span class="sr-only lg:not-sr-only truncate">Guidelines</span>
           </button>
 
           <button type="button" data-open-modal="settings-modal" title="Profile & Account Settings" class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors" aria-label="Settings">
@@ -111,23 +114,23 @@
     </aside>
 
     <!-- Main Workspace -->
-    <main id="main-content" class="flex-1 min-w-0 md:ml-[76px] lg:ml-64 px-4 sm:px-6 lg:px-10 py-6 max-w-6xl mx-auto w-full">
+    <main id="main-content" tabindex="-1" class="flex-1 min-w-0 md:ml-[76px] lg:ml-64 px-4 sm:px-6 lg:px-10 py-6 max-w-6xl mx-auto w-full">
 
       <!-- Shared Top Utility Bar -->
       <header class="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <p id="header-eyebrow" class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Saturday, Dec 5 · Exam Readiness</p>
-          <h1 id="header-title" class="mt-0.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h1 id="header-title" tabindex="-1" class="mt-0.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Welcome back, David Brooks
           </h1>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
           <!-- Mobile Quick Access for Guidelines & Settings -->
-          <button type="button" data-view-target="guidelines" aria-label="Platform Guidelines" class="grid md:hidden h-[38px] w-[38px] place-items-center rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-800 hover:bg-slate-50 transition-colors">
+          <button type="button" data-view-target="guidelines" aria-label="Platform Guidelines" class="grid md:hidden h-[38px] w-[38px] place-items-center rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-800 hover:bg-slate-50 transition-colors">
             <svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-help-circle"/></svg>
           </button>
-          <button type="button" data-open-modal="settings-modal" aria-label="Profile Settings" class="grid md:hidden h-[38px] w-[38px] place-items-center rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-800 hover:bg-slate-50 transition-colors">
+          <button type="button" data-open-modal="settings-modal" aria-label="Profile Settings" class="grid md:hidden h-[38px] w-[38px] place-items-center rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-800 hover:bg-slate-50 transition-colors">
             <svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-settings"/></svg>
           </button>
 
@@ -137,7 +140,7 @@
               <svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-calendar-check"/></svg>
               <span class="hidden sm:inline">Confirm Sessions</span>
               <span class="sm:hidden">Confirm</span>
-              <span id="confirm-count" class="rounded-full bg-amber-600 px-1.5 py-0.5 text-[10px] font-extrabold text-white tabular-nums">0</span>
+              <span id="confirm-count" class="rounded-full bg-amber-700 px-1.5 py-0.5 text-[10px] font-extrabold text-white tabular-nums">0</span>
               <svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-chevron-down"/></svg>
             </button>
 
@@ -152,18 +155,18 @@
 
           <!-- Live Workshops Dropdown -->
           <div class="relative" id="workshops-wrapper">
-            <button type="button" id="workshops-btn" aria-expanded="false" aria-haspopup="true" class="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-950/80 px-3.5 py-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300 ring-1 ring-emerald-200 dark:ring-emerald-800 hover:bg-emerald-100 transition-colors">
+            <button type="button" id="workshops-btn" aria-expanded="false" aria-haspopup="true" aria-controls="workshops-menu" class="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-950/80 px-3.5 py-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300 ring-1 ring-emerald-200 dark:ring-emerald-800 hover:bg-emerald-100 transition-colors">
               <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
               <span class="hidden sm:inline">Live Workshops</span>
               <span class="sm:hidden">Live</span>
-              <span class="rounded-full bg-emerald-600 px-1.5 py-0.5 text-[10px] font-extrabold text-white tabular-nums">4</span>
+              <span class="rounded-full bg-emerald-700 px-1.5 py-0.5 text-[10px] font-extrabold text-white tabular-nums">4</span>
               <svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-chevron-down"/></svg>
             </button>
 
-            <div id="workshops-menu" hidden class="absolute right-0 mt-2 w-80 sm:w-96 origin-top-right rounded-2xl bg-white dark:bg-slate-900 p-3 shadow-xl ring-1 ring-slate-900/10 dark:ring-slate-700 z-50">
+            <div id="workshops-menu" hidden class="fixed inset-x-4 sm:absolute sm:inset-x-auto sm:right-0 mt-2 sm:w-96 origin-top-right rounded-2xl bg-white dark:bg-slate-900 p-3 shadow-xl ring-1 ring-slate-900/10 dark:ring-slate-700 z-50">
               <div class="flex items-center justify-between px-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <span class="text-xs font-extrabold text-slate-900 dark:text-white">Active Live Workshops</span>
-                <span class="text-[11px] font-semibold text-emerald-600">Live Now</span>
+                <span class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">Live Now</span>
               </div>
               <ul class="mt-2 space-y-1.5">
                 <li>
@@ -172,7 +175,7 @@
                       <p class="truncate text-xs font-extrabold text-slate-900 dark:text-white">1. Critical Thinking Evening Board</p>
                       <p class="truncate text-[11px] text-slate-500">Claire Vance · Ends 17:30</p>
                     </div>
-                    <span class="shrink-0 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white">Join</span>
+                    <span class="shrink-0 rounded-lg bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white">Join</span>
                   </a>
                 </li>
                 <li>
@@ -181,7 +184,7 @@
                       <p class="truncate text-xs font-extrabold text-slate-900 dark:text-white">2. Quadratic Inequalities Clinic</p>
                       <p class="truncate text-[11px] text-slate-500">Arthur Pendelton · Ends 17:00</p>
                     </div>
-                    <span class="shrink-0 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white">Join</span>
+                    <span class="shrink-0 rounded-lg bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white">Join</span>
                   </a>
                 </li>
                 <li>
@@ -190,7 +193,7 @@
                       <p class="truncate text-xs font-extrabold text-slate-900 dark:text-white">3. Combinatorics Speed Drills</p>
                       <p class="truncate text-[11px] text-slate-500">Samuel Hartley · Ends 18:00</p>
                     </div>
-                    <span class="shrink-0 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white">Join</span>
+                    <span class="shrink-0 rounded-lg bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white">Join</span>
                   </a>
                 </li>
                 <li>
@@ -199,7 +202,7 @@
                       <p class="truncate text-xs font-extrabold text-slate-900 dark:text-white">4. Mock #15 Mistake Walkthrough</p>
                       <p class="truncate text-[11px] text-slate-500">Liam Carter · Ends 18:15</p>
                     </div>
-                    <span class="shrink-0 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white">Join</span>
+                    <span class="shrink-0 rounded-lg bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white">Join</span>
                   </a>
                 </li>
               </ul>
@@ -207,7 +210,7 @@
           </div>
 
           <!-- Notifications -->
-          <button type="button" aria-label="Notifications, 3 unread" class="relative grid h-[42px] w-[42px] place-items-center rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-800 hover:bg-slate-50 transition-colors">
+          <button type="button" aria-label="Notifications, 3 unread" class="relative grid h-[42px] w-[42px] place-items-center rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-800 hover:bg-slate-50 transition-colors">
             <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-bell"/></svg>
             <span class="absolute -top-1 -right-1 grid h-5 min-w-[20px] place-items-center rounded-full bg-rose-600 px-1 text-[10px] font-extrabold text-white tabular-nums">3</span>
           </button>
@@ -287,7 +290,7 @@
 
           <!-- LEFT COLUMN: Today's Study Plan (System-Tracked Cards) -->
           <div class="lg:col-span-7 animate-stagger-2">
-            <section aria-labelledby="checklist-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <section aria-labelledby="checklist-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
               <div class="flex items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
                 <div>
                   <h2 id="checklist-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Today's Study Plan</h2>
@@ -343,7 +346,7 @@
                   <div class="min-w-0 flex-1">
                     <p class="truncate text-sm font-semibold text-slate-600 dark:text-slate-400 line-through">Daily TopPrepare Drill (8/8 correct)</p>
                   </div>
-                  <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Completed</span>
+                  <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">Completed</span>
                 </li>
 
                 <!-- Completed Task 5 -->
@@ -357,7 +360,7 @@
                   <div class="min-w-0 flex-1">
                     <p class="truncate text-sm font-semibold text-slate-600 dark:text-slate-400 line-through">Live Seminar with Claire Vance (Critical Thinking)</p>
                   </div>
-                  <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Attended</span>
+                  <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">Attended</span>
                 </li>
               </ul>
 
@@ -370,7 +373,7 @@
                   </p>
                 </div>
                 <button type="button" class="shrink-0 text-xs font-extrabold text-rose-700 dark:text-rose-300 hover:underline">
-                  Fix now →
+                  Fix Now →
                 </button>
               </div>
             </section>
@@ -379,43 +382,43 @@
           <!-- RIGHT COLUMN: Weekly Consistency + Group/Global Leaderboard -->
           <div class="space-y-6 lg:col-span-5 animate-stagger-3">
             <!-- Weekly Consistency Card -->
-            <section aria-labelledby="weekly-habit-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <section aria-labelledby="weekly-habit-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
                   <svg class="icon text-orange-500" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg>
                   <h2 id="weekly-habit-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Weekly Consistency</h2>
                 </div>
-                <span class="text-xs font-extrabold text-orange-600 dark:text-orange-400 tabular-nums">767 min this week</span>
+                <span class="text-xs font-extrabold text-orange-700 dark:text-orange-400 tabular-nums">767 min this week</span>
               </div>
 
               <div class="mt-4 grid grid-cols-7 gap-1.5 rounded-2xl bg-orange-50/70 dark:bg-orange-950/30 p-3 text-center">
                 <div>
-                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm"><use href="icons.svg#ic-flame"/></svg></span>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg></span>
                   <span class="mt-1 block text-[10px] font-bold text-slate-500">Sun</span>
                 </div>
                 <div>
-                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm"><use href="icons.svg#ic-flame"/></svg></span>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg></span>
                   <span class="mt-1 block text-[10px] font-bold text-slate-500">Mon</span>
                 </div>
                 <div>
-                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm"><use href="icons.svg#ic-flame"/></svg></span>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg></span>
                   <span class="mt-1 block text-[10px] font-bold text-slate-500">Tue</span>
                 </div>
                 <div>
-                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm"><use href="icons.svg#ic-flame"/></svg></span>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg></span>
                   <span class="mt-1 block text-[10px] font-bold text-slate-500">Wed</span>
                 </div>
                 <div>
-                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm"><use href="icons.svg#ic-flame"/></svg></span>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg></span>
                   <span class="mt-1 block text-[10px] font-bold text-slate-500">Thu</span>
                 </div>
                 <div>
-                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm"><use href="icons.svg#ic-flame"/></svg></span>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg></span>
                   <span class="mt-1 block text-[10px] font-bold text-slate-500">Fri</span>
                 </div>
                 <div>
-                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-600 text-white ring-2 ring-orange-300"><svg class="icon icon-sm"><use href="icons.svg#ic-flame"/></svg></span>
-                  <span class="mt-1 block text-[10px] font-extrabold text-orange-600">Sat</span>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-600 text-white ring-2 ring-orange-300"><svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg></span>
+                  <span class="mt-1 block text-[10px] font-extrabold text-orange-700 dark:text-orange-400">Sat</span>
                 </div>
               </div>
 
@@ -423,7 +426,7 @@
                 <div>
                   <div class="flex justify-between text-xs font-bold">
                     <span class="text-slate-600 dark:text-slate-300">Daily Drills</span>
-                    <span class="text-emerald-600 tabular-nums">5 / 5 Done</span>
+                    <span class="text-emerald-700 dark:text-emerald-400 tabular-nums">Done</span>
                   </div>
                   <div class="mt-1 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                     <div class="h-full rounded-full bg-emerald-500" style="width: 100%"></div>
@@ -440,13 +443,13 @@
                 </div>
                 <div class="flex items-center justify-between pt-1">
                   <span class="text-xs font-bold text-slate-600 dark:text-slate-300">1-on-1 Office Hours (0/1)</span>
-                  <button type="button" data-view-target="book-mentor" class="text-xs font-extrabold text-blue-600 dark:text-blue-400 hover:underline">Book session →</button>
+                  <button type="button" data-view-target="book-mentor" class="text-xs font-extrabold text-blue-600 dark:text-blue-400 hover:underline">Book Session →</button>
                 </div>
               </div>
             </section>
 
             <!-- Leaderboard with Group / Global Switcher -->
-            <section aria-labelledby="leaderboard-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <section aria-labelledby="leaderboard-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <svg class="icon text-amber-500" aria-hidden="true"><use href="icons.svg#ic-trophy"/></svg>
@@ -454,24 +457,24 @@
                 </div>
 
                 <div role="group" aria-label="Leaderboard scope" class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
-                  <button type="button" data-scope="group" aria-pressed="true" class="scope-btn inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-extrabold text-white shadow-xs transition-all">
+                  <button type="button" data-scope="group" aria-pressed="true" class="scope-btn inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-extrabold text-white shadow-sm transition-colors">
                     <svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-users"/></svg>
                     Group
                   </button>
-                  <button type="button" data-scope="global" aria-pressed="false" class="scope-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all">
+                  <button type="button" data-scope="global" aria-pressed="false" class="scope-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-colors">
                     <svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-globe"/></svg>
                     Global
                   </button>
                 </div>
               </div>
 
-              <div role="tablist" aria-label="Filter scores by subject" class="mt-3.5 grid grid-cols-3 gap-1 rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
-                <button type="button" role="tab" aria-selected="true" data-tab="total" class="lb-tab min-h-[34px] rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all">Total (/240)</button>
-                <button type="button" role="tab" aria-selected="false" data-tab="math" class="lb-tab min-h-[34px] rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">Math (/120)</button>
-                <button type="button" role="tab" aria-selected="false" data-tab="crit" class="lb-tab min-h-[34px] rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">Crit (/120)</button>
+              <div role="group" aria-label="Filter scores by subject" class="mt-3.5 grid grid-cols-3 gap-1 rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+                <button type="button" aria-pressed="true" data-tab="total" class="lb-tab min-h-[34px] rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-colors">Total (/240)</button>
+                <button type="button" aria-pressed="false" data-tab="math" class="lb-tab min-h-[34px] rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-colors">Math (/120)</button>
+                <button type="button" aria-pressed="false" data-tab="crit" class="lb-tab min-h-[34px] rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-colors">Crit (/120)</button>
               </div>
 
-              <div class="mt-2.5 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                 <span id="lb-scope-label">Average Scores · Top 5</span>
                 <span id="lb-avg-label" class="tabular-nums">Group Avg: 227.0</span>
               </div>
@@ -539,7 +542,7 @@
         </section>
 
         <!-- Workbooks List Card -->
-        <section aria-labelledby="workbooks-list-heading" class="animate-stagger-2 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+        <section aria-labelledby="workbooks-list-heading" class="animate-stagger-2 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
             <div class="min-w-0">
               <h2 id="workbooks-list-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Smart Workbooks</h2>
@@ -548,24 +551,24 @@
 
             <div class="flex flex-wrap items-center gap-2.5 shrink-0">
               <!-- Status Switcher -->
-              <div role="tablist" aria-label="Filter workbooks by status" class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
-                <button type="button" role="tab" aria-selected="true" data-wb-tab="in-progress" class="wb-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-extrabold bg-blue-600 text-white shadow-xs transition-all tabular-nums">
+              <div role="group" aria-label="Filter workbooks by status" class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+                <button type="button" aria-pressed="true" data-wb-tab="in-progress" class="wb-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-extrabold bg-blue-600 text-white shadow-sm transition-colors tabular-nums">
                   In Progress (5)
                 </button>
-                <button type="button" role="tab" aria-selected="false" data-wb-tab="completed" class="wb-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all tabular-nums">
+                <button type="button" aria-pressed="false" data-wb-tab="completed" class="wb-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors tabular-nums">
                   Completed (6)
                 </button>
               </div>
 
               <!-- Subject Filter -->
-              <div role="tablist" aria-label="Filter workbooks by subject" class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
-                <button type="button" role="tab" aria-selected="true" data-wb-subject="all" class="wb-subj-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all">
+              <div role="group" aria-label="Filter workbooks by subject" class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+                <button type="button" aria-pressed="true" data-wb-subject="all" class="wb-subj-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-colors">
                   All
                 </button>
-                <button type="button" role="tab" aria-selected="false" data-wb-subject="math" class="wb-subj-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">
+                <button type="button" aria-pressed="false" data-wb-subject="math" class="wb-subj-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-colors">
                   Math
                 </button>
-                <button type="button" role="tab" aria-selected="false" data-wb-subject="crit" class="wb-subj-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">
+                <button type="button" aria-pressed="false" data-wb-subject="crit" class="wb-subj-tab inline-flex items-center justify-center whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-colors">
                   Critical Thinking
                 </button>
               </div>
@@ -620,7 +623,7 @@
             <div class="w-full lg:w-64 shrink-0 divide-y divide-white/10 rounded-2xl bg-white/5 px-4 py-2 ring-1 ring-white/10">
               <div class="flex items-center justify-between py-2">
                 <span class="text-xs font-bold text-slate-400">Your Avg</span>
-                <span class="text-sm font-black text-sky-400 tabular-nums"><span id="stat-your-avg">119.0</span> <span class="text-[11px] font-semibold text-slate-400">/ 120</span></span>
+                <span class="text-sm font-black text-sky-400 tabular-nums"><span id="stat-your-avg">119.0</span> <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">/ 120</span></span>
               </div>
               <div class="flex items-center justify-between py-2">
                 <span class="text-xs font-bold text-slate-400">Group Avg</span>
@@ -635,16 +638,16 @@
         </section>
 
         <!-- Group Switcher Bar -->
-        <div class="animate-stagger-2 mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white dark:bg-slate-900 px-4 py-3 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+        <div class="animate-stagger-2 mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white dark:bg-slate-900 px-4 py-3 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
           <div class="flex items-center gap-2">
             <svg class="icon icon-sm text-blue-600 dark:text-blue-400" aria-hidden="true"><use href="icons.svg#ic-graduation-cap"/></svg>
             <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Enrolled Group</span>
           </div>
-          <div role="tablist" aria-label="Select enrolled group" class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
-            <button type="button" role="tab" aria-selected="true" data-group="mg14" class="group-tab min-h-[36px] rounded-lg px-3.5 text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow-xs transition-all">
+          <div role="group" aria-label="Select enrolled group" class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+            <button type="button" aria-pressed="true" data-group="mg14" class="group-tab min-h-[36px] rounded-lg px-3.5 text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow-sm transition-colors">
               MG-14
             </button>
-            <button type="button" role="tab" aria-selected="false" data-group="ctg05" class="group-tab min-h-[36px] rounded-lg px-3.5 text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+            <button type="button" aria-pressed="false" data-group="ctg05" class="group-tab min-h-[36px] rounded-lg px-3.5 text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
               CTG-05
             </button>
           </div>
@@ -653,7 +656,7 @@
         <!-- My Group Two-Column Grid -->
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           <div class="lg:col-span-7 animate-stagger-2">
-            <section aria-labelledby="lessons-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <section aria-labelledby="lessons-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
               <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
                 <div>
                   <h2 id="lessons-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Lesson Recordings & Materials</h2>
@@ -668,7 +671,7 @@
               <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
                 <div class="relative flex-1">
                   <svg class="icon icon-sm text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"><use href="icons.svg#ic-search"/></svg>
-                  <input id="lesson-search-input" type="search" placeholder="Search by lesson code (L20) or topic..." class="w-full min-h-[38px] rounded-xl bg-slate-50 dark:bg-slate-800 pl-9 pr-3 text-xs font-semibold text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700 placeholder:text-slate-400">
+                  <input id="lesson-search-input" name="lesson-search" autocomplete="off" aria-label="Search lessons" type="search" placeholder="Search by lesson code (L20) or topic…" class="w-full min-h-[38px] rounded-xl bg-slate-50 dark:bg-slate-800 pl-9 pr-3 text-xs font-semibold text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700 placeholder:text-slate-400">
                 </div>
                 <select id="lesson-module-filter" aria-label="Filter lessons by module" class="min-h-[38px] rounded-xl bg-slate-50 dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">
                   <option value="all">All Modules</option>
@@ -682,10 +685,10 @@
                 <span id="lessons-showing-label" class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">Showing 4 of 6 lessons</span>
                 <div class="flex items-center gap-2">
                   <button type="button" id="show-less-lessons-btn" hidden class="min-h-[36px] rounded-xl bg-slate-100 dark:bg-slate-800 px-3.5 text-xs font-extrabold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                    Show less
+                    Show Less
                   </button>
                   <button type="button" id="load-more-lessons-btn" class="min-h-[36px] rounded-xl bg-slate-100 dark:bg-slate-800 px-3.5 text-xs font-extrabold text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                    Show more lessons
+                    Show More Lessons
                   </button>
                 </div>
               </div>
@@ -693,7 +696,7 @@
           </div>
 
           <div class="space-y-6 lg:col-span-5 animate-stagger-3">
-            <section aria-labelledby="instructors-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+            <section aria-labelledby="instructors-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
               <h2 id="instructors-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Group Teaching Team</h2>
               <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Direct support for <span id="team-group-name" class="font-bold text-slate-700 dark:text-slate-200">MG-14</span></p>
               <ul id="group-team-list" class="mt-4 space-y-3"></ul>
@@ -752,7 +755,7 @@
                 </span>
                 <div class="min-w-0">
                   <p class="break-words text-sm font-extrabold text-purple-300">Samuel Hartley</p>
-                  <p class="text-[11px] font-semibold text-slate-400">Math · MG-14</p>
+                  <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Math · MG-14</p>
                 </div>
               </div>
 
@@ -762,7 +765,7 @@
                 </span>
                 <div class="min-w-0">
                   <p class="break-words text-sm font-extrabold text-blue-300">Diana Yorke</p>
-                  <p class="text-[11px] font-semibold text-slate-400">Critical Thinking · CTG-05</p>
+                  <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Critical Thinking · CTG-05</p>
                 </div>
               </div>
             </div>
@@ -771,7 +774,7 @@
 
         <!-- Weekly Quotas Grid (4 Independent Quotas) -->
         <section aria-label="Weekly mentor booking quotas" class="animate-stagger-2 mb-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-          <article class="flex flex-col rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+          <article class="flex flex-col rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Math</span>
               <span id="quota-math-oh-val" class="text-xs font-extrabold tabular-nums text-slate-900 dark:text-white">0 / 120 min</span>
@@ -784,7 +787,7 @@
               <p id="quota-math-oh-left" class="mt-1.5 text-[11px] font-semibold tabular-nums text-slate-500 dark:text-slate-400">120 min left this week</p>
             </div>
           </article>
-          <article class="flex flex-col rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+          <article class="flex flex-col rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Crit Thinking</span>
               <span id="quota-crit-oh-val" class="text-xs font-extrabold tabular-nums text-slate-900 dark:text-white">0 / 120 min</span>
@@ -800,19 +803,19 @@
         </section>
 
         <!-- Your Booked Sessions (Upcoming / Past Tabs) -->
-        <section id="booked-sessions-section" aria-labelledby="booked-sessions-heading" class="animate-stagger-3 mb-6 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+        <section id="booked-sessions-section" aria-labelledby="booked-sessions-heading" class="animate-stagger-3 mb-6 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
             <div class="flex items-center gap-2">
               <svg class="icon text-blue-600 dark:text-blue-400" aria-hidden="true"><use href="icons.svg#ic-calendar-check"/></svg>
               <h2 id="booked-sessions-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Your Booked Sessions</h2>
             </div>
 
-            <div role="tablist" aria-label="Filter booked sessions" class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
-              <button type="button" role="tab" aria-selected="true" data-session-tab="upcoming" class="session-tab inline-flex items-center gap-1.5 min-h-[32px] rounded-lg px-2.5 text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all">
+            <div role="group" aria-label="Filter booked sessions" class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+              <button type="button" aria-pressed="true" data-session-tab="upcoming" class="session-tab inline-flex items-center gap-1.5 min-h-[32px] rounded-lg px-2.5 text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-colors">
                 Upcoming
                 <span id="upcoming-sessions-count" class="rounded-md bg-blue-50 dark:bg-blue-950 px-1.5 py-0.5 text-[10px] font-extrabold text-blue-600 dark:text-blue-300 tabular-nums">0</span>
               </button>
-              <button type="button" role="tab" aria-selected="false" data-session-tab="past" class="session-tab inline-flex items-center gap-1.5 min-h-[32px] rounded-lg px-2.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">
+              <button type="button" aria-pressed="false" data-session-tab="past" class="session-tab inline-flex items-center gap-1.5 min-h-[32px] rounded-lg px-2.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-colors">
                 Past
                 <span id="past-sessions-count" class="rounded-md bg-slate-200/70 dark:bg-slate-700 px-1.5 py-0.5 text-[10px] font-extrabold text-slate-600 dark:text-slate-300 tabular-nums">2</span>
               </button>
@@ -823,7 +826,7 @@
         </section>
 
         <!-- Available Mentor Windows: last, because the list of slots can grow long -->
-        <section id="mentor-slots-section" aria-labelledby="open-slots-heading" class="animate-stagger-3 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+        <section id="mentor-slots-section" aria-labelledby="open-slots-heading" class="animate-stagger-3 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
             <div>
               <h2 id="open-slots-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Available Mentor Windows</h2>
@@ -831,14 +834,14 @@
             </div>
 
             <!-- Subject Filter -->
-            <div role="tablist" aria-label="Filter mentor slots by subject" class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1 shrink-0">
-              <button type="button" role="tab" aria-selected="true" data-mentor-subject="all" class="mentor-subj-tab min-h-[34px] rounded-lg px-3 text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all">
+            <div role="group" aria-label="Filter mentor slots by subject" class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1 shrink-0">
+              <button type="button" aria-pressed="true" data-mentor-subject="all" class="mentor-subj-tab min-h-[34px] rounded-lg px-3 text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-colors">
                 All
               </button>
-              <button type="button" role="tab" aria-selected="false" data-mentor-subject="math" class="mentor-subj-tab min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">
+              <button type="button" aria-pressed="false" data-mentor-subject="math" class="mentor-subj-tab min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-colors">
                 Math
               </button>
-              <button type="button" role="tab" aria-selected="false" data-mentor-subject="crit" class="mentor-subj-tab min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">
+              <button type="button" aria-pressed="false" data-mentor-subject="crit" class="mentor-subj-tab min-h-[34px] rounded-lg px-3 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-colors">
                 Crit Thinking
               </button>
             </div>
@@ -864,7 +867,7 @@
               <div class="mt-5 flex flex-wrap items-center gap-3">
                 <button type="button" id="mocks-hero-start" data-mock-action="start" data-mock-id="" class="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-extrabold text-white shadow-md shadow-blue-600/25 hover:bg-blue-500 transition-colors">
                   <svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-play-circle"/></svg>
-                  Start exam
+                  Start Exam
                 </button>
                 <button type="button" data-view-target="dashboard" class="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-bold text-slate-200 hover:bg-white/15 transition-colors">
                   Back to Today's Focus
@@ -893,7 +896,7 @@
           </div>
         </section>
 
-        <section aria-labelledby="mocks-list-heading" class="animate-stagger-2 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+        <section aria-labelledby="mocks-list-heading" class="animate-stagger-2 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
             <div class="min-w-0">
               <h2 id="mocks-list-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Mock Tests</h2>
@@ -901,21 +904,21 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-              <div role="tablist" aria-label="Choose mock type" class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
-                <button type="button" role="tab" aria-selected="true" data-mock-kind="full" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs transition-all font-extrabold bg-blue-600 text-white shadow-xs">Full Mocks (7)</button>
-                <button type="button" role="tab" aria-selected="false" data-mock-kind="pre" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs transition-all font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Pre-Mocks (4)</button>
+              <div role="group" aria-label="Choose mock type" class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+                <button type="button" aria-pressed="true" data-mock-kind="full" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs transition-colors font-extrabold bg-blue-600 text-white shadow-sm">Full Mocks (7)</button>
+                <button type="button" aria-pressed="false" data-mock-kind="pre" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs transition-colors font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Pre-Mocks (4)</button>
               </div>
 
-              <div role="tablist" aria-label="Choose subject" class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
-                <button type="button" role="tab" aria-selected="true" data-mock-subject="math" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs transition-all font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs">Math</button>
-                <button type="button" role="tab" aria-selected="false" data-mock-subject="crit" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs transition-all font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Critical Thinking</button>
+              <div role="group" aria-label="Choose subject" class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+                <button type="button" aria-pressed="true" data-mock-subject="math" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs transition-colors font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">Math</button>
+                <button type="button" aria-pressed="false" data-mock-subject="crit" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs transition-colors font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Critical Thinking</button>
               </div>
 
               <div role="group" aria-label="Layout" class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
-                <button type="button" aria-pressed="true" aria-label="Grid layout" title="Grid layout" data-mock-layout="grid" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs transition-all font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs">
+                <button type="button" aria-pressed="true" aria-label="Grid layout" title="Grid layout" data-mock-layout="grid" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs transition-colors font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">
                   <svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-dashboard"/></svg>
                 </button>
-                <button type="button" aria-pressed="false" aria-label="List layout" title="List layout" data-mock-layout="list" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs transition-all font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                <button type="button" aria-pressed="false" aria-label="List layout" title="List layout" data-mock-layout="list" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[34px] rounded-lg px-3 text-xs transition-colors font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
                   <svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-list"/></svg>
                 </button>
               </div>
@@ -950,7 +953,7 @@
         </section>
 
         <section class="animate-stagger-2 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+          <article class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
             <span class="inline-block rounded-lg bg-blue-100 dark:bg-blue-950 px-2.5 py-1 text-xs font-extrabold text-blue-700 dark:text-blue-300">1. Smart Workbooks</span>
             <h3 class="mt-3 text-base font-extrabold text-slate-900 dark:text-white">3-Stage Mastery Progression</h3>
             <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -958,7 +961,7 @@
             </p>
           </article>
 
-          <article class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+          <article class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
             <span class="inline-block rounded-lg bg-emerald-100 dark:bg-emerald-950 px-2.5 py-1 text-xs font-extrabold text-emerald-700 dark:text-emerald-300">2. My Group & Live Workshops</span>
             <h3 class="mt-3 text-base font-extrabold text-slate-900 dark:text-white">Cohort Classes & Drop-In Clinics</h3>
             <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -966,7 +969,7 @@
             </p>
           </article>
 
-          <article class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+          <article class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
             <span class="inline-block rounded-lg bg-rose-100 dark:bg-rose-950 px-2.5 py-1 text-xs font-extrabold text-rose-700 dark:text-rose-300">3. Mistake Lab</span>
             <h3 class="mt-3 text-base font-extrabold text-slate-900 dark:text-white">Blind Retry Queue</h3>
             <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -974,7 +977,7 @@
             </p>
           </article>
 
-          <article class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-xs ring-1 ring-slate-900/5 dark:ring-slate-800">
+          <article class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/5 dark:ring-slate-800">
             <span class="inline-block rounded-lg bg-amber-100 dark:bg-amber-950 px-2.5 py-1 text-xs font-extrabold text-amber-700 dark:text-amber-300">4. Scoring & Leaderboard</span>
             <h3 class="mt-3 text-base font-extrabold text-slate-900 dark:text-white">240-Point Average Benchmark</h3>
             <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -989,8 +992,8 @@
   <!-- ===================================================================
        MODAL: PROFILE SETTINGS (Closes only on genuine backdrop mousedown/mouseup)
        =================================================================== -->
-  <div id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
-    <div id="settings-modal-card" class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-2xl ring-1 ring-slate-900/10 dark:ring-slate-700">
+  <div id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div id="settings-modal-card" class="max-h-[90vh] overflow-y-auto overscroll-contain w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-2xl ring-1 ring-slate-900/10 dark:ring-slate-700">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
         <div class="flex items-center gap-2.5">
           <svg class="icon text-blue-600 dark:text-blue-400" aria-hidden="true"><use href="icons.svg#ic-settings"/></svg>
@@ -1004,12 +1007,12 @@
       <form id="profile-settings-form" class="mt-4 space-y-4">
         <div>
           <label for="settings-name" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Full Name</label>
-          <input id="settings-name" type="text" value="David Brooks" required class="w-full min-h-[42px] rounded-xl bg-slate-50 dark:bg-slate-800 px-3.5 text-sm font-semibold text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700">
+          <input id="settings-name" name="name" autocomplete="name" type="text" value="David Brooks" required class="w-full min-h-[42px] rounded-xl bg-slate-50 dark:bg-slate-800 px-3.5 text-sm font-semibold text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700">
         </div>
 
         <div>
           <label for="settings-target" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Target NUET Score (/240)</label>
-          <input id="settings-target" type="number" min="120" max="240" value="240" required class="w-full min-h-[42px] rounded-xl bg-slate-50 dark:bg-slate-800 px-3.5 text-sm font-semibold text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700 tabular-nums">
+          <input id="settings-target" name="target" autocomplete="off" inputmode="numeric" type="number" min="120" max="240" value="240" required class="w-full min-h-[42px] rounded-xl bg-slate-50 dark:bg-slate-800 px-3.5 text-sm font-semibold text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700 tabular-nums">
         </div>
 
         <label class="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3.5 ring-1 ring-slate-200/70 dark:ring-slate-700 cursor-pointer">
@@ -1031,7 +1034,7 @@
   <!-- ===================================================================
        MODAL: BOOK A MENTOR SESSION (body is filled by script when Book is pressed)
        =================================================================== -->
-  <div id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+  <div id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
     <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-2xl ring-1 ring-slate-900/10 dark:ring-slate-700">
       <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
         <div class="min-w-0">
@@ -1069,9 +1072,9 @@
         </div>
 
         <div>
-          <span class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">Problem screenshot (optional)</span>
+          <span id="book-shot-label" class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">Problem screenshot (optional)</span>
           <label class="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 px-3 py-3 text-xs font-bold text-slate-500 dark:text-slate-400 transition-colors hover:border-blue-300 hover:bg-blue-50/40 dark:hover:bg-blue-950/30 focus-within:ring-2 focus-within:ring-blue-500">
-            <input id="book-shot" name="book-shot" type="file" accept="image/*" class="sr-only">
+            <input id="book-shot" name="book-shot" aria-labelledby="book-shot-label book-shot-name" type="file" accept="image/*" class="sr-only">
             <span id="book-shot-name" class="truncate">Attach a screenshot of your problem</span>
           </label>
         </div>
@@ -1092,7 +1095,7 @@
   <!-- ===================================================================
        MODAL: CANCEL A MENTOR SESSION (reason + 24-hour quota warning + confirmation)
        =================================================================== -->
-  <div id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+  <div id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
     <div class="max-h-[90vh] w-full max-w-md overflow-y-auto overscroll-contain rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-2xl ring-1 ring-slate-900/10 dark:ring-slate-700">
       <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
         <div class="min-w-0">
@@ -1120,6 +1123,7 @@
         </div>
 
         <p id="cancel-status" class="rounded-xl p-3.5 text-xs font-bold leading-relaxed"></p>
+        <p id="cancel-hint" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400"></p>
 
         <label id="cancel-ack-wrap" hidden class="flex items-start gap-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3.5 ring-1 ring-slate-200/70 dark:ring-slate-700 cursor-pointer">
           <input id="cancel-ack" name="cancel-ack" type="checkbox" autocomplete="off" class="mt-0.5 h-4 w-4 accent-rose-600 rounded">
@@ -1129,16 +1133,16 @@
 
       <div class="mt-5 flex items-center justify-end gap-2">
         <button type="button" data-close-modal="cancel-modal" class="min-h-[40px] rounded-xl px-4 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Keep Session</button>
-        <button type="button" id="cancel-confirm" disabled class="min-h-[40px] rounded-xl bg-rose-600 px-5 text-xs font-extrabold text-white hover:bg-rose-700 transition-colors disabled:cursor-not-allowed disabled:opacity-40">Cancel Session</button>
+        <button type="button" id="cancel-confirm" disabled aria-describedby="cancel-hint" class="min-h-[40px] rounded-xl bg-rose-600 px-5 text-xs font-extrabold text-white hover:bg-rose-700 transition-colors disabled:cursor-not-allowed disabled:opacity-40">Cancel Session</button>
       </div>
     </div>
   </div>
 
   <!-- Action feedback -->
-  <div id="mentor-toast" role="status" aria-live="polite" hidden class="fixed bottom-24 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-slate-900 dark:bg-slate-100 px-4 py-2.5 text-xs font-bold text-white dark:text-slate-900 shadow-lg md:bottom-6"></div>
+  <div id="mentor-toast" role="status" aria-live="polite" class="pointer-events-none opacity-0 transition-opacity fixed bottom-24 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-slate-900 dark:bg-slate-100 px-4 py-2.5 text-xs font-bold text-white dark:text-slate-900 shadow-lg md:bottom-6"></div>
 
   <!-- Mobile Bottom Navigation -->
-  <nav aria-label="Mobile navigation" class="fixed inset-x-0 bottom-0 z-40 flex md:hidden items-center justify-around border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md py-1.5">
+  <nav aria-label="Mobile navigation" class="fixed inset-x-0 bottom-0 z-40 flex md:hidden items-center justify-around border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md py-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))]">
     <button type="button" data-view-target="dashboard" aria-current="page" class="mobile-view-btn flex flex-col items-center gap-0.5 px-2.5 py-1 text-blue-600">
       <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-dashboard"/></svg>
       <span class="text-[10px] font-extrabold">Focus</span>

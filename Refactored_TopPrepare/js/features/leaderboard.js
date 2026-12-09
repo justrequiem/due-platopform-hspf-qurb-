@@ -1,3 +1,4 @@
+import { esc } from '../core/escape.js';
 import { api } from '../api/client.js';
 import { setTextContent } from '../core/dom.js';
 let activeScope = 'group';
@@ -7,6 +8,7 @@ let leaderboardData = {};
 
 // The dashboard hero reads the same group data as the leaderboard, so the two can never disagree
 const syncHeroStanding = () => {
+  if (!leaderboardData.group) return;
   const group = leaderboardData.group;
   const you = group.total.find((row) => row.you);
   if (!you) return;
@@ -19,6 +21,7 @@ const syncHeroStanding = () => {
 };
 
 const renderLeaderboard = () => {
+  if (!leaderboardData.group) return;
   const scopeObj = leaderboardData[activeScope];
   const rows = scopeObj[activeSubject];
   const scopeLabel = document.getElementById('lb-scope-label');
@@ -35,20 +38,19 @@ const renderLeaderboard = () => {
 
   listEl.innerHTML = rows.map((item) => `
     <li class="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 ${item.you ? 'bg-blue-50/90 dark:bg-blue-950/50 ring-1 ring-blue-200 dark:ring-blue-800' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'}">
-      <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full ${item.rank === 1 ? 'bg-amber-400 text-slate-950' : item.rank === 2 ? 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200' : item.rank === 3 ? 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300' : 'text-slate-400'} text-xs font-extrabold tabular-nums">${item.rank}</span>
+      <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full ${item.rank === 1 ? 'bg-amber-400 text-slate-950' : item.rank === 2 ? 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200' : item.rank === 3 ? 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400'} text-xs font-extrabold tabular-nums">${item.rank}</span>
       <div class="min-w-0 flex-1">
         <p class="truncate text-sm ${item.you ? 'font-extrabold text-blue-950 dark:text-blue-100' : 'font-bold text-slate-800 dark:text-slate-100'}">
-          ${item.name} ${item.you ? '<span class="ml-1 text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">(You)</span>' : ''}
+          ${esc(item.name)} ${item.you ? '<span class="ml-1 text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">(You)</span>' : ''}
         </p>
-        <p class="truncate text-[11px] font-medium text-slate-400 tabular-nums">${item.meta}</p>
+        <p class="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">${esc(item.meta)}</p>
       </div>
-      <span class="shrink-0 text-sm font-black ${item.you ? 'text-blue-950 dark:text-white' : 'text-slate-800 dark:text-slate-200'} tabular-nums">${item.val}</span>
+      <span class="shrink-0 text-sm font-black ${item.you ? 'text-blue-950 dark:text-white' : 'text-slate-800 dark:text-slate-200'} tabular-nums">${esc(item.val)}</span>
     </li>
   `).join('');
 };
 
 export async function initLeaderboard() {
-  leaderboardData = await api.getLeaderboard();
 
   document.querySelectorAll('.scope-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -82,6 +84,7 @@ export async function initLeaderboard() {
     });
   });
 
+  leaderboardData = await api.getLeaderboard();
   syncHeroStanding();
   renderLeaderboard();
 }

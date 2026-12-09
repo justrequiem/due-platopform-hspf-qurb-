@@ -11,7 +11,22 @@ const headers = {
   guidelines: ['Student Handbook', 'Platform Guidelines']
 };
 
-export const switchView = (targetView) => {
+// The current view lives in the URL (?view=workbooks) so refresh, back and shared links all work
+const viewFromUrl = () => {
+  const view = new URLSearchParams(window.location.search).get('view');
+  return allViews.includes(view) ? view : 'dashboard';
+};
+
+const pushView = (targetView) => {
+  try {
+    const url = new URL(window.location.href);
+    if (targetView === 'dashboard') url.searchParams.delete('view');
+    else url.searchParams.set('view', targetView);
+    window.history.pushState({ view: targetView }, '', url);
+  } catch { /* file:// pages cannot change the URL */ }
+};
+
+export const switchView = (targetView, { push = true, focus = true } = {}) => {
   state.activeView = targetView;
   allViews.forEach((v) => {
     const panel = document.getElementById(`view-${v}`);
@@ -23,6 +38,7 @@ export const switchView = (targetView) => {
   const [eyebrowText, titleText] = headers[targetView] || ['Saturday, Dec 5 · Exam Readiness', `Welcome back, ${state.studentFullName}`];
   if (eyebrow) eyebrow.textContent = eyebrowText;
   if (title) title.textContent = titleText;
+  document.title = `${headers[targetView]?.[1] || "Today's Focus"} · TopPrepare`;
 
   document.querySelectorAll('.nav-view-btn').forEach((btn) => {
     const active = btn.dataset.viewTarget === targetView;
@@ -47,7 +63,10 @@ export const switchView = (targetView) => {
       : 'mobile-view-btn flex flex-col items-center gap-0.5 px-2.5 py-1 text-slate-500';
   });
 
+  if (push && viewFromUrl() !== targetView) pushView(targetView);
   window.scrollTo({ top: 0 });
+  // Move focus to the new page heading so keyboard and screen reader users know the view changed
+  if (focus) title?.focus({ preventScroll: true });
 };
 
 export function initNavigation() {
@@ -57,4 +76,7 @@ export function initNavigation() {
       if (target) switchView(target);
     });
   });
+
+  window.addEventListener('popstate', () => switchView(viewFromUrl(), { push: false, focus: false }));
+  switchView(viewFromUrl(), { push: false, focus: false });
 }
