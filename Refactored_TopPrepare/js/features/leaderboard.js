@@ -1,8 +1,22 @@
 import { api } from '../api/client.js';
+import { setTextContent } from '../core/dom.js';
 let activeScope = 'group';
 let activeSubject = 'total';
 
 let leaderboardData = {};
+
+// The dashboard hero reads the same group data as the leaderboard, so the two can never disagree
+const syncHeroStanding = () => {
+  const group = leaderboardData.group;
+  const you = group.total.find((row) => row.you);
+  if (!you) return;
+  // shortcut: parses the "Group Avg: 227.0" display string, upgrade when the API sends numbers
+  const groupAvg = parseFloat(group.avgBySubject.total.replace(/[^\d.]/g, ''));
+  const delta = Number((parseFloat(you.val) - groupAvg).toFixed(1));
+  setTextContent('hero-rank', `Rank #${you.rank}`);
+  setTextContent('hero-delta', `${delta >= 0 ? '+' : '−'}${Math.abs(delta)} ${delta >= 0 ? 'above' : 'below'} group avg (${groupAvg})`);
+  setTextContent('hero-accuracy', you.meta.split(' · ')[0]);
+};
 
 const renderLeaderboard = () => {
   const scopeObj = leaderboardData[activeScope];
@@ -11,7 +25,12 @@ const renderLeaderboard = () => {
   const avgLabel = document.getElementById('lb-avg-label');
   const listEl = document.getElementById('leaderboard-list');
   if (scopeLabel) scopeLabel.textContent = scopeObj.label;
-  if (avgLabel) avgLabel.textContent = scopeObj.avgBySubject[activeSubject];
+  if (avgLabel) {
+    // Only the group scope has an average; the global scope shows none
+    const avg = scopeObj.avgBySubject?.[activeSubject];
+    avgLabel.textContent = avg ?? '';
+    avgLabel.hidden = !avg;
+  }
   if (!listEl) return;
 
   listEl.innerHTML = rows.map((item) => `
@@ -63,5 +82,6 @@ export async function initLeaderboard() {
     });
   });
 
+  syncHeroStanding();
   renderLeaderboard();
 }

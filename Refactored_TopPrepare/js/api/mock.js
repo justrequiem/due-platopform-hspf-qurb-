@@ -5,6 +5,7 @@ import { workbooksData } from '../data/workbooks.js';
 import { groupsData } from '../data/groups.js';
 import { mentors, mentorDays, pastSessions, quotaLimits } from '../data/mentor.js';
 import { SLOT_STEP, fmtMin, freeSegments } from '../shared/mentor-rules.js';
+import { mocksData } from '../data/mocks.js';
 
 // Demo clock matching the dashboard date (Sat, Dec 5). A real server uses its own clock.
 const NOW = new Date(2026, 11, 5, 12, 0).getTime();
@@ -41,6 +42,7 @@ const overview = () => structuredClone({
 export const getLeaderboard = async () => structuredClone(leaderboardData);
 export const getWorkbooks = async () => structuredClone(workbooksData);
 export const getGroups = async () => structuredClone(groupsData);
+export const getMocks = async () => structuredClone(mocksData);
 export const getMentorOverview = async () => overview();
 
 export const bookSession = async ({ windowId, start, duration, focus, topic }) => {

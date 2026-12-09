@@ -30,12 +30,7 @@ export const leaderboardData = {
     ]
   },
   global: {
-    label: 'Global Averages · Top 5',
-    avgBySubject: {
-      total: 'Global Avg: 236.8',
-      math: 'Global Avg: 118.8',
-      crit: 'Global Avg: 118.0'
-    },
+    label: 'Average Scores · Global Top 5',
     total: [
       { rank: 1, name: 'Hannah Abbott', you: false, meta: '99.5% accuracy · 6 mocks', val: '239.0' },
       { rank: 2, name: 'Oliver Bennett', you: false, meta: '99% accuracy · 6 mocks', val: '238.0' },

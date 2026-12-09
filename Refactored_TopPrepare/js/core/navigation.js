@@ -1,6 +1,15 @@
 import { state } from './state.js';
 
-const allViews = ['dashboard', 'workbooks', 'my-group', 'book-mentor', 'guidelines'];
+const allViews = ['dashboard', 'workbooks', 'mocks', 'my-group', 'book-mentor', 'guidelines'];
+
+// Header text per view: [eyebrow, title]. The dashboard title is built from the student's name below.
+const headers = {
+  workbooks: ['Guided Practice & Mastery', 'Smart Workbooks'],
+  mocks: ['Timed Exam Practice', 'Mock Simulator'],
+  'my-group': ['Enrolled Study Groups', 'My Group'],
+  'book-mentor': ['Office Hours', 'Book Mentor'],
+  guidelines: ['Student Handbook', 'Platform Guidelines']
+};
 
 export const switchView = (targetView) => {
   state.activeView = targetView;
@@ -11,23 +20,9 @@ export const switchView = (targetView) => {
 
   const eyebrow = document.getElementById('header-eyebrow');
   const title = document.getElementById('header-title');
-
-  if (targetView === 'dashboard') {
-    if (eyebrow) eyebrow.textContent = 'Saturday, Dec 5 · Exam Readiness';
-    if (title) title.textContent = `Welcome back, ${state.studentFullName}`;
-  } else if (targetView === 'workbooks') {
-    if (eyebrow) eyebrow.textContent = 'Guided Practice & Mastery';
-    if (title) title.textContent = 'Smart Workbooks';
-  } else if (targetView === 'my-group') {
-    if (eyebrow) eyebrow.textContent = 'Enrolled Study Groups';
-    if (title) title.textContent = 'My Group';
-  } else if (targetView === 'book-mentor') {
-    if (eyebrow) eyebrow.textContent = 'Office Hours';
-    if (title) title.textContent = 'Book Mentor';
-  } else if (targetView === 'guidelines') {
-    if (eyebrow) eyebrow.textContent = 'Student Handbook';
-    if (title) title.textContent = 'Platform Guidelines';
-  }
+  const [eyebrowText, titleText] = headers[targetView] || ['Saturday, Dec 5 · Exam Readiness', `Welcome back, ${state.studentFullName}`];
+  if (eyebrow) eyebrow.textContent = eyebrowText;
+  if (title) title.textContent = titleText;
 
   document.querySelectorAll('.nav-view-btn').forEach((btn) => {
     const active = btn.dataset.viewTarget === targetView;

@@ -26,6 +26,7 @@ export const api = {
   getLeaderboard: () => (API_BASE ? request('GET', '/api/leaderboard') : mock().then((m) => m.getLeaderboard())),
   getWorkbooks: () => (API_BASE ? request('GET', '/api/workbooks') : mock().then((m) => m.getWorkbooks())),
   getGroups: () => (API_BASE ? request('GET', '/api/groups') : mock().then((m) => m.getGroups())),
+  getMocks: () => (API_BASE ? request('GET', '/api/mocks') : mock().then((m) => m.getMocks())),
 
   // Every mentor call answers with the fresh overview, so the page never has to guess the new state
   getMentorOverview: () => (API_BASE ? request('GET', '/api/mentor/overview') : mock().then((m) => m.getMentorOverview())),

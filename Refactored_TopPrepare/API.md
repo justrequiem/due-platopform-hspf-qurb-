@@ -16,6 +16,7 @@ Requests send cookies (`credentials: 'include'`), so use same-origin hosting or 
 | GET | `/api/leaderboard` | none | object shaped like `js/data/leaderboard.js` |
 | GET | `/api/workbooks` | none | object shaped like `js/data/workbooks.js` |
 | GET | `/api/groups` | none | object shaped like `js/data/groups.js` |
+| GET | `/api/mocks` | none | object shaped like `js/data/mocks.js` |
 | GET | `/api/mentor/overview` | none | Overview (below) |
 | POST | `/api/mentor/bookings` | `{ windowId, start, duration, focus, topic }` | Overview |
 | POST | `/api/mentor/sessions/:id/cancel` | `{ reason, note }` | Overview |
@@ -67,3 +68,4 @@ The browser only decides what to show. The server decides what is allowed:
 
 - The screenshot picked in the booking menu is not sent. It needs a `multipart/form-data` upload.
 - Login. The student id must come from the session, never from the page.
+- Starting, reviewing and retaking a mock. The buttons only show a message for now.
