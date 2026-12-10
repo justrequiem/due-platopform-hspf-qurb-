@@ -1,21 +1,21 @@
 :root {
   color-scheme: light;
-  --bg-page: #f8fafc;
+  --bg-page: #f4f4f5;
   --bg-card: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --text-main: #0f172a;
-  --text-muted: #475569;
+  --bg-subtle: #e4e4e7;
+  --text-main: #18181b;
+  --text-muted: #52525b;
   --border-subtle: rgba(15, 23, 42, 0.08);
   --focus-ring: #2563eb;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg-page: #090d16;
-  --bg-card: #111827;
-  --bg-subtle: #1e293b;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
+  --bg-page: #09090b;
+  --bg-card: #18181b;
+  --bg-subtle: #27272a;
+  --text-main: #fafafa;
+  --text-muted: #a1a1aa;
   --border-subtle: rgba(255, 255, 255, 0.08);
   --focus-ring: #60a5fa;
 }
@@ -132,4 +132,11 @@ h1, h2, h3 {
 /* Scroll lock while a dialog is open */
 body.modal-open {
   overflow: hidden;
+}
+
+/* Containers that receive focus after a re-render are not interactive, so no ring */
+#booked-sessions-list:focus,
+#mentor-schedule-list:focus,
+#confirm-sessions-list:focus {
+  outline: none;
 }

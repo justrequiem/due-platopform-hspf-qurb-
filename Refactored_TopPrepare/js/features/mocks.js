@@ -10,10 +10,10 @@ const TAB_OFF = `${TAB} font-bold text-slate-500 dark:text-slate-400 hover:text-
 
 const BTN = 'inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs font-extrabold transition-colors';
 const BTN_PRIMARY = `${BTN} bg-blue-600 text-white hover:bg-blue-700`;
-const BTN_SECONDARY = `${BTN} bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700`;
+const BTN_SECONDARY = `${BTN} bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 ring-1 ring-slate-300 dark:ring-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700`;
 
-const BOX = 'bg-slate-50/80 dark:bg-slate-800/50 ring-slate-200/60 dark:ring-slate-800';
-const BOX_NEXT = 'bg-blue-50/50 dark:bg-blue-950/20 ring-blue-200/70 dark:ring-blue-900/50';
+const BOX = 'bg-slate-50 dark:bg-slate-800/70 ring-slate-300 dark:ring-slate-700';
+const BOX_NEXT = 'bg-blue-50 dark:bg-blue-950/40 ring-blue-300 dark:ring-blue-800';
 
 // Same subject colors as Smart Workbooks: math = blue, critical thinking = violet
 const SUBJECT_TONE = {
@@ -59,7 +59,7 @@ const card = (m, isNext) => {
 
   const score = r ? `
     <div class="mt-3 ${isList ? 'sm:mt-0 sm:text-right' : ''}">
-      <p class="tabular-nums"><span class="sr-only">Score: </span><span class="text-3xl font-black text-slate-900 dark:text-white">${esc(r.score)}</span><span class="ml-1 text-xs font-bold text-slate-400">/ ${data[subject].scoreMax}</span></p>
+      <p class="tabular-nums"><span class="sr-only">Score: </span><span class="text-3xl font-black text-slate-900 dark:text-white">${esc(r.score)}</span><span class="ml-1 text-xs font-bold text-slate-500 dark:text-slate-400">/ ${data[subject].scoreMax}</span></p>
       <p class="mt-0.5 text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">Raw ${esc(r.raw)} / ${m.questions} · ${esc(r.date)}</p>
     </div>` : '';
 

@@ -33,7 +33,7 @@ export function openCancelMenu(sessionId) {
 
   setTextContent('cancel-modal-sub', `${session.type} · ${session.mentor} · ${session.date}, ${session.time}`);
   document.getElementById('cancel-reasons').innerHTML = cancelReasons.map((r) => `
-    <label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3.5 text-sm font-semibold text-slate-800 dark:text-slate-200 ring-1 ring-slate-200/70 dark:ring-slate-700">
+    <label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3.5 text-sm font-semibold text-slate-800 dark:text-slate-200 ring-1 ring-slate-300 dark:ring-slate-600">
       <input type="radio" name="cancel-reason" value="${esc(r)}" class="h-4 w-4 accent-blue-600">
       ${esc(r)}
     </label>

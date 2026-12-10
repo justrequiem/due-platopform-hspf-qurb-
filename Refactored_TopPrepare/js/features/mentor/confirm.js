@@ -22,7 +22,7 @@ export const renderConfirmSessions = () => {
   if (!listEl) return;
 
   listEl.innerHTML = pending.map((s) => `
-    <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50/80 dark:bg-slate-800/50 p-3 ring-1 ring-slate-200/60 dark:ring-slate-800">
+    <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3 ring-1 ring-slate-300 dark:ring-slate-700">
       <div class="min-w-0">
         <p class="truncate text-xs font-extrabold text-slate-900 dark:text-white">${MENTORS[s.subjectKey].label} with ${esc(s.mentor)}</p>
         <p class="mt-0.5 text-[11px] font-semibold tabular-nums text-slate-500 dark:text-slate-400">${esc(s.date)} · ${esc(s.time)}</p>

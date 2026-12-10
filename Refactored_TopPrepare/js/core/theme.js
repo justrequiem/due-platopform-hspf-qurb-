@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'tp-theme';
-const THEME_COLORS = { light: '#f8fafc', dark: '#090d16' };
+const THEME_COLORS = { light: '#f4f4f5', dark: '#09090b' };
 
 export function initTheme() {
   const themeModes = ['auto', 'light', 'dark'];

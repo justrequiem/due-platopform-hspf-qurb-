@@ -9,7 +9,7 @@ import { SLOT_STEP, fmtMin } from '../../shared/mentor-rules.js';
 
 let bookDraft = null;
 const chipOn = 'bg-blue-600 text-white shadow-xs';
-const chipOff = 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700';
+const chipOff = 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 ring-1 ring-slate-300 dark:ring-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700';
 
 const syncBookMenu = () => {
   const { w, seg, start } = bookDraft;

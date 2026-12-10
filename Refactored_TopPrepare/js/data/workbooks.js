@@ -13,6 +13,7 @@ export const workbooksData = {
     { code: 'HW 18', subject: 'math', subjectLabel: 'Math', title: 'Combinatorics: Permutations & Counting', score: '94%', late: false, stage: 3, stageLabel: 'Stage 3 of 3 · Mastered', meta: '94 / 100 pts', action: 'Review' },
     { code: 'HW 16', subject: 'crit', subjectLabel: 'Critical Thinking', title: 'Strengthening & Weakening Claims', score: '74%', late: true, lateNote: 'Handed in late (-20% penalty)', stage: 3, stageLabel: 'Stage 3 of 3 · Mastered', meta: '74 / 100 pts (93 raw)', action: 'Review' },
     { code: 'HW 17', subject: 'math', subjectLabel: 'Math', title: 'Coordinate Geometry & Circle Equations', score: '86%', late: false, stage: 3, stageLabel: 'Stage 3 of 3 · Mastered', meta: '86 / 100 pts', action: 'Review' },
-    { code: 'HW 15', subject: 'crit', subjectLabel: 'Critical Thinking', title: 'Main Conclusion & Principle Matching', score: '100%', late: false, stage: 3, stageLabel: 'Stage 3 of 3 · Mastered', meta: '100 / 100 pts', action: 'Review' }
+    { code: 'HW 15', subject: 'crit', subjectLabel: 'Critical Thinking', title: 'Main Conclusion & Principle Matching', score: '100%', late: false, stage: 3, stageLabel: 'Stage 3 of 3 · Mastered', meta: '100 / 100 pts', action: 'Review' },
+    { code: 'HW 15', subject: 'math', subjectLabel: 'Math', title: 'Conditional Probability & Tree Diagrams', score: '76%', late: true, lateNote: 'Handed in late (-20% penalty)', stage: 3, stageLabel: 'Stage 3 of 3 · Mastered', meta: '76 / 100 pts (95 raw)', action: 'Review' }
   ]
 };

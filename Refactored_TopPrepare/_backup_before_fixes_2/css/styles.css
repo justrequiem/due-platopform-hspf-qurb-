@@ -1,0 +1,135 @@
+:root {
+  color-scheme: light;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --focus-ring: #2563eb;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #090d16;
+  --bg-card: #111827;
+  --bg-subtle: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --focus-ring: #60a5fa;
+}
+
+/* Base Surface & Typography */
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Ensure [hidden] always overrides Tailwind display utilities (e.g., flex, grid) */
+[hidden] {
+  display: none !important;
+}
+
+/* Standardized 24x24 Lucide Icon Sizing */
+.icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex-shrink: 0;
+}
+
+.icon-sm {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-lg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Keyboard Focus Accessibility */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* View Panel State */
+.view-panel[hidden] {
+  display: none !important;
+}
+
+/* Staggered Entrance Animations (Respects Reduced Motion) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-stagger-1 {
+    animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.03s both;
+  }
+
+  .animate-stagger-2 {
+    animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.09s both;
+  }
+
+  .animate-stagger-3 {
+    animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Touch: no double-tap zoom delay, intentional tap highlight */
+a, button, input, select, textarea, summary, label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(37, 99, 235, 0.12);
+}
+
+/* Keep focused elements clear of the fixed bottom nav */
+html {
+  scroll-padding-bottom: 6rem;
+}
+
+/* Balanced headings avoid one-word last lines */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* Programmatic focus targets (page heading, main) are not interactive, so no ring */
+#header-title:focus,
+#main-content:focus {
+  outline: none;
+}
+
+/* Scroll lock while a dialog is open */
+body.modal-open {
+  overflow: hidden;
+}

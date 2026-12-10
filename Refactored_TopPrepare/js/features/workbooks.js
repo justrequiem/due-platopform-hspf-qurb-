@@ -73,11 +73,11 @@ const renderWorkbooks = () => {
     } else {
       badgeRight = wb.late
         ? `<span class="inline-flex items-center gap-1 rounded-full bg-rose-50 dark:bg-rose-950 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-700 dark:text-rose-300 ring-1 ring-rose-200/80 dark:ring-rose-800">${esc(wb.due)}</span>`
-        : `<span class="text-[11px] font-bold ${wb.urgent ? 'text-rose-600' : 'text-slate-500 dark:text-slate-400'}">${esc(wb.due || '')}</span>`;
+        : `<span class="text-[11px] font-bold ${wb.urgent ? 'text-rose-700 dark:text-rose-400' : 'text-slate-500 dark:text-slate-400'}">${esc(wb.due || '')}</span>`;
     }
 
     return `
-      <article class="rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 p-4 ring-1 ring-slate-200/60 dark:ring-slate-800">
+      <article class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-4 ring-1 ring-slate-300 dark:ring-slate-700">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
             <span class="rounded-md ${wb.subject === 'math' ? 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300' : 'bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300'} px-2 py-0.5 text-xs font-extrabold">${esc(wb.code)}</span>
@@ -97,7 +97,7 @@ const renderWorkbooks = () => {
 
           <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
             <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${esc(wb.meta)}</span>
-            <button type="button" aria-label="${esc(wb.action)} ${esc(wb.code)}: ${esc(wb.title)}" class="min-h-[38px] rounded-xl ${!isDone && wb.urgent ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-50'} px-3.5 text-xs font-extrabold transition-colors">
+            <button type="button" aria-label="${esc(wb.action)} ${esc(wb.code)}: ${esc(wb.title)}" class="min-h-[38px] rounded-xl ${!isDone && wb.urgent ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 ring-1 ring-slate-300 dark:ring-slate-600 hover:bg-slate-50'} px-3.5 text-xs font-extrabold transition-colors">
               ${esc(wb.action)}
             </button>
           </div>

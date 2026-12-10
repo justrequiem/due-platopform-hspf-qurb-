@@ -13,10 +13,22 @@ export const openModal = (modalId) => {
   if (!modal) return;
   modal.hidden = false;
   modal._returnFocus = document.activeElement;
+  modal._returnKey = document.activeElement?.dataset?.focusKey;
+  modal._returnScope = document.activeElement?.closest?.('[data-focus-scope]')?.id;
   setBackgroundInert(modal, true);
   document.body.classList.add('modal-open');
   const firstInput = modal.querySelector('input, select, button:not([data-close-modal])');
   firstInput?.focus();
+};
+
+const restoreFocus = (modal) => {
+  const scope = modal._returnScope ? document.getElementById(modal._returnScope) : null;
+  const kind = modal._returnKey?.split(':')[0];
+  const items = scope ? [...scope.querySelectorAll('[data-focus-key]')].filter((el) => el.dataset.focusKey.split(':')[0] === kind && !el.disabled) : [];
+  const next = items.find((el) => el.dataset.focusKey === modal._returnKey) || items[0];
+  if (next) next.focus();
+  else if (scope) { scope.tabIndex = -1; scope.focus(); }
+  else document.getElementById('header-title')?.focus();
 };
 
 export const closeModal = (modalId) => {
@@ -28,7 +40,7 @@ export const closeModal = (modalId) => {
   if (!anyOpen) document.body.classList.remove('modal-open');
   // The opener may have been re-rendered while the dialog was open
   if (modal._returnFocus?.isConnected) modal._returnFocus.focus();
-  else document.getElementById('header-title')?.focus();
+  else restoreFocus(modal);
 };
 
 export function initModals() {
