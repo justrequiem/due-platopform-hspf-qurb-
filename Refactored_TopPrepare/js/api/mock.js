@@ -40,6 +40,13 @@ const overview = () => structuredClone({
   serverNow: NOW, quotas: db.quotas, days: db.days, upcoming: db.upcoming, past: db.past
 });
 
+// Demo only: turns "Nov 14" into an ISO date. A real backend sends the ISO date itself.
+const toIso = (label) => {
+  const [mon, day] = label.split(' ');
+  const m = MONTHS.findIndex((n) => n.startsWith(mon));
+  return new Date(Date.UTC(2026, m, Number(day))).toISOString().slice(0, 10);
+};
+
 export const getLeaderboard = async () => structuredClone(leaderboardData);
 export const getWorkbooks = async () => structuredClone(workbooksData);
 export const getGroups = async () => structuredClone(groupsData);
@@ -53,7 +60,7 @@ export const getAnalytics = async () => structuredClone({
     fullTotal: s.full.length,
     points: [...s.pre.map((m) => ({ ...m, kind: 'pre' })), ...s.full.map((m) => ({ ...m, kind: 'full' }))]
       .filter((m) => m.result)
-      .map((m) => ({ title: m.title, kind: m.kind, score: m.result.score, raw: m.result.raw, date: m.result.date }))
+      .map((m) => ({ title: m.title, kind: m.kind, score: m.result.score, raw: m.result.raw, questions: m.questions, date: m.result.date, iso: toIso(m.result.date) }))
   }]))
 });
 export const getMentorOverview = async () => overview();

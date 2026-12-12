@@ -214,21 +214,21 @@
            =================================================================== -->
       <div id="view-dashboard" class="view-panel">
         <!-- Today's Live Lesson Hero + Compact Habit Pulse -->
-        <section aria-label="Next live lesson and habit summary" class="animate-stagger-1 mb-8 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
+        <section aria-label="Next live lesson and habit summary" class="animate-stagger-1 mb-8 rounded-3xl bg-gradient-to-br from-blue-700 via-indigo-700 to-violet-700 dark:from-blue-900 dark:via-indigo-900 dark:to-violet-900 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="max-w-xl">
-              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">Today's Live Lesson · Math</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-100">Today's Live Lesson · Math</p>
               <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
                 Advanced Polynomials &amp; Roots
               </h2>
 
-              <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
+              <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/90">
                 <span class="inline-flex items-center gap-1.5 font-semibold">
-                  <svg class="icon icon-sm text-blue-400" aria-hidden="true"><use href="icons.svg#ic-user"/></svg>
+                  <svg class="icon icon-sm text-blue-200" aria-hidden="true"><use href="icons.svg#ic-user"/></svg>
                   Instructor: <strong class="font-bold text-white">Arthur Pendelton</strong>
                 </span>
                 <span class="inline-flex items-center gap-1.5 font-semibold tabular-nums">
-                  <svg class="icon icon-sm text-emerald-400" aria-hidden="true"><use href="icons.svg#ic-clock"/></svg>
+                  <svg class="icon icon-sm text-emerald-300" aria-hidden="true"><use href="icons.svg#ic-clock"/></svg>
                   15:00 – <strong class="font-bold">Ends at 16:00</strong>
                 </span>
               </div>
@@ -239,7 +239,7 @@
                   Join Live Classroom
                 </a>
                 <button type="button" data-view-target="my-group" class="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-bold text-slate-200 hover:bg-white/15 transition-colors">
-                  <svg class="icon icon-sm text-sky-400" aria-hidden="true"><use href="icons.svg#ic-graduation-cap"/></svg>
+                  <svg class="icon icon-sm text-sky-100" aria-hidden="true"><use href="icons.svg#ic-graduation-cap"/></svg>
                   Open My Group
                 </button>
               </div>
@@ -249,20 +249,20 @@
             <div class="flex flex-col justify-between gap-4 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 shrink-0 lg:w-72">
               <div class="flex items-center justify-between gap-4">
                 <div>
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Streak</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-white/75">Active Streak</p>
                   <p class="mt-1 inline-flex items-center gap-1.5 text-xl font-black text-white tabular-nums">
-                    <svg class="icon text-orange-400" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg>
+                    <svg class="icon text-orange-300" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg>
                     28 days
                   </p>
                 </div>
                 <div class="text-right">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">This Week</p>
-                  <p class="mt-1 text-xl font-black text-sky-400 tabular-nums">767 min</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-white/75">This Week</p>
+                  <p class="mt-1 text-xl font-black text-sky-100 tabular-nums">767 min</p>
                 </div>
               </div>
               <div class="border-t border-white/10 pt-3 flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-300">Scores &amp; rankings</span>
-                <button type="button" data-view-target="analytics" class="text-xs font-extrabold text-sky-400 hover:text-sky-300 transition-colors">
+                <span class="text-xs font-semibold text-white/90">Scores &amp; rankings</span>
+                <button type="button" data-view-target="analytics" class="text-xs font-extrabold text-sky-100 hover:text-sky-100 transition-colors">
                   My Analytics →
                 </button>
               </div>
@@ -399,31 +399,38 @@
               <div class="mt-4 grid grid-cols-7 gap-1.5 rounded-2xl bg-orange-50/70 dark:bg-orange-950/30 p-3 text-center">
                 <div>
                   <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg></span>
-                  <span class="mt-1 block text-[10px] font-bold text-slate-500 dark:text-slate-400">Sun</span>
+                  <span class="mt-1 block text-[10px] text-slate-500 dark:text-slate-400 font-bold">Sun</span>
+                  <span class="sr-only">streak kept</span>
                 </div>
                 <div>
                   <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg></span>
-                  <span class="mt-1 block text-[10px] font-bold text-slate-500 dark:text-slate-400">Mon</span>
+                  <span class="mt-1 block text-[10px] text-slate-500 dark:text-slate-400 font-bold">Mon</span>
+                  <span class="sr-only">streak kept</span>
                 </div>
                 <div>
                   <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg></span>
-                  <span class="mt-1 block text-[10px] font-bold text-slate-500 dark:text-slate-400">Tue</span>
+                  <span class="mt-1 block text-[10px] text-slate-500 dark:text-slate-400 font-bold">Tue</span>
+                  <span class="sr-only">streak kept</span>
                 </div>
                 <div>
                   <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg></span>
-                  <span class="mt-1 block text-[10px] font-bold text-slate-500 dark:text-slate-400">Wed</span>
+                  <span class="mt-1 block text-[10px] text-slate-500 dark:text-slate-400 font-bold">Wed</span>
+                  <span class="sr-only">streak kept</span>
                 </div>
                 <div>
-                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg></span>
-                  <span class="mt-1 block text-[10px] font-bold text-slate-500 dark:text-slate-400">Thu</span>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-slate-200/80 dark:bg-slate-800"></span>
+                  <span class="mt-1 block text-[10px] text-slate-500 dark:text-slate-400 font-bold">Thu</span>
+                  <span class="sr-only">no streak yet</span>
                 </div>
                 <div>
-                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-500 text-white"><svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg></span>
-                  <span class="mt-1 block text-[10px] font-bold text-slate-500 dark:text-slate-400">Fri</span>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-slate-200/80 dark:bg-slate-800"></span>
+                  <span class="mt-1 block text-[10px] text-slate-500 dark:text-slate-400 font-bold">Fri</span>
+                  <span class="sr-only">no streak yet</span>
                 </div>
                 <div>
-                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-orange-600 text-white ring-2 ring-orange-300"><svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg></span>
-                  <span class="mt-1 block text-[10px] font-extrabold text-orange-700 dark:text-orange-400">Sat</span>
+                  <span class="mx-auto grid h-7 w-7 place-items-center rounded-full bg-slate-200/80 dark:bg-slate-800 ring-2 ring-orange-300"></span>
+                  <span class="mt-1 block text-[10px] text-orange-700 dark:text-orange-400 font-extrabold">Sat</span>
+                  <span class="sr-only">no streak yet, today</span>
                 </div>
               </div>
 
@@ -435,15 +442,6 @@
                   </div>
                   <div class="mt-1 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                     <div role="progressbar" aria-label="Daily drills" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Done" class="h-full rounded-full bg-emerald-500" style="width: 100%"></div>
-                  </div>
-                </div>
-                <div>
-                  <div class="flex justify-between text-xs font-bold">
-                    <span class="text-slate-600 dark:text-slate-300">Weekly Workbooks</span>
-                    <span class="text-slate-700 dark:text-slate-200 tabular-nums">6 / 7</span>
-                  </div>
-                  <div class="mt-1 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                    <div role="progressbar" aria-label="Weekly workbooks" aria-valuemin="0" aria-valuemax="7" aria-valuenow="6" aria-valuetext="6 of 7" class="h-full rounded-full bg-blue-600" style="width: 85.7%"></div>
                   </div>
                 </div>
                 <div class="flex items-center justify-between pt-1">
@@ -461,53 +459,7 @@
            =================================================================== -->
       <div id="view-workbooks" class="view-panel" hidden>
         <!-- Workbooks Summary Hero -->
-        <section aria-label="Workbooks progress summary" class="animate-stagger-1 mb-8 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="max-w-xl">
-              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">3-Stage Mastery · Math &amp; Critical Thinking</p>
-              <h2 id="wb-hero-title" class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-                5 Workbooks In Progress
-              </h2>
-
-              <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
-                <span class="inline-flex items-center gap-1.5 font-semibold">
-                  <svg class="icon icon-sm text-blue-400" aria-hidden="true"><use href="icons.svg#ic-book-open"/></svg>
-                  Priority: <strong class="font-bold text-white">HW 20 · Due Today 23:59</strong>
-                </span>
-                <span class="inline-flex items-center gap-1.5 font-semibold">
-                  <svg class="icon icon-sm text-emerald-400" aria-hidden="true"><use href="icons.svg#ic-check-circle"/></svg>
-                  Completed: <strong id="wb-hero-done-count" class="font-bold text-white tabular-nums">6 Workbooks</strong>
-                </span>
-              </div>
-
-              <div class="mt-5 flex flex-wrap items-center gap-3">
-                <button type="button" class="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-extrabold text-white shadow-md shadow-blue-600/25 hover:bg-blue-500 transition-colors">
-                  <svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-play-circle"/></svg>
-                  Resume HW 20 (Stage 2/3)
-                </button>
-              </div>
-            </div>
-
-            <!-- Workbooks Benchmark Card -->
-            <div class="grid grid-cols-3 gap-3 sm:gap-4 rounded-2xl bg-white/5 p-4 sm:p-5 ring-1 ring-white/10 shrink-0">
-              <div class="text-center px-2">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active</p>
-                <p id="wb-stat-active" class="mt-1 text-2xl font-black text-sky-400 tabular-nums">5</p>
-                <p class="text-[11px] font-medium text-slate-400">workbooks</p>
-              </div>
-              <div class="text-center px-2 border-x border-white/10">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Completed</p>
-                <p id="wb-stat-done" class="mt-1 text-2xl font-black text-white tabular-nums">6</p>
-                <p class="text-[11px] font-bold text-emerald-400">mastered</p>
-              </div>
-              <div class="text-center px-2">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Avg Score</p>
-                <p id="wb-stat-avg" class="mt-1 text-2xl font-black text-emerald-400 tabular-nums">91%</p>
-                <p class="text-[11px] font-medium text-slate-400">after penalties</p>
-              </div>
-            </div>
-          </div>
-        </section>
+        
 
         <!-- Workbooks List Card -->
         <section aria-labelledby="workbooks-list-heading" class="animate-stagger-2 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
@@ -551,12 +503,12 @@
            VIEW 3: MOCK SIMULATOR + MISTAKE LAB BLIND-RETRY QUEUE
            =================================================================== -->
       <div id="view-mocks" class="view-panel" hidden>
-        <section aria-label="Mock simulator overview" class="animate-stagger-1 mb-8 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
+        <section aria-label="Mock simulator overview" class="animate-stagger-1 mb-8 rounded-3xl bg-gradient-to-br from-blue-700 via-indigo-700 to-violet-700 dark:from-blue-900 dark:via-indigo-900 dark:to-violet-900 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="max-w-xl">
-              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">Timed Exam Practice</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-100">Timed Exam Practice</p>
               <h2 id="mocks-hero-title" class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">Up next: Math Mock Test #04</h2>
-              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              <p class="mt-2 text-sm text-white/90 leading-relaxed">
                 Sit a full paper under exam conditions, then review your answers. Scores are out of 120.
               </p>
               <p id="mocks-hero-note" hidden class="mt-2 text-sm font-bold text-amber-300"></p>
@@ -572,19 +524,19 @@
             <!-- Full-mock summary for the selected subject -->
             <div class="grid grid-cols-3 gap-3 sm:gap-4 rounded-2xl bg-white/5 p-4 sm:p-5 ring-1 ring-white/10 shrink-0">
               <div class="text-center px-2">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Completed</p>
-                <p id="mocks-stat-done" class="mt-1 text-2xl font-black text-sky-400 tabular-nums">3</p>
-                <p id="mocks-stat-done-sub" class="text-[11px] font-medium text-slate-400">of 4 full mocks</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-white/75">Completed</p>
+                <p id="mocks-stat-done" class="mt-1 text-2xl font-black text-sky-100 tabular-nums">3</p>
+                <p id="mocks-stat-done-sub" class="text-[11px] font-medium text-white/75">of 4 full mocks</p>
               </div>
               <div class="text-center px-2 border-x border-white/10">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Average</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-white/75">Average</p>
                 <p id="mocks-stat-avg" class="mt-1 text-2xl font-black text-white tabular-nums">119.0</p>
-                <p id="mocks-stat-avg-sub" class="text-[11px] font-medium text-slate-400">out of 120</p>
+                <p id="mocks-stat-avg-sub" class="text-[11px] font-medium text-white/75">out of 120</p>
               </div>
               <div class="text-center px-2">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Best</p>
-                <p id="mocks-stat-best" class="mt-1 text-2xl font-black text-emerald-400 tabular-nums">120</p>
-                <p id="mocks-stat-best-sub" class="text-[11px] font-medium text-slate-400">out of 120</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-white/75">Best</p>
+                <p id="mocks-stat-best" class="mt-1 text-2xl font-black text-emerald-300 tabular-nums">120</p>
+                <p id="mocks-stat-best-sub" class="text-[11px] font-medium text-white/75">out of 120</p>
               </div>
             </div>
           </div>
@@ -669,14 +621,14 @@
            =================================================================== -->
       <div id="view-my-group" class="view-panel" hidden>
         <!-- Active Group Hero -->
-        <section aria-label="Selected group overview" class="animate-stagger-1 mb-6 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-7 text-white shadow-lg ring-1 ring-white/10">
+        <section aria-label="Selected group overview" class="animate-stagger-1 mb-6 rounded-3xl bg-gradient-to-br from-blue-700 via-indigo-700 to-violet-700 dark:from-blue-900 dark:via-indigo-900 dark:to-violet-900 p-6 sm:p-7 text-white shadow-lg ring-1 ring-white/10">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="min-w-0 flex-1 max-w-2xl">
               <div class="flex flex-wrap items-center gap-2">
-                <span id="group-badge" translate="no" class="rounded-lg bg-blue-500/20 px-2.5 py-1 text-xs font-extrabold text-sky-300 ring-1 ring-blue-400/30">
+                <span id="group-badge" translate="no" class="rounded-lg bg-blue-500/20 px-2.5 py-1 text-xs font-extrabold text-sky-100 ring-1 ring-blue-400/30">
                   MG-14 · Math
                 </span>
-                <span id="group-schedule" class="text-xs font-semibold text-slate-400">
+                <span id="group-schedule" class="text-xs font-semibold text-white/75">
                   Tue, Thu, Sat · 15:00 – 16:00
                 </span>
               </div>
@@ -685,13 +637,13 @@
                 Next Live Lesson: Advanced Polynomials &amp; Roots
               </h2>
 
-              <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
+              <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/90">
                 <span class="inline-flex items-center gap-1.5 font-semibold">
-                  <svg class="icon icon-sm text-blue-400" aria-hidden="true"><use href="icons.svg#ic-user"/></svg>
+                  <svg class="icon icon-sm text-blue-200" aria-hidden="true"><use href="icons.svg#ic-user"/></svg>
                   Instructor: <strong id="group-instructor" class="font-bold text-white">Arthur Pendelton</strong>
                 </span>
                 <span class="inline-flex items-center gap-1.5 font-semibold tabular-nums">
-                  <svg class="icon icon-sm text-emerald-400" aria-hidden="true"><use href="icons.svg#ic-clock"/></svg>
+                  <svg class="icon icon-sm text-emerald-300" aria-hidden="true"><use href="icons.svg#ic-clock"/></svg>
                   <span id="group-endtime">Today, 15:00 – Ends at 16:00</span>
                 </span>
               </div>
@@ -707,16 +659,16 @@
             <!-- Compact Vertical Group Performance Summary -->
             <div class="w-full lg:w-64 shrink-0 divide-y divide-white/10 rounded-2xl bg-white/5 px-4 py-2 ring-1 ring-white/10">
               <div class="flex items-center justify-between py-2">
-                <span class="text-xs font-bold text-slate-400">Your Avg</span>
-                <span class="text-sm font-black text-sky-400 tabular-nums"><span id="stat-your-avg">119.0</span> <span class="text-[11px] font-semibold text-slate-400">/ 120</span></span>
+                <span class="text-xs font-bold text-white/75">Your Avg</span>
+                <span class="text-sm font-black text-sky-100 tabular-nums"><span id="stat-your-avg">119.0</span> <span class="text-[11px] font-semibold text-white/75">/ 120</span></span>
               </div>
               <div class="flex items-center justify-between py-2">
-                <span class="text-xs font-bold text-slate-400">Group Avg</span>
-                <span class="text-sm font-black text-white tabular-nums"><span id="stat-group-avg">114.2</span> <span id="stat-delta" class="text-[11px] font-bold text-emerald-400">(+4.8)</span></span>
+                <span class="text-xs font-bold text-white/75">Group Avg</span>
+                <span class="text-sm font-black text-white tabular-nums"><span id="stat-group-avg">114.2</span> <span id="stat-delta" class="text-[11px] font-bold text-emerald-300">(+4.8)</span></span>
               </div>
               <div class="flex items-center justify-between py-2">
-                <span class="text-xs font-bold text-slate-400">Attendance</span>
-                <span class="text-sm font-black text-white tabular-nums"><span id="stat-attendance">20/20</span> <span class="text-[11px] font-semibold text-emerald-400">(100%)</span></span>
+                <span class="text-xs font-bold text-white/75">Attendance</span>
+                <span class="text-sm font-black text-white tabular-nums"><span id="stat-attendance">20/20</span> <span class="text-[11px] font-semibold text-emerald-300">(100%)</span></span>
               </div>
             </div>
           </div>
@@ -814,164 +766,164 @@
            VIEW 5: MY ANALYTICS (SINGLE SOURCE OF TRUTH + GLOBAL LEADERBOARD)
            =================================================================== -->
       <div id="view-analytics" class="view-panel" hidden>
-        <section aria-label="Activity overview" class="animate-stagger-1 mb-6 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="max-w-xl">
-              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">Progress &amp; Performance</p>
-              <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">Your study habits and mock results</h2>
-              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-                Your single source of truth for overall mock averages, pacing per question, attendance, and global standing.
-              </p>
-            </div>
 
-            <div class="grid grid-cols-3 gap-3 sm:gap-4 rounded-2xl bg-white/5 p-4 sm:p-5 ring-1 ring-white/10 shrink-0">
-              <div class="text-center px-2">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Platform time</p>
-                <p class="mt-1 text-2xl font-black text-sky-400 tabular-nums"><span id="an-stat-minutes">767</span> <span class="text-xs font-bold">min</span></p>
-                <p class="text-[11px] font-medium text-slate-400">this week</p>
-              </div>
-              <div class="text-center px-2 border-x border-white/10">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Daily Drills</p>
-                <p id="an-stat-drills" class="mt-1 text-2xl font-black text-white tabular-nums">7 / 7</p>
-                <p class="text-[11px] font-medium text-slate-400">days this week</p>
-              </div>
-              <div class="text-center px-2">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Office Hours</p>
-                <p id="an-stat-oh" class="mt-1 text-2xl font-black text-emerald-400 tabular-nums">0 / 1</p>
-                <p class="text-[11px] font-medium text-slate-400">1-on-1 this week</p>
-              </div>
-            </div>
+        <!-- 1 · NEEDS ATTENTION (most urgent first) -->
+        <section aria-labelledby="an-attention-heading" class="animate-stagger-1 mb-8">
+          <h2 id="an-attention-heading" class="mb-3 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Needs attention</h2>
+          <ul id="an-attention" class="grid grid-cols-1 gap-3 md:grid-cols-3"></ul>
+        </section>
+
+        <!-- 2 · PERFORMANCE -->
+        <section aria-labelledby="an-perf-heading" class="animate-stagger-2 mb-8">
+          <h2 id="an-perf-heading" class="mb-3 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Performance</h2>
+          <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="flex items-center gap-3.5 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-trophy"/></svg>
+          </span>
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Overall average</p>
+            <p class="text-2xl font-black tabular-nums text-slate-900 dark:text-white"><span id="an-overall-avg">–</span> <span class="text-xs font-bold text-slate-500 dark:text-slate-400">/ <span id="an-overall-max">240</span></span></p>
           </div>
-        </section>
+        </article>
+        <article class="flex items-center gap-3.5 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-crosshair"/></svg>
+          </span>
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Accuracy</p>
+            <p id="an-accuracy" class="text-2xl font-black tabular-nums text-slate-900 dark:text-white">–</p>
+          </div>
+        </article>
+        <article class="flex items-center gap-3.5 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-file-check"/></svg>
+          </span>
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Tests taken</p>
+            <p class="text-2xl font-black tabular-nums text-slate-900 dark:text-white"><span id="an-tests-taken">–</span></p><p id="an-tests-sub" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums"></p>
+          </div>
+        </article>
+        <article class="flex items-center gap-3.5 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-50 dark:bg-orange-950 text-orange-600 dark:text-orange-400">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg>
+          </span>
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Study streak</p>
+            <p class="text-2xl font-black tabular-nums text-slate-900 dark:text-white"><span id="an-streak">–</span> <span class="text-xs font-bold text-slate-500 dark:text-slate-400">days</span></p>
+          </div>
+        </article>
+          </div>
 
-        <!-- Unified 4-KPI Row -->
-        <section aria-label="Key numbers" class="animate-stagger-2 mb-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          <article class="flex items-center gap-3.5 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300">
-              <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-trophy"/></svg>
-            </span>
-            <div>
-              <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Overall Average</p>
-              <p class="text-2xl font-black tabular-nums text-slate-900 dark:text-white"><span id="an-overall-avg">237</span> <span class="text-xs font-bold text-slate-500 dark:text-slate-400">/ 240</span></p>
-            </div>
-          </article>
-          <article class="flex items-center gap-3.5 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
-              <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-crosshair"/></svg>
-            </span>
-            <div>
-              <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Accuracy</p>
-              <p id="an-accuracy" class="text-2xl font-black tabular-nums text-slate-900 dark:text-white">98.5%</p>
-            </div>
-          </article>
-          <article class="flex items-center gap-3.5 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
-              <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-clock"/></svg>
-            </span>
-            <div>
-              <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Time per question</p>
-              <p id="an-pace" class="text-2xl font-black tabular-nums text-slate-900 dark:text-white">88 s</p>
-            </div>
-          </article>
-          <article class="flex items-center gap-3.5 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-50 dark:bg-orange-950 text-orange-600 dark:text-orange-400">
-              <svg class="icon" aria-hidden="true"><use href="icons.svg#ic-flame"/></svg>
-            </span>
-            <div>
-              <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Study streak</p>
-              <p class="text-2xl font-black tabular-nums text-slate-900 dark:text-white"><span id="an-streak">28</span> <span class="text-xs font-bold text-slate-500 dark:text-slate-400">days</span></p>
-            </div>
-          </article>
-        </section>
-
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
-          <div class="space-y-6 lg:col-span-7 animate-stagger-2">
-            <!-- Score Trajectory -->
-            <section aria-labelledby="trajectory-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
+          <div class="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+            <section aria-labelledby="trajectory-heading" class="min-w-0 lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
               <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-700 pb-4">
                 <div>
-                  <h2 id="trajectory-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Score trajectory</h2>
-                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Pre-mocks first, then full mocks · out of 120. Hollow dots are pre-mocks.</p>
+                  <h3 id="trajectory-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Score trajectory</h3>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Scores out of 120 by test date. Hollow dots are pre-mocks. Hover or focus a dot for details.</p>
                 </div>
                 <div class="flex items-center gap-4 text-xs font-bold text-slate-700 dark:text-slate-200">
                   <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-blue-600 dark:bg-blue-400" aria-hidden="true"></span>Math</span>
                   <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-violet-600 dark:bg-violet-400" aria-hidden="true"></span>Critical Thinking</span>
                 </div>
               </div>
-              <div id="an-chart" class="mt-4"></div>
+              <div id="an-chart" class="relative mt-4"></div>
             </section>
 
-            <!-- Subject & Pacing Breakdown (Enhanced) -->
-            <section aria-labelledby="breakdown-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
-              <h2 id="breakdown-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Subject &amp; pacing breakdown</h2>
-              <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Full mock averages, pre-mock deltas, and topic pacing</p>
-              <div id="an-breakdown" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+            <section aria-labelledby="breakdown-heading" class="min-w-0 lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
+              <h3 id="breakdown-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Subject breakdown</h3>
+              <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Full mock results, growth since pre-mocks and time per question</p>
+              <div id="an-breakdown" class="mt-4 space-y-3"></div>
+            </section>
+          </div>
+        </section>
 
-              <!-- Topic Pacing & Error-Tag Insights -->
-              <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 border-t border-slate-200 dark:border-slate-700 pt-4">
-                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-3.5 ring-1 ring-slate-300 dark:ring-slate-700">
-                  <div class="flex items-center justify-between text-xs font-bold">
-                    <span class="text-blue-700 dark:text-blue-400">Math Pacing</span>
-                    <span class="tabular-nums text-slate-700 dark:text-slate-200">84 s / q</span>
-                  </div>
-                  <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Slowest tag: <strong class="font-bold text-slate-900 dark:text-white">Parametric Roots (118 s)</strong></p>
+        <!-- 3 · STUDY HABITS -->
+        <section aria-labelledby="an-habits-heading" class="animate-stagger-3 mb-8">
+          <h2 id="an-habits-heading" class="mb-3 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Study habits</h2>
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <section aria-labelledby="week-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 id="week-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">This week</h3>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Time on platform and weekly goals</p>
                 </div>
-                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-3.5 ring-1 ring-slate-300 dark:ring-slate-700">
-                  <div class="flex items-center justify-between text-xs font-bold">
-                    <span class="text-violet-700 dark:text-violet-400">Crit Thinking Pacing</span>
-                    <span class="tabular-nums text-slate-700 dark:text-slate-200">92 s / q</span>
-                  </div>
-                  <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Slowest tag: <strong class="font-bold text-slate-900 dark:text-white">Parallel Reasoning (124 s)</strong></p>
+                <p class="text-right text-2xl font-black tabular-nums text-blue-700 dark:text-blue-300"><span id="an-stat-minutes">–</span> <span class="text-xs font-bold text-slate-500 dark:text-slate-400">min</span></p>
+              </div>
+              <div class="mt-5 space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs font-bold"><span class="text-slate-600 dark:text-slate-300">Daily drills</span><span id="an-stat-drills" class="tabular-nums text-slate-700 dark:text-slate-200">–</span></div>
+                  <div class="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div id="an-bar-drills" role="progressbar" aria-label="Daily drills this week" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" class="h-full rounded-full bg-emerald-500" style="width:0%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-bold"><span class="text-slate-600 dark:text-slate-300">1-on-1 office hours</span><span id="an-stat-oh" class="tabular-nums text-slate-700 dark:text-slate-200">–</span></div>
+                  <div class="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div id="an-bar-oh" role="progressbar" aria-label="Office hours this week" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" class="h-full rounded-full bg-blue-600" style="width:0%"></div></div>
+                  <button type="button" data-an-go="book-mentor" class="mt-2 text-xs font-extrabold text-blue-700 dark:text-blue-300 hover:underline">Book session →</button>
                 </div>
               </div>
             </section>
-          </div>
 
-          <div class="space-y-6 lg:col-span-5 animate-stagger-3">
-            <!-- Live Class Attendance -->
             <section aria-labelledby="attendance-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
               <div class="flex items-start justify-between gap-3">
                 <div>
-                  <h2 id="attendance-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Live class attendance</h2>
-                  <p id="an-attendance-sub" class="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">39 of 39 live classes attended</p>
+                  <h3 id="attendance-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Live class attendance</h3>
+                  <p id="an-attendance-sub" class="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums"></p>
                 </div>
-                <span id="an-attendance-pct" class="rounded-full bg-emerald-50 dark:bg-emerald-950 px-3 py-1 text-xs font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums">100%</span>
+                <span id="an-attendance-pct" class="rounded-full bg-emerald-50 dark:bg-emerald-950 px-3 py-1 text-xs font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums">–</span>
               </div>
-
               <ul id="an-attendance-list" class="mt-4 space-y-4"></ul>
-
               <dl class="mt-5 grid grid-cols-2 gap-2.5 text-center">
                 <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 px-2 py-2.5 ring-1 ring-slate-300 dark:ring-slate-700">
-                  <dd id="an-present" class="text-lg font-black tabular-nums text-emerald-700 dark:text-emerald-300">39</dd>
+                  <dd id="an-present" class="text-lg font-black tabular-nums text-emerald-700 dark:text-emerald-300">–</dd>
                   <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">Present</dt>
                 </div>
                 <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 px-2 py-2.5 ring-1 ring-slate-300 dark:ring-slate-700">
-                  <dd id="an-absent" class="text-lg font-black tabular-nums text-rose-700 dark:text-rose-300">0</dd>
+                  <dd id="an-absent" class="text-lg font-black tabular-nums text-rose-700 dark:text-rose-300">–</dd>
                   <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">Absent</dt>
                 </div>
               </dl>
             </section>
+          </div>
+        </section>
 
-            <!-- Global Leaderboard (Relocated from Dashboard to Global Analytics) -->
-            <section aria-labelledby="global-leaderboard-heading" class="rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <svg class="icon text-blue-600 dark:text-blue-400" aria-hidden="true"><use href="icons.svg#ic-globe"/></svg>
-                  <h2 id="global-leaderboard-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Global Leaderboard</h2>
+        <!-- 4 · PRACTICE HISTORY -->
+        <section aria-labelledby="an-history-heading" class="mb-8">
+          <h2 id="an-history-heading" class="mb-3 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Practice history</h2>
+          <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+            <section aria-labelledby="recent-heading" class="min-w-0 lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
+              <h3 id="recent-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Recent test history</h3>
+              <p id="an-recent-sub" class="text-xs font-medium text-slate-500 dark:text-slate-400"></p>
+              <ol id="an-recent" class="mt-4 space-y-2"></ol>
+            </section>
+            <section aria-labelledby="saved-heading" class="min-w-0 lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 id="saved-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Saved questions</h3>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Questions you bookmarked to revisit</p>
                 </div>
-                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Platform Top 5</span>
+                <span id="an-saved-count" class="rounded-full bg-blue-50 dark:bg-blue-950 px-3 py-1 text-xs font-extrabold text-blue-700 dark:text-blue-300 tabular-nums">0</span>
               </div>
-
-              <div role="group" aria-label="Filter global scores by subject" class="mt-3.5 grid grid-cols-3 gap-1 rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
-                <button type="button" aria-pressed="true" data-global-tab="total" class="global-lb-tab min-h-[34px] rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-colors">Total (/240)</button>
-                <button type="button" aria-pressed="false" data-global-tab="math" class="global-lb-tab min-h-[34px] rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-colors">Math (/120)</button>
-                <button type="button" aria-pressed="false" data-global-tab="crit" class="global-lb-tab min-h-[34px] rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-colors">Crit (/120)</button>
-              </div>
-
-              <ol id="global-leaderboard-list" class="mt-3 space-y-2"></ol>
+              <ul id="an-saved" class="mt-4 space-y-2"></ul>
             </section>
           </div>
-        </div>
+        </section>
+
+        <!-- 5 · STANDING -->
+        <section aria-labelledby="global-leaderboard-heading" class="mb-6 rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-900/10 dark:ring-slate-700">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <svg class="icon text-blue-600 dark:text-blue-400" aria-hidden="true"><use href="icons.svg#ic-globe"/></svg>
+              <h2 id="global-leaderboard-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Global leaderboard</h2>
+            </div>
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Platform Top 5</span>
+          </div>
+          <div role="group" aria-label="Filter global scores by subject" class="mt-3.5 grid max-w-md grid-cols-3 gap-1 rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+            <button type="button" aria-pressed="true" data-global-tab="total" class="global-lb-tab min-h-[34px] rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition-all">Total (/240)</button>
+            <button type="button" aria-pressed="false" data-global-tab="math" class="global-lb-tab min-h-[34px] rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Math (/120)</button>
+            <button type="button" aria-pressed="false" data-global-tab="crit" class="global-lb-tab min-h-[34px] rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Crit (/120)</button>
+          </div>
+          <ol id="global-leaderboard-list" class="mt-3 space-y-2"></ol>
+        </section>
       </div>
 
       <!-- ===================================================================
@@ -979,14 +931,14 @@
            =================================================================== -->
       <div id="view-book-mentor" class="view-panel" hidden>
         <!-- Hero Banner: Assigned Mentors & Booking Overview -->
-        <section aria-label="Assigned mentors and session quotas overview" class="animate-stagger-1 mb-6 rounded-3xl bg-slate-900 dark:bg-slate-900/95 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
+        <section aria-label="Assigned mentors and session quotas overview" class="animate-stagger-1 mb-6 rounded-3xl bg-gradient-to-br from-blue-700 via-indigo-700 to-violet-700 dark:from-blue-900 dark:via-indigo-900 dark:to-violet-900 p-6 sm:p-8 text-white shadow-lg ring-1 ring-white/10">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="max-w-xl">
-              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">1-on-1 Mentor Support</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-100">1-on-1 Mentor Support</p>
               <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
                 Reserve Dedicated Mentor Time
               </h2>
-              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              <p class="mt-2 text-sm text-white/90 leading-relaxed">
                 Book 1-on-1 time with your Math or Critical Thinking mentor. Slots are first-come, first-served, with a 120 min weekly quota per subject.
               </p>
 
@@ -1000,25 +952,25 @@
 
             <!-- Assigned Mentors Card -->
             <div class="w-full lg:w-80 shrink-0 space-y-2.5 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Your Assigned Mentors</p>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-white/75">Your Assigned Mentors</p>
 
               <div class="flex items-center gap-3 rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-purple-600/30 text-purple-300 ring-1 ring-purple-400/30">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-purple-600/30 text-purple-100 ring-1 ring-purple-400/30">
                   <svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-calculator"/></svg>
                 </span>
                 <div class="min-w-0">
-                  <p class="break-words text-sm font-extrabold text-purple-300">Samuel Hartley</p>
-                  <p translate="no" class="text-[11px] font-semibold text-slate-400">Math · MG-14</p>
+                  <p class="break-words text-sm font-extrabold text-purple-100">Samuel Hartley</p>
+                  <p translate="no" class="text-[11px] font-semibold text-white/75">Math · MG-14</p>
                 </div>
               </div>
 
               <div class="flex items-center gap-3 rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-600/30 text-blue-300 ring-1 ring-blue-400/30">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-600/30 text-blue-100 ring-1 ring-blue-400/30">
                   <svg class="icon icon-sm" aria-hidden="true"><use href="icons.svg#ic-brain"/></svg>
                 </span>
                 <div class="min-w-0">
-                  <p class="break-words text-sm font-extrabold text-blue-300">Diana Yorke</p>
-                  <p translate="no" class="text-[11px] font-semibold text-slate-400">Critical Thinking · CTG-05</p>
+                  <p class="break-words text-sm font-extrabold text-blue-100">Diana Yorke</p>
+                  <p translate="no" class="text-[11px] font-semibold text-white/75">Critical Thinking · CTG-05</p>
                 </div>
               </div>
             </div>

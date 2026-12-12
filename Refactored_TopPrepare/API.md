@@ -57,11 +57,13 @@ Every change answers with the fresh Overview, so the page never guesses the new 
 ```json
 {
   "activity": { "platformMinutes": 767, "drills": { "done": 7, "goal": 7 }, "officeHours": { "done": 0, "goal": 1 } },
-  "accuracy": 98.5, "pace": 88, "streakDays": 28, "scoreMax": 120,
+  "accuracy": 98.5, "streakDays": 28, "scoreMax": 120, "paceLimit": 120,
+  "pacing": { "math": { "perQuestion": 84, "slowestTag": "Parametric Roots", "slowestSeconds": 118 } },
+  "savedQuestions": [ { "id": "sq-1", "subjectKey": "crit", "topic": "Parallel Reasoning", "source": "CT Pre-Mock Test #04 · Q8", "savedOn": "2026-11-13" } ],
   "attendance": { "math": { "label": "Math · MG-14", "present": 20, "total": 20 } },
   "mocks": {
     "math": { "label": "Math", "fullTotal": 4, "points": [
-      { "title": "Math Pre-Mock Test #01", "kind": "pre", "score": 52, "raw": 14, "date": "Oct 24" }
+      { "title": "Math Pre-Mock Test #01", "kind": "pre", "score": 52, "raw": 14, "questions": 30, "date": "Oct 24", "iso": "2026-10-24" }
     ] }
   }
 }
