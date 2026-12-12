@@ -6,6 +6,7 @@ import { groupsData } from '../data/groups.js';
 import { mentors, mentorDays, pastSessions, quotaLimits } from '../data/mentor.js';
 import { SLOT_STEP, fmtMin, freeSegments } from '../shared/mentor-rules.js';
 import { mocksData } from '../data/mocks.js';
+import { analyticsData } from '../data/analytics.js';
 
 // Demo clock matching the dashboard date (Sat, Dec 5). A real server uses its own clock.
 const NOW = new Date(2026, 11, 5, 12, 0).getTime();
@@ -43,6 +44,18 @@ export const getLeaderboard = async () => structuredClone(leaderboardData);
 export const getWorkbooks = async () => structuredClone(workbooksData);
 export const getGroups = async () => structuredClone(groupsData);
 export const getMocks = async () => structuredClone(mocksData);
+// Mock scores come from mocksData so Analytics and the Mock Simulator always agree. Pre-mocks come first: they happened first.
+export const getAnalytics = async () => structuredClone({
+  ...analyticsData,
+  scoreMax: mocksData.math.scoreMax, // both subjects are out of 120
+  mocks: Object.fromEntries(Object.entries(mocksData).map(([key, s]) => [key, {
+    label: s.label,
+    fullTotal: s.full.length,
+    points: [...s.pre.map((m) => ({ ...m, kind: 'pre' })), ...s.full.map((m) => ({ ...m, kind: 'full' }))]
+      .filter((m) => m.result)
+      .map((m) => ({ title: m.title, kind: m.kind, score: m.result.score, raw: m.result.raw, date: m.result.date }))
+  }]))
+});
 export const getMentorOverview = async () => overview();
 
 export const bookSession = async ({ windowId, start, duration, focus, topic }) => {

@@ -17,6 +17,7 @@ Requests send cookies (`credentials: 'include'`), so use same-origin hosting or 
 | GET | `/api/workbooks` | none | object shaped like `js/data/workbooks.js` |
 | GET | `/api/groups` | none | object shaped like `js/data/groups.js` |
 | GET | `/api/mocks` | none | object shaped like `js/data/mocks.js` |
+| GET | `/api/analytics` | none | Analytics (below)
 | GET | `/api/mentor/overview` | none | Overview (below) |
 | POST | `/api/mentor/bookings` | `{ windowId, start, duration, focus, topic }` | Overview |
 | POST | `/api/mentor/sessions/:id/cancel` | `{ reason, note }` | Overview |
@@ -50,6 +51,23 @@ Every change answers with the fresh Overview, so the page never guesses the new 
   ]
 }
 ```
+
+## Analytics
+
+```json
+{
+  "activity": { "platformMinutes": 767, "drills": { "done": 7, "goal": 7 }, "officeHours": { "done": 0, "goal": 1 } },
+  "accuracy": 98.5, "pace": 88, "streakDays": 28, "scoreMax": 120,
+  "attendance": { "math": { "label": "Math · MG-14", "present": 20, "total": 20 } },
+  "mocks": {
+    "math": { "label": "Math", "fullTotal": 4, "points": [
+      { "title": "Math Pre-Mock Test #01", "kind": "pre", "score": 52, "raw": 14, "date": "Oct 24" }
+    ] }
+  }
+}
+```
+
+`points` hold completed mocks only, oldest first: pre-mocks, then full mocks.
 
 ## Errors
 

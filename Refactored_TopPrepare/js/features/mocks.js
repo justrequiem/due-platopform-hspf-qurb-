@@ -11,6 +11,7 @@ const TAB_OFF = `${TAB} font-bold text-slate-500 dark:text-slate-400 hover:text-
 const BTN = 'inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs font-extrabold transition-colors';
 const BTN_PRIMARY = `${BTN} bg-blue-600 text-white hover:bg-blue-700`;
 const BTN_SECONDARY = `${BTN} bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 ring-1 ring-slate-300 dark:ring-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700`;
+const DISABLED = ' disabled:cursor-not-allowed disabled:opacity-50';
 
 const BOX = 'bg-slate-50 dark:bg-slate-800/70 ring-slate-300 dark:ring-slate-700';
 const BOX_NEXT = 'bg-blue-50 dark:bg-blue-950/40 ring-blue-300 dark:ring-blue-800';
@@ -31,6 +32,14 @@ let layout = 'grid';
 
 const findMock = (id) => Object.values(data).flatMap((s) => [...s.full, ...s.pre]).find((m) => m.id === id);
 
+// A Critical Thinking full mock opens only after the Math full mock with the same number is done.
+// Returns the Math mock that is still in the way, or null. The server must enforce the same rule.
+const lockedBy = (m) => {
+  if (!m.id.startsWith('crit-full-') || m.result) return null;
+  const math = findMock(m.id.replace('crit', 'math'));
+  return math && !math.result ? math : null;
+};
+
 const syncTabs = (selector, key, active, onClass, attr = 'aria-selected') => {
   document.querySelectorAll(selector).forEach((el) => {
     const on = el.dataset[key] === active;
@@ -39,23 +48,36 @@ const syncTabs = (selector, key, active, onClass, attr = 'aria-selected') => {
   });
 };
 
-const statusChip = (m, isNext) => {
+// The dashboard's CT task (Today's Study Plan) follows the same lock
+const syncPlan = () => {
+  const crit = findMock('crit-full-04');
+  const locked = Boolean(crit && lockedBy(crit));
+  const btn = document.getElementById('plan-crit-start');
+  if (btn) { btn.disabled = locked; btn.textContent = locked ? 'Locked' : 'Start'; }
+  const note = document.getElementById('plan-crit-lock');
+  if (note) note.hidden = !locked;
+};
+
+const statusChip = (m, isNext, blocker) => {
   const base = 'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold';
   if (m.result) return `<span class="${base} bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">${icon('ic-check-circle')}Completed</span>`;
+  if (blocker) return `<span class="${base} bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300">Locked</span>`;
   if (isNext) return `<span class="${base} bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 ring-1 ring-blue-200 dark:ring-blue-800">Up next</span>`;
   return `<span class="${base} bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Not started</span>`;
 };
 
 const card = (m, isNext) => {
   const r = m.result;
+  const blocker = lockedBy(m);
+  const noteId = `lock-${m.id}`;
   const isList = layout === 'list';
   const grow = isList ? '' : ' flex-1';
-  const action = (name, label, ico, cls) =>
-    `<button type="button" data-mock-action="${name}" data-mock-id="${esc(m.id)}" aria-label="${label} ${esc(m.title)}" class="${cls}${grow}">${icon(ico)}${label}</button>`;
+  const action = (name, label, ico, cls, locked = false) =>
+    `<button type="button" data-mock-action="${name}" data-mock-id="${esc(m.id)}" aria-label="${label} ${esc(m.title)}"${locked ? ` disabled aria-describedby="${noteId}"` : ''} class="${cls}${grow}${locked ? DISABLED : ''}">${icon(ico)}${label}</button>`;
 
   const actions = r
     ? action('review', 'Review', 'ic-bar-chart', BTN_SECONDARY) + action('retake', 'Retake', 'ic-rotate-ccw', BTN_SECONDARY)
-    : action('start', 'Start', 'ic-play-circle', isNext ? BTN_PRIMARY : BTN_SECONDARY);
+    : action('start', 'Start', 'ic-play-circle', isNext && !blocker ? BTN_PRIMARY : BTN_SECONDARY, Boolean(blocker));
 
   const score = r ? `
     <div class="mt-3 ${isList ? 'sm:mt-0 sm:text-right' : ''}">
@@ -63,15 +85,20 @@ const card = (m, isNext) => {
       <p class="mt-0.5 text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">Raw ${esc(r.raw)} / ${m.questions} · ${esc(r.date)}</p>
     </div>` : '';
 
+  const lockNote = blocker
+    ? `<p id="${noteId}" class="mt-1.5 text-xs font-bold text-amber-700 dark:text-amber-300">Finish ${esc(blocker.title)} first.</p>`
+    : '';
+
   return `
-    <article class="rounded-2xl p-4 ring-1 ${!r && isNext ? BOX_NEXT : BOX} ${isList ? 'flex flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-6' : 'flex flex-col'}">
+    <article class="rounded-2xl p-4 ring-1 ${!r && isNext && !blocker ? BOX_NEXT : BOX} ${isList ? 'flex flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-6' : 'flex flex-col'}">
       <div class="min-w-0 flex-1">
         <div class="flex flex-wrap items-center gap-2">
           <span class="rounded-md ${SUBJECT_TONE[subject]} px-2 py-0.5 text-xs font-extrabold">${esc(data[subject].label)}</span>
-          ${statusChip(m, isNext)}
+          ${statusChip(m, isNext, blocker)}
         </div>
         <h3 class="mt-2.5 text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${esc(m.title)}</h3>
         <p class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">${icon('ic-clock')}${m.minutes} min · ${m.questions} questions</p>
+        ${lockNote}
       </div>
       ${score}
       <div class="${isList ? 'mt-4 flex gap-2 sm:mt-0 sm:shrink-0' : 'mt-auto flex gap-2 pt-4'}">${actions}</div>
@@ -81,6 +108,7 @@ const card = (m, isNext) => {
 const render = () => {
   const s = data[subject];
   if (!s) return; // data not loaded yet
+  syncPlan();
   const list = s[kind];
   const next = list.find((m) => !m.result);
 
@@ -94,11 +122,21 @@ const render = () => {
   // Hero always summarises the full mocks of the selected subject
   const done = s.full.filter((m) => m.result);
   const heroNext = s.full.find((m) => !m.result);
+  const heroBlocker = heroNext && lockedBy(heroNext);
   const scores = done.map((m) => m.result.score);
   const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : '–';
   const best = scores.length ? String(Math.max(...scores)) : '–';
   const startBtn = document.getElementById('mocks-hero-start');
-  if (startBtn) { startBtn.hidden = !heroNext; startBtn.dataset.mockId = heroNext?.id ?? ''; }
+  if (startBtn) {
+    startBtn.hidden = !heroNext;
+    startBtn.disabled = Boolean(heroBlocker);
+    startBtn.dataset.mockId = heroNext?.id ?? '';
+  }
+  const heroNote = document.getElementById('mocks-hero-note');
+  if (heroNote) {
+    heroNote.hidden = !heroBlocker;
+    heroNote.textContent = heroBlocker ? `Finish ${heroBlocker.title} first to unlock this exam.` : '';
+  }
   setTextContent('mocks-hero-title', heroNext ? `Up next: ${heroNext.title}` : 'All full mocks completed');
   setTextContent('mocks-stat-done', String(done.length));
   setTextContent('mocks-stat-done-sub', `of ${s.full.length} full mocks`);
@@ -115,7 +153,7 @@ const render = () => {
 };
 
 export async function initMocks() {
-  // Dashboard shortcuts (e.g. the CT mock task) open this view on the right subject
+  // Dashboard shortcuts (e.g. the Math and CT mock tasks) open this view on the right subject
   document.addEventListener('click', (e) => {
     const jump = e.target.closest('[data-mock-jump]');
     if (!jump) return;

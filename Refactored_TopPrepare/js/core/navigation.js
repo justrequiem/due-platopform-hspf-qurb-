@@ -1,6 +1,6 @@
 import { state } from './state.js';
 
-const allViews = ['dashboard', 'workbooks', 'mocks', 'my-group', 'book-mentor', 'guidelines'];
+const allViews = ['dashboard', 'workbooks', 'mocks', 'my-group', 'book-mentor', 'analytics', 'guidelines'];
 
 // Header text per view: [eyebrow, title]. The dashboard title is built from the student's name below.
 const headers = {
@@ -8,6 +8,7 @@ const headers = {
   mocks: ['Timed Exam Practice', 'Mock Simulator'],
   'my-group': ['Enrolled Study Groups', 'My Group'],
   'book-mentor': ['Office Hours', 'Book Mentor'],
+  analytics: ['Progress & Performance', 'My Analytics'],
   guidelines: ['Student Handbook', 'Platform Guidelines']
 };
 
